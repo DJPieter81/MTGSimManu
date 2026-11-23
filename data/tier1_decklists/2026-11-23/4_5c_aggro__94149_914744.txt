@@ -1,0 +1,34 @@
+// 4/5c Aggro — mtgtop8 event=94149 deck=914744
+2 Arena of Glory
+3 Arid Mesa
+3 Flooded Strand
+1 Indatha Triome
+3 Misty Rainforest
+1 Mountain
+1 Overgrown Tomb
+1 Plains
+2 Steam Vents
+1 Temple Garden
+1 Thundering Falls
+1 Underground Mortuary
+3 Wooded Foothills
+4 Psychic Frog
+3 Quantum Riddler
+4 Ragavan, Nimble Pilferer
+4 Scion of Draco
+4 Territorial Kavu
+3 Lightning Bolt
+3 Stubborn Denial
+3 Thoughtseize
+4 Leyline Binding
+4 Leyline of the Guildpact
+1 Teferi, Time Raveler
+
+Sideboard
+2 Clarion Conqueror
+4 Consign to Memory
+2 Mystical Dispute
+3 Obsidian Charmaw
+1 Teferi, Time Raveler
+1 Thoughtseize
+2 Wrath of the Skies

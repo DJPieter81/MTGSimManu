@@ -1,0 +1,30 @@
+// Boros Aggro — mtgtop8 event=94216 deck=915174
+2 Arena of Glory
+4 Arid Mesa
+2 Dalkovan Encampment
+2 Elegant Parlor
+3 Flooded Strand
+3 Marsh Flats
+1 Mountain
+2 Plains
+3 Sacred Foundry
+4 Ajani, Nacatl Pariah
+3 Captain James T. Kirk
+2 Fear of Missing Out
+4 Guide of Souls
+4 Ocelot Pride
+4 Ragavan, Nimble Pilferer
+3 Seasoned Pyromancer
+4 Voice of Victory
+4 Galvanic Discharge
+2 Lightning Bolt
+4 Goblin Bombardment
+
+Sideboard
+2 Blood Moon
+3 High Noon
+3 Obsidian Charmaw
+2 Rest in Peace
+1 Vexing Bauble
+2 Wear / Tear
+2 Wrath of the Skies

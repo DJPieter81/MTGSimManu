@@ -1,0 +1,25 @@
+// Blink — mtgtop8 event=94147 deck=914729
+4 Abandoned Air Temple
+1 Elegant Parlor
+4 Flagstones of Trokair
+9 Plains
+4 Enlightened Confidant
+4 Guide of Souls
+1 Guiding Hydra
+4 Ocelot Pride
+3 Phelia, Exuberant Shepherd
+4 Ranger-Captain of Eos
+3 Skyclave Apparition
+4 Solitude
+4 Starfield Shepherd
+4 White Orchid Phantom
+3 Witch Enchanter
+4 Ephemerate
+
+Sideboard
+3 Boromir, Warden of the Tower
+2 Clarion Conqueror
+3 High Noon
+3 Sanctifier en-Vec
+1 Surgical Extraction
+3 Wrath of the Skies

@@ -1,0 +1,33 @@
+// Affinity — mtgtop8 event=94235 deck=915316
+3 Fiery Islet
+1 Shivan Reef
+1 Snow-Covered Island
+4 Spirebluff Canal
+3 Starting Town
+4 Urza's Saga
+4 Arcbound Ravager
+4 Kappa Cannoneer
+2 Memnite
+1 Ornithopter
+4 Pinnacle Emissary
+2 Sink into Stupor
+2 Claws of Gix
+4 Engineered Explosives
+4 Mishra's Bauble
+4 Mox Opal
+1 Paradise Mantle
+1 Skateboard
+1 Springleaf Drum
+3 Tormod's Crypt
+4 Weapons Manufacturing
+3 Welding Jar
+
+Sideboard
+3 Consign to Memory
+3 Damping Sphere
+1 Galvanic Blast
+1 Grafdigger's Cage
+2 Haywire Mite
+3 Metallic Rebuke
+1 Pithing Needle
+1 Shadowspear

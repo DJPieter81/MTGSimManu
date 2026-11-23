@@ -1,0 +1,29 @@
+// UR Aggro — mtgtop8 event=94148 deck=914730
+1 Bloodstained Mire
+2 Fiery Islet
+3 Mountain
+4 Scalding Tarn
+3 Steam Vents
+1 Thundering Falls
+4 Wooded Foothills
+4 Dragon's Rage Channeler
+4 Monastery Swiftspear
+3 Pompous Battlemage
+3 Slickshot Show-Off
+2 Boomerang Basics
+3 Expressive Iteration
+4 Lava Dart
+4 Lightning Bolt
+2 Mutagenic Growth
+4 Preordain
+4 Cori-Steel Cutter
+4 Mishra's Bauble
+1 Tormod's Crypt
+
+Sideboard
+4 Consign to Memory
+2 Meltdown
+2 Spell Pierce
+2 Spell Snare
+1 Tormod's Crypt
+4 Unholy Heat

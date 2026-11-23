@@ -1,0 +1,32 @@
+# Tier-1 Decklist Diff Report — 2026-11-23
+
+Source: mtgtop8.com Modern metagame breakdown (top 16 by meta %).
+Registered decks in decks/modern_meta.py: 25
+
+| Archetype | Meta % | Registered? |
+|---|---|---|
+| Broodscale Bloodchief | 11.0% | yes
+| Rakdos Aggro | 10.0% | **NO — gap**
+| UW Control | 9.0% | **NO — gap**
+| Boros Aggro | 7.0% | **NO — gap**
+| Affinity | 7.0% | yes
+| UR Aggro | 6.0% | **NO — gap**
+| UrzaTron | 5.0% | **NO — gap**
+| Amulet Titan | 5.0% | yes
+| Creatures Toolbox | 4.0% | yes
+| Blink | 3.0% | yes
+| 4/5c Aggro | 3.0% | **NO — gap**
+| Jeskai Aggro | 3.0% | **NO — gap**
+| Ruby Storm | 3.0% | yes
+| Instant Reanimator | 3.0% | yes
+| Reanimator | 3.0% | yes
+| Living End | 3.0% | yes
+
+## Gaps (7)
+- **Rakdos Aggro** (10.0% meta share) not in our 16-deck registry.
+- **UW Control** (9.0% meta share) not in our 16-deck registry.
+- **Boros Aggro** (7.0% meta share) not in our 16-deck registry.
+- **UR Aggro** (6.0% meta share) not in our 16-deck registry.
+- **UrzaTron** (5.0% meta share) not in our 16-deck registry.
+- **4/5c Aggro** (3.0% meta share) not in our 16-deck registry.
+- **Jeskai Aggro** (3.0% meta share) not in our 16-deck registry.

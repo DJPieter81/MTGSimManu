@@ -1,0 +1,34 @@
+// Jeskai Aggro — mtgtop8 event=94145 deck=914718
+1 Arena of Glory
+4 Arid Mesa
+1 Dalkovan Encampment
+1 Elegant Parlor
+4 Flooded Strand
+2 Hallowed Fountain
+1 Marsh Flats
+1 Meticulous Archive
+1 Mountain
+1 Plains
+2 Sacred Foundry
+1 Scalding Tarn
+2 Steam Vents
+4 Ajani, Nacatl Pariah
+4 Guide of Souls
+4 Ocelot Pride
+4 Quantum Riddler
+3 Ragavan, Nimble Pilferer
+4 Solitude
+3 Voice of Victory
+3 Ephemerate
+4 Galvanic Discharge
+2 Thraben Charm
+3 Goblin Bombardment
+
+Sideboard
+2 Ashiok, Dream Render
+3 Consign to Memory
+1 Grafdigger's Cage
+2 High Noon
+3 Obsidian Charmaw
+2 Rest in Peace
+2 Wrath of the Skies

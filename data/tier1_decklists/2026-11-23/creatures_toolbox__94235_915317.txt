@@ -1,0 +1,37 @@
+// Creatures Toolbox — mtgtop8 event=94235 deck=915317
+2 Boseiju, Who Endures
+1 Dryad Arbor
+2 Forest
+2 Misty Rainforest
+3 Overgrown Tomb
+2 Spymaster's Vault
+1 Swamp
+2 Underground Mortuary
+4 Verdant Catacombs
+2 Windswept Heath
+1 Azog, Moria's Ruin
+4 Badgermole Cub
+1 Birds of Paradise
+1 Boggart Trawler
+4 Delighted Halfling
+1 Endurance
+1 Formidable Speaker
+4 Orcish Bowmasters
+4 Salt Vampire
+1 Sephiroth, Fabled SOLDIER
+4 Yawgmoth, Thran Physician
+4 Young Wolf
+3 Chord of Calling
+2 Malevolent Rumble
+4 Birthing Ritual
+
+Sideboard
+1 Abrupt Decay
+2 Ashiok, Dream Render
+1 Chomping Changeling
+1 Endurance
+3 Fatal Push
+3 Force of Vigor
+1 Soulless Jailer
+1 Thoughtseize
+2 Vexing Bauble
