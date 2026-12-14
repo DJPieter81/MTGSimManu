@@ -1,0 +1,41 @@
+// Creatures Toolbox — mtgtop8 event=95372 deck=923567
+2 Boseiju, Who Endures
+3 City of Brass
+1 Dryad Arbor
+1 Forest
+1 Godless Shrine
+1 Lush Portico
+2 Overgrown Tomb
+1 Stomping Ground
+1 Temple Garden
+4 Verdant Catacombs
+4 Windswept Heath
+1 Wooded Foothills
+4 Ajani, Nacatl Pariah
+3 Carrion Feeder
+4 Cauldron Familiar
+2 Delighted Halfling
+1 Endurance
+4 Gilded Goose
+1 Haywire Mite
+4 Samwise Gamgee
+1 Yawgmoth, Thran Physician
+3 Young Wolf
+4 Chord of Calling
+4 Birthing Ritual
+3 Goblin Bombardment
+
+Sideboard
+1 Abrupt Decay
+1 Boromir, Warden of the Tower
+1 Dewdrop Cure
+1 Endurance
+1 Fatal Push
+2 Force of Vigor
+1 Gaddock Teeg
+1 Grist, the Hunger Tide
+1 Prismatic Ending
+1 Sanctifier en-Vec
+1 Skyclave Apparition
+2 Thoughtseize
+1 Vexing Bauble

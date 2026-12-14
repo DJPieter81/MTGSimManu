@@ -1,0 +1,37 @@
+// Affinity — mtgtop8 event=95386 deck=923683
+1 Breeding Pool
+2 Fiery Islet
+1 Island
+2 Misty Rainforest
+2 Scalding Tarn
+3 Spirebluff Canal
+2 Steam Vents
+4 Urza's Saga
+4 Emry, Lurker of the Loch
+1 Haywire Mite
+4 Kappa Cannoneer
+4 Pinnacle Emissary
+1 Salvage Titan
+1 Sink into Stupor
+2 Claws of Gix
+4 Engineered Explosives
+4 Mishra's Bauble
+1 Mox Amber
+4 Mox Opal
+1 Pithing Needle
+1 Shadowspear
+1 Skateboard
+1 Tezzeret, Cruel Captain
+4 Tormod's Crypt
+4 Weapons Manufacturing
+1 Welding Jar
+
+Sideboard
+1 Blood Moon
+3 Consign to Memory
+1 Damping Sphere
+3 Galvanic Blast
+1 Harbinger of the Seas
+3 Metallic Rebuke
+1 Mystical Dispute
+2 Whipflare

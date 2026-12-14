@@ -1,0 +1,35 @@
+// Ruby Storm — mtgtop8 event=95347 deck=923345
+2 Arid Mesa
+3 Bloodstained Mire
+1 Elegant Parlor
+1 Gemstone Caverns
+4 Mountain
+1 Raucous Theater
+1 Sacred Foundry
+3 Scalding Tarn
+1 Steam Vents
+1 Sunbaked Canyon
+4 Ral, Monsoon Mage
+4 Desperate Ritual
+1 Grapeshot
+4 Hex Magic
+4 Manamorphose
+3 Past in Flames
+4 Pyretic Ritual
+3 Reckless Impulse
+2 Twinned Vision
+2 Valakut Awakening
+2 Wish
+3 Wrenn's Resolve
+2 Artist's Talent
+4 Ruby Medallion
+
+Sideboard
+1 Empty the Warrens
+1 Grapeshot
+4 Orim's Chant
+1 Past in Flames
+4 Prismatic Ending
+1 Surgical Extraction
+1 Untimely Malfunction
+2 Wear / Tear

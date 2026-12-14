@@ -1,0 +1,37 @@
+// Amulet Titan — mtgtop8 event=95372 deck=923568
+3 Boseiju, Who Endures
+4 Crumbling Vestige
+1 Dryad Arbor
+1 Echoing Deeps
+3 Forest
+4 Gruul Turf
+1 Hanweir Battlements
+1 Mirrorpool
+1 Otawara, Soaring City
+1 Roiling Canopy
+4 Simic Growth Chamber
+1 Tolaria West
+4 Urza's Saga
+1 Vesuva
+1 Yavimaya, Cradle of Growth
+4 Arboreal Grazer
+1 Cultivator Colossus
+4 Primeval Titan
+1 Sakura-Tribe Scout
+4 Green Sun's Zenith
+3 Scapeshift
+1 Summoner's Pact
+4 Amulet of Vigor
+3 Genesis Device
+4 Spelunking
+
+Sideboard
+1 Ba Sing Se
+1 Choke
+3 Dismember
+2 Firespout
+2 Force of Vigor
+2 Relic of Progenitus
+1 Skyline Cascade
+1 Thrun, the Last Troll
+2 Trinisphere

@@ -1,0 +1,33 @@
+// Ruby Storm — mtgtop8 event=95384 deck=923669
+2 Arid Mesa
+2 Bloodstained Mire
+2 Boseiju, Who Endures
+2 Commercial District
+1 Gemstone Caverns
+4 Mountain
+2 Scalding Tarn
+2 Stomping Ground
+2 Wooded Foothills
+4 Ral, Monsoon Mage
+4 Desperate Ritual
+4 Hex Magic
+4 Manamorphose
+3 Past in Flames
+4 Pyretic Ritual
+3 Reckless Impulse
+2 Twinned Vision
+2 Valakut Awakening
+3 Wish
+3 Wrenn's Resolve
+1 Artist's Talent
+4 Ruby Medallion
+
+Sideboard
+2 Brotherhood's End
+2 Defense Grid
+1 Galvanic Relay
+1 Grapeshot
+4 Nature's Claim
+1 Past in Flames
+1 Stormscale Scion
+3 Veil of Summer

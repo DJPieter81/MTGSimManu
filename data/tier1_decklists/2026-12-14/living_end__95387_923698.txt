@@ -1,0 +1,36 @@
+// Living End — mtgtop8 event=95387 deck=923698
+1 Breeding Pool
+1 Commercial District
+1 Forest
+1 Hedge Maze
+1 Island
+4 Misty Rainforest
+1 Sacred Foundry
+1 Steam Vents
+1 Stomping Ground
+1 Temple Garden
+1 Thundering Falls
+2 Colossal Skyturtle
+1 Curator of Mysteries
+4 Endurance
+3 Generous Ent
+4 Oliphaunt
+4 Shardless Agent
+4 Street Wraith
+3 Striped Riverwinder
+4 Subtlety
+4 Wistfulness
+4 Force of Negation
+3 Living End
+1 Sink into Stupor
+1 Valakut Awakening
+4 Violent Outburst
+
+Sideboard
+2 Clarion Conqueror
+2 Faerie Macabre
+2 Force of Vigor
+1 Foundation Breaker
+3 Mystical Dispute
+2 Obsidian Charmaw
+3 Teferi, Time Raveler

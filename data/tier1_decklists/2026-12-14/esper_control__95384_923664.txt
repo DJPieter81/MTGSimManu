@@ -1,0 +1,37 @@
+// Esper Control — mtgtop8 event=95384 deck=923664
+1 Bleachbone Verge
+4 Flooded Strand
+1 Floodfarm Verge
+1 Gloomlake Verge
+1 Godless Shrine
+1 Hallowed Fountain
+1 Island
+4 Marsh Flats
+1 Meticulous Archive
+2 Plains
+3 Polluted Delta
+1 Shadowy Backstreet
+1 Swamp
+1 Undercity Sewers
+1 Watery Grave
+4 Ketramose, the New Dawn
+4 Psychic Frog
+4 Quantum Riddler
+4 Solitude
+1 Fatal Push
+2 No More Lies
+4 Prismatic Ending
+2 Spell Snare
+4 Thoughtseize
+2 Wrath of the Skies
+4 Relic of Progenitus
+2 Teferi, Time Raveler
+
+Sideboard
+2 Celestial Purge
+4 Consign to Memory
+2 Force of Negation
+2 High Noon
+3 Mystical Dispute
+1 Strix Serenade
+1 Wrath of the Skies

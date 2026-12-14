@@ -1,0 +1,29 @@
+// Boros Ponza — mtgtop8 event=95371 deck=923557
+1 Castle Ardenvale
+4 Cori Mountain Monastery
+4 Demolition Field
+4 Field of Ruin
+2 Mountain
+4 Plains
+3 Sacred Foundry
+4 Sunken Citadel
+1 Q, Stacking the Deck
+4 Solitude
+3 Avengers Disassembled
+4 Cleansing Wildfire
+4 Erode
+3 Galvanic Discharge
+4 Path to Exile
+4 Price of Freedom
+4 Wrath of the Skies
+3 High Noon
+
+Sideboard
+2 Containment Priest
+3 Madcap Experiment
+2 Platinum Emperion
+1 Rest in Peace
+2 Sanctifier en-Vec
+1 The Legend of Roku
+2 Vexing Bauble
+2 Wear / Tear
