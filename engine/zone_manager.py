@@ -440,7 +440,7 @@ class ZoneManager:
         owner's), by colour, card type, token-ness and, for a death, by
         who controls the creature. A transformed permanent has only its
         back face's abilities (CR 712.8e)."""
-        # Leaving the battlefield together with others (CR 614.12): the
+        # Leaving the battlefield together with others (CR 614.6, 101.4): the
         # answer was decided from the board before any of them left.
         decided = getattr(game, "_replacements_before_event", None)
         if decided and from_zone == "battlefield":
@@ -466,7 +466,7 @@ class ZoneManager:
         """Permanents leaving the battlefield in one event (CR 101.4: an
         instruction several players perform at once): a replacement that
         modifies how one of them leaves applies from the game state before
-        the event (CR 614.12), so it is decided for every one of them
+        the event (CR 614.6, 101.4), so it is decided for every one of them
         before the first leaves -- a replacement whose source leaves in the
         same event still applies to the others, whatever order the moves
         are made in."""
@@ -511,7 +511,7 @@ class ZoneManager:
 
     @staticmethod
     def _audit_simultaneous(game: "GameState", leaving, before) -> None:
-        """CR 614.12, restated from the raw replacement rules of the board
+        """CR 614.6 / 101.4, restated from the raw replacement rules of the board
         before the event: a permanent that left in it while some permanent
         then on the battlefield carried a graveyard-to-exile rule covering
         it is not in a graveyard. Observation only."""
@@ -523,7 +523,7 @@ class ZoneManager:
             if src is None or perm.zone == "battlefield":
                 continue
             rules_audit.check(
-                "614.12/replacement_from_board_before_event",
+                "614.6/replacement_applies_to_whole_event",
                 perm.zone != "graveyard",
                 f"{perm.name} went to a graveyard although "
                 f"{src.name}, on the battlefield as it left, exiles it "

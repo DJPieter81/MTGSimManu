@@ -6815,7 +6815,7 @@
     "All Is Dust",
     "SPELL:0:0"
    ],
-   "reason": "unit LE-C1: the same mass sacrifice through the edict executor (each player's described permanents leave in one event, replacements decided before it, CR 614.12); the log reads the funnel's per-card lines in place of the retired name-keyed handler's count"
+   "reason": "unit LE-C1: the same mass sacrifice through the edict executor (each player's described permanents leave in one event, replacements decided before it, CR 614.6); the log reads the funnel's per-card lines in place of the retired name-keyed handler's count"
   },
   {
    "pair": [

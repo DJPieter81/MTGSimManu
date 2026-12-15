@@ -101,7 +101,7 @@
    "MANA_ABILITY": 0.9448,
    "MODE": 0.7947,
    "REPLACEMENT": 0.0,
-   "SPELL": 0.7488,
+   "SPELL": 0.7487,
    "STATIC": 0.6313,
    "TRIGGERED": 0.8023,
    "UNKNOWN": 0.0
@@ -112,7 +112,7 @@
    "CONDITION": 1108,
    "DELAY": 16,
    "DURATION": 53,
-   "FILTER": 1529,
+   "FILTER": 1530,
    "ITERATION": 110,
    "NO_LEMMA": 1166,
    "QUANTITY": 133,
@@ -168,9 +168,9 @@
     "typed": 0
    },
    "SPELL": {
-    "share": 0.7488,
+    "share": 0.7487,
     "specs": 9998,
-    "typed": 7487
+    "typed": 7486
    },
    "STATIC": {
     "share": 0.6313,
@@ -1229,9 +1229,9 @@
     2
    ]
   ],
-  "typed": 32953,
-  "unmodelled": 11427,
-  "unmodelled_row_count": 1938,
+  "typed": 32952,
+  "unmodelled": 11428,
+  "unmodelled_row_count": 1939,
   "unmodelled_rows": [
    [
     "REPLACEMENT",

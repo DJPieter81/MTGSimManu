@@ -13844,7 +13844,7 @@ Both lenses refuted all three units in part. Batch A fixes what today's units in
 - **Discard credit:** it ignores whether the hand can meet the return condition (B4).
 - **Eldrazi Temple:** its restricted {C}{C} is modelled as unrestricted (MA-3).
 
-## Unit LE-C1: "exile, then sacrifice, then put back what was exiled" resolves through the grammar (rules; CR 608.2c, 701.21a, 614.12, 101.2; 2026-12-15)
+## Unit LE-C1: "exile, then sacrifice, then put back what was exiled" resolves through the grammar (rules; CR 608.2c, 701.21a, 614.6, 101.2; 2026-12-15)
 
 Planned and adversarially reviewed first (plan file, "LE-C plan review: answers"; 13 objections, all adopted). The five fields:
 1. **Symptom:** Living End *exiled* the creatures on both battlefields, so none died: no dies triggers, no persist, no graveyard. Under Grafdigger's Cage it left the graveyard creatures where they were, although they enter from exile. The same legacy resolver also ran for 19 other cards (Soulquake, Patriarch's Bidding, Rise of the Dark Realms, three planeswalker ultimates, ...): every one wiped both boards.
@@ -13858,13 +13858,13 @@ Planned and adversarially reviewed first (plan file, "LE-C plan review: answers"
 **Built** (tests red first, through the stack: `tests/test_each_player_exiles_sacrifices_then_returns_what_they_exiled.py`, 15):
 - **Grammar:** "all cards they exiled this way", "the cards you revealed this way", "each card they exiled this way" are the same reference to an earlier instruction's result as "the cards exiled this way" (participant `_THIS_WAY_RE`; 75 pool cards carry the reference). Living End types fully: EXILE, SACRIFICE, then MOVE of the EXILE's result, per player.
 - **Mass sacrifice** (`effect_executors.mass_sacrifice`, 18 pool cards print "sacrifice(s) all"): every permanent the description admits, no choice, described by the description owner.
-- **One event, replacements from before it** (`ZoneManager.simultaneous`, CR 614.12): the permanents leaving together have their graveyard-to-exile replacements decided before the first leaves, so a replacement whose source leaves in the same event still applies (Misery's Shadow test).
+- **One event, replacements from before it** (`ZoneManager.simultaneous`, CR 614.6, 101.4): the permanents leaving together have their graveyard-to-exile replacements decided before the first leaves, so a replacement whose source leaves in the same event still applies (Misery's Shadow test).
 - **Mass graveyard exile** (`mass_graveyard_exile`, 11 pool cards "exile all … cards from <graveyards>"): each named graveyard's described cards; a player-set actor names each player's own.
 - **Put what was exiled** (`exiled_to_battlefield`): each player puts their own part of the result onto the battlefield under their control, from exile (so a graveyard-entry prohibition does not apply, CR 101.2); enter effects run after every card has entered.
 - **Edict host** (`effect_views.strict_edict`): a mass graveyard exile and the put of its result may ride beside an edict.
 - **Retired:** `_g_mass_reanimate`, `_resolve_living_end`, and All Is Dust's name-keyed handler (registry 69 → 68).
 - **Derivations:** `has_graveyard_recursion` and `reanimates_from_graveyard` follow a graveyard → exile → battlefield chain (`_moves_graveyard_cards`), which is what the legacy fields said for Living End.
-- **Auditors** (each with its own snapshot, tested both ways): `614.12/replacement_from_board_before_event`, `406.2/exile_all_described`, `608.2c/put_what_was_exiled`, and `701.21a/edict` for "all" (none may stay).
+- **Auditors** (each with its own snapshot, tested both ways): `614.6/replacement_applies_to_whole_event`, `406.2/exile_all_described`, `608.2c/put_what_was_exiled`, and `701.21a/edict` for "all" (none may stay).
 - **AI consumer (B8):** the legacy resolver set the post-combo push windows from the engine (a B3 strategic flag). The engine now records a fact (`PlayerState.resolved_spells`), and the AI opens the windows itself on its next decision (`EVPlayer._react_to_own_board_reset`; constants moved to `ai/scoring_constants.py` unchanged). Tests: the windows open after its own reset, once, and not after an opponent's.
 - **Rewritten tests** that endorsed the old reading: `test_grafdiggers_cage.py` (Living End under Cage now returns), the deferred-enter, mutation-race and transformed-face tests (through the stack).
 
@@ -13881,3 +13881,14 @@ Refuted in part. Timing held in eight instrumented games: the windows open in th
 7. **Decision tests.** **Added:** the goal advances once the reset resolves, and the cursor reset. A full `decide_main_phase` game-level test is recorded with LE-C3.
 
 **CI:** the effect-parser ratchet (run with `--pool` in CI) wanted its legacy-fallback count lowered 3076 → 3062 (the deleted gate's cards). Two tests pinned the deleted handler's name; they are updated.
+
+### LE-C1 review, rules lens: answers
+Refuted in part. Living End itself resolves as printed in every probe except dies-trigger timing. Verified correct: Rest in Peace, stolen creatures, indestructible, front faces in graveyards, and All Is Dust now taking coloured lands.
+1. **The grammar widening dropped type qualifiers (added by this unit; latent).** "All creature cards revealed this way" and "each creature card milled this way" were bound to the whole result: 27 pool cards changed parse, none executable yet. **Fixed:** after "all" / "each" only a bare noun is the whole result, and a typed noun stays with the filter. 9 cards now change parse versus before the unit, each a whole-result reference. The census records +1 unmodelled span as the correction. Test red first.
+2. **The put-back auditor fired when an enter effect exiled a returned card** (Solitude, in at least 5 registered lists). **Fixed:** the put is audited after every card has entered and before any enter effect runs. Test red first.
+3. **The edict auditor counted a persist or undying creature's return as "still controlled".** **Fixed:** it keys on the object, `(instance_id, battlefield_entry_seq)` (CR 400.7). Test red first (Kitchen Finks).
+4. **Dies triggers resolve mid-resolution** (modular moves counters onto a creature about to be sacrificed; an Ajani transform happens mid-event; `_sacrifice` does not recheck the object). Pre-existing, newly exercised. **TRIG-DEFER**, now with these probes as its cases.
+5. **Enter effects run inside the spell, with no stack.** Pre-existing; **TRIG-DEFER**. The docstring's CR 603.3 claim is narrowed to "after all have entered".
+6. **"All other … they control" was accepted as a mass sacrifice.** **Fixed:** refused. Restore Balance's bare "creatures" is recorded (not executable; whole card refused).
+7. **Wrong citation:** CR 614.12 is about entering. **Corrected** to CR 614.6 and 101.4: the replacement exists as the one event happens. Audit id `614.6/replacement_applies_to_whole_event`. The audit still uses the funnel's matcher `_rule_covers`, which is the question under test only for timing; recorded.
+8. **The AI cursor across games.** Already fixed in the strategy follow-up (keyed on the player state).

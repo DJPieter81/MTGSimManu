@@ -964,7 +964,8 @@ def _put_exiled(ctx: Resolution, s: EffectSpec,
     101.4) under the player who puts it, through the zone funnel; a card no
     permanent can be stays in exile (CR 400.4a). Their enter effects run
     once all of them have entered, so each sees the finished board (CR
-    603.3, 603.6a)."""
+    603.6a); they still run inside the resolution, not from the stack
+    afterwards (CR 603.3; unit TRIG-DEFER)."""
     game = ctx.game
     cause = getattr(_source_object(ctx), "name", "")
     before = _exiled_before(ctx, s, actors)
@@ -983,10 +984,12 @@ def _put_exiled(ctx: Resolution, s: EffectSpec,
                         f"onto the battlefield for P{putter + 1}")
         entered.append((card, putter))
         moved.setdefault(putter, []).append(handle_of(card))
+    # The put is audited as it happens: what the cards' enter effects then
+    # do (one exiling another) is a later event.
+    _audit_exiled_put(ctx, before)
     for card, putter in entered:
         if card.zone == "battlefield":
             game._handle_permanent_etb(card, putter)
-    _audit_exiled_put(ctx, before)
     return Outcome(bool(moved), {p: tuple(v) for p, v in moved.items()})
 
 
@@ -1015,10 +1018,10 @@ def _exiled_before(ctx: Resolution, s: EffectSpec,
 
 
 def _audit_exiled_put(ctx: Resolution, before) -> None:
-    """CR 608.2c / 110.2, restated from the zones: every permanent card of
-    the result that was in exile as the put began entered the battlefield
-    under the player who put it (it may have left again since, by an
-    enter effect, but it is not in exile). Observation only."""
+    """CR 608.2c / 110.2, restated from the zones once every card has
+    entered and before any enter effect runs: every permanent card of the
+    result that was in exile as the put began is on the battlefield under
+    the player who put it. Observation only."""
     from . import rules_audit
     if not rules_audit.enabled():
         return
@@ -1026,8 +1029,7 @@ def _audit_exiled_put(ctx: Resolution, before) -> None:
         if {t.value for t in card.template.card_types} & {"instant",
                                                           "sorcery"}:
             continue
-        ok = card.zone != "exile" and (card.zone != "battlefield"
-                                       or card.controller == putter)
+        ok = card.zone == "battlefield" and card.controller == putter
         rules_audit.check(
             "608.2c/put_what_was_exiled", ok,
             f"{card.name}, exiled by this resolution, did not enter the "
@@ -2599,10 +2601,13 @@ def mass_sacrifice(s: EffectSpec) -> bool:
     701.21a): no count and no choice -- the description names every
     permanent it admits (the grammar types "all <noun>" as a filter
     subject with no amount, as it does for "destroy all")."""
-    subj = s.subject
+    subj, f = s.subject, s.filter
+    # "all other creatures they control" (other than the ones chosen, or
+    # than the source) is another instruction: refused.
     return (s.verb is Verb.SACRIFICE and s.amount is None
             and isinstance(subj, Selector)
-            and subj.kind is SelectorKind.FILTER)
+            and subj.kind is SelectorKind.FILTER
+            and not (isinstance(f, CardFilter) and f.other))
 
 
 def _sacrifice_supported(s: EffectSpec) -> bool:
@@ -2671,7 +2676,7 @@ def execute_sacrifice(ctx: Resolution, s: EffectSpec,
     before = _edict_before(ctx, s, actors)
     # Then one simultaneous move (CR 101.4): every replacement that would
     # modify how one of them leaves is decided from the board before any
-    # of them has left (CR 614.12).
+    # of them has left (CR 614.6, 101.4).
     leaving = [perm for player in actors for perm in chosen[player]]
     with ctx.game.zone_mgr.simultaneous(ctx.game, leaving):
         for perm in leaving:
@@ -2714,7 +2719,7 @@ def _edict_before(ctx: Resolution, s: EffectSpec,
     from . import rules_audit
     if not rules_audit.enabled() or not _edict_audited(s.filter):
         return {}
-    return {p: frozenset(perm.instance_id
+    return {p: frozenset((perm.instance_id, perm.battlefield_entry_seq)
                          for perm in ctx.game.players[p].battlefield
                          if _edict_matches(perm, s.filter))
             for p in actors}
@@ -2732,8 +2737,10 @@ def _audit_edict(ctx: Resolution, s: EffectSpec, actors: Tuple[int, ...],
         return
     for player in actors:
         could = before.get(player, frozenset())
+        # The same object (CR 400.7): a persist creature that returned is a
+        # new one, not a permanent the edict left.
         left = sum(1 for perm in ctx.game.players[player].battlefield
-                   if perm.instance_id in could)
+                   if (perm.instance_id, perm.battlefield_entry_seq) in could)
         # "all": none of them may stay. Read from the raw spec, not the
         # executor's predicate.
         want = (0 if s.amount is None

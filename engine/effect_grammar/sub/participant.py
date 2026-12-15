@@ -422,6 +422,12 @@ def _object_ref(t: str) -> Optional[_Rel]:
                    {OBJECT}, None, pending)
     m = _THIS_WAY_RE.match(t)
     if m is not None:
+        # After "all" / "each" only a bare noun ("all cards", "each card")
+        # is the whole result; "all creature cards revealed this way" is
+        # the described subset of it, and stays with the filter (CR 608.2c).
+        if m.group("det") in ("all", "all the", "each") and \
+                len(m.group("noun").split()) > 1:
+            return None
         r = _noun(m.group("noun") or m.group("bare"))
         if r is None or m.group("part") not in _PARTICIPLES:
             return None
