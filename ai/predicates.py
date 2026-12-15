@@ -485,3 +485,25 @@ def graveyard_target_removal(host):
                 and owner.of.index == named.index:
             return named.index, True
     return None
+
+
+def resets_boards_from_graveyards(template) -> bool:
+    """Does this spell, as the engine performs it, take every creature off
+    the battlefield and refill it from what the graveyards held? Read from
+    its typed spell host: a mass sacrifice by a set of players and the put
+    onto the battlefield of what an earlier instruction exiled
+    (`effect_executors.mass_sacrifice`, `exiled_to_battlefield`), on a host
+    the effect dispatcher runs (`effect_carrier.spell_family`). A sweeper
+    or a return to hand is not one; nor is a host the engine refuses."""
+    effects = getattr(template, "effects", None)
+    host = effects.spell(0) if effects is not None else None
+    if host is None:
+        return False
+    from engine.effect_carrier import spell_family
+    from engine.effect_executors import exiled_to_battlefield, mass_sacrifice
+    from engine.effect_spec import iter_specs
+    if spell_family(template) is None:
+        return False
+    specs = list(iter_specs(host.specs))
+    return (any(mass_sacrifice(s) for s in specs)
+            and any(exiled_to_battlefield(s) for s in specs))

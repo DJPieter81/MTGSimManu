@@ -446,18 +446,19 @@ class EVPlayer:
 
     def _react_to_own_board_reset(self, game: "GameState", me) -> None:
         """Read the spells of mine that resolved since my last decision;
-        one that resets both boards to the graveyards' creatures
-        (`has_symmetric_reanimation`) opens the post-payoff windows."""
+        one whose typed host resets both boards to the graveyards'
+        creatures (`predicates.resets_boards_from_graveyards`) opens the
+        post-payoff windows."""
+        from ai.predicates import resets_boards_from_graveyards
         from ai.scoring_constants import (POST_BOARD_RESET_AGGRESSION_TURNS,
                                           POST_BOARD_RESET_PUSH_TURNS)
         log = me.resolved_spells
-        seen = getattr(self, '_resolved_seen', 0)
-        if seen > len(log):              # a new game's player state
+        owner, seen = getattr(self, '_resolved_seen', (None, 0))
+        if owner != id(me):                  # another player state: a new game
             seen = 0
         fresh = log[seen:]
-        self._resolved_seen = len(log)
-        if not any(getattr(t, 'has_symmetric_reanimation', False)
-                   for t in fresh):
+        self._resolved_seen = (id(me), len(log))
+        if not any(resets_boards_from_graveyards(t) for t in fresh):
             return
         if self.goal_engine:
             self.goal_engine.advance_goal(game, reason='post_combo_aggression')

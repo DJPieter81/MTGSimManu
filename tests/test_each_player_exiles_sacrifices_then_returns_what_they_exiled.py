@@ -282,3 +282,39 @@ def test_the_mass_sacrifice_is_typed_not_name_keyed(card_db):
     from engine.effect_views import FAMILY_EDICT
     assert "All Is Dust" not in EFFECT_REGISTRY._handlers
     assert spell_family(card_db.get_card("All Is Dust")) == FAMILY_EDICT
+
+
+def test_a_sweeper_that_resets_no_board_from_graveyards_opens_no_window(
+        card_db):
+    """A one-sided or symmetric sweeper is not a reset that refills the
+    boards from the graveyards, whatever a text proxy says of it."""
+    game = _game()
+    _mk(game, card_db, "Grizzly Bears", 1, "battlefield")
+    _resolve(game, card_db, "Shadows' Verdict")
+    me = game.players[0]
+    _ai(game, 0)._react_to_own_board_reset(game, me)
+    assert me.aggression_boost_turns == 0 and me.post_combo_push_turns == 0
+
+
+def test_the_ai_advances_its_goal_once_its_board_reset_has_resolved(card_db):
+    game = _game()
+    _mk(game, card_db, "Street Wraith", 0, "graveyard")
+    player = _ai(game, 0)
+    before = player.goal_engine.current_goal_idx
+    _resolve(game, card_db, "Living End")
+    player._react_to_own_board_reset(game, game.players[0])
+    assert player.goal_engine.current_goal_idx == before + 1
+
+
+def test_a_new_player_state_resets_what_the_ai_has_read(card_db):
+    """A new game's player state is read from its start, even when its
+    log is as long as the last game's."""
+    game = _game()
+    player = _ai(game, 0)
+    _resolve(game, card_db, "Living End")
+    player._react_to_own_board_reset(game, game.players[0])
+    game2 = _game()
+    _resolve(game2, card_db, "Living End")
+    me2 = game2.players[0]
+    player._react_to_own_board_reset(game2, me2)
+    assert me2.post_combo_push_turns > 0

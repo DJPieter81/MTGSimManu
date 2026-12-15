@@ -161,7 +161,6 @@ TABLE_CARRIERS = {
     "clause_resolver._a_energy_damage": "E1",
     "oracle_resolver.resolve_self_cast_trigger": "E2",
     "clause_resolver._reanimate_ability": "E2",
-    "clause_resolver._g_mass_reanimate": "E2",
     "clause_resolver._bounce_shape": "E2",
     "oracle_resolver._resolve_mass_mode_clause": "E2",
     "clause_resolver._card_flow_effects": "E3",

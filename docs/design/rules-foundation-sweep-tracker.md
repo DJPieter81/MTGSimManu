@@ -13869,3 +13869,15 @@ Planned and adversarially reviewed first (plan file, "LE-C plan review: answers"
 - **Rewritten tests** that endorsed the old reading: `test_grafdiggers_cage.py` (Living End under Cage now returns), the deferred-enter, mutation-race and transformed-face tests (through the stack).
 
 **Not claimed:** "resolves as printed". Dies triggers still resolve inline, mid-event (CR 603.3 says they wait): **TRIG-DEFER**, its own unit. The AI projection of Living End (both boards leaving; Cage not stopping it) is **LE-C3**.
+
+### LE-C1 review, strategy lens: answers
+Refuted in part. Timing held in eight instrumented games: the windows open in the same main phase as before, and a new EVPlayer is built each game.
+1. **The push reaction keyed on a text proxy (added by this unit, B1).** `has_symmetric_reanimation` (a substring parse, 12 instants and sorceries) opened the windows after Shadows' Verdict, Cry of the Carnarium and Empty the Catacombs. **Fixed:** `ai.predicates.resets_boards_from_graveyards` reads the typed host the dispatcher runs (a mass sacrifice plus the put of an exile's result). Negative test with a flagged sweeper, red first.
+2. **The AI still values the 18 cards that now resolve as nothing (B8).** No registered deck plays them. **Recorded with LE-C2:** an AI guard that values a spell only when the engine can perform its host.
+3. **Two consumers still read Cage as stopping Living End:** `sideboard_solver._clause_gy_hate` (opt-in backend) and `discard_advisor._threatens_graveyards`. **Added to LE-C3's scope.**
+4. **The projection adds the returned creatures and removes neither board** (pre-existing). Sacrificed creatures now refill the graveyards for a second Living End. **LE-C3.**
+5. **The cursor reset compared lengths.** **Fixed:** it is keyed on the player state's identity; test red first.
+6. **A cascade that is the loop's last action opens the windows in main phase 2,** one combat later than before. Rare; recorded.
+7. **Decision tests.** **Added:** the goal advances once the reset resolves, and the cursor reset. A full `decide_main_phase` game-level test is recorded with LE-C3.
+
+**CI:** the effect-parser ratchet (run with `--pool` in CI) wanted its legacy-fallback count lowered 3076 → 3062 (the deleted gate's cards). Two tests pinned the deleted handler's name; they are updated.
