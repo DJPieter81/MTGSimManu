@@ -378,6 +378,10 @@ def strict_damage(h: AbilityEffects) -> bool:
     if all(mass_damage(s) and _plain(s) for s in h.specs):
         # "~ deals N damage to each <description> [and each player]"
         # (unit MD): one mass damage, or it and its rider in one group.
+        # A chosen mode keeps the modal mass handler (tiers, "choose one")
+        # until its switch is proven against it (MD-2).
+        if h.kind is HostKind.MODE:
+            return False
         groups = {s.group for s in h.specs}
         return len(h.specs) == 1 or (len(groups) == 1
                                      and None not in groups)
