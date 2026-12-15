@@ -278,6 +278,13 @@ def _self_discard_scorer(game: "GameState", player_idx: int):
         if ('flashback' in t.tags
                 and not getattr(t, 'grants_flashback_to_gy_spells', False)):
             score += DISCARD_FLASHBACK_BONUS * future_discount
+        # A card whose own graveyard ability returns it (CR 113.6k) keeps
+        # its value there exactly as a flashback card does: discarding it
+        # is how it is played, so it is credited the same way and no
+        # "combo" tag protects it below.
+        returns_itself = gy_safe and returns_itself_from_graveyard(t)
+        if returns_itself:
+            score += DISCARD_FLASHBACK_BONUS * future_discount
 
         # High-CMC creatures are reanimation targets (generic fallback
         # for decks that don't declare a FILL_RESOURCE graveyard goal —
@@ -308,7 +315,8 @@ def _self_discard_scorer(game: "GameState", player_idx: int):
         # Combo pieces and key spells should be kept (lower score).
         # Exception: high-CMC creatures are reanimation targets.
         if any(tag in t.tags for tag in ('combo', 'tutor')):
-            if not (t.is_creature and t.cmc >= DISCARD_BIG_CREATURE_CMC_THRESHOLD):
+            if not (t.is_creature and t.cmc >= DISCARD_BIG_CREATURE_CMC_THRESHOLD) \
+                    and not returns_itself:
                 score -= DISCARD_COMBO_TUTOR_PROTECT
 
         # Removal is moderately important — slightly prefer to keep.
@@ -479,6 +487,24 @@ def serves_plan_from_graveyard(game: "GameState", player_idx: int,
                                   _reanimation_fuel_min_cmc(game, player_idx))
 
 
+def returns_itself_from_graveyard(template) -> bool:
+    """Does the card print a triggered ability that works from the
+    graveyard (CR 113.6k) and returns the card itself from there? Read from
+    the typed hosts (`AbilityEffects.from_zone`, the self-return shape the
+    executor binds), never from oracle text."""
+    from engine.effect_executors import self_return_from_graveyard
+    from engine.effect_spec import HostKind, iter_specs
+    effects = getattr(template, "effects", None)
+    for face in getattr(effects, "faces", None) or ():
+        for h in face:
+            if h.kind is HostKind.TRIGGERED \
+                    and getattr(h, "from_zone", "") == "graveyard" \
+                    and any(self_return_from_graveyard(s)
+                            for s in iter_specs(h.specs)):
+                return True
+    return False
+
+
 def _usable_from_graveyard(card: "CardInstance", gy_safe: bool,
                             reanimation_min_cmc) -> bool:
     """Would this card still serve its plan role FROM the graveyard?
@@ -495,7 +521,8 @@ def _usable_from_graveyard(card: "CardInstance", gy_safe: bool,
         return True
     if t.escape_cost is not None or 'flashback' in (t.tags or set()):
         return True
-    return False
+    # A card whose own graveyard ability returns it (unit GZ).
+    return returns_itself_from_graveyard(t)
 
 
 def _plan_role_protected_ids(game: "GameState", player_idx: int,

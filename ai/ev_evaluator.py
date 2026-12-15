@@ -2113,6 +2113,29 @@ def _expires_this_turn(game, player_idx, card) -> bool:
     return expires_this_turn(game, player_idx, card)
 
 
+def _cast_trigger_returns(card: "CardInstance", game: "GameState",
+                          player_idx: int) -> list:
+    """The creature cards casting `card` would return from the caster's
+    graveyard to the battlefield: the cast triggers the engine performs for
+    that cast (`effect_carrier.performed_cast_triggers`) whose source is in
+    the caster's graveyard and whose instruction is the self-return to the
+    battlefield (`effect_executors.self_return_from_graveyard`)."""
+    from engine.effect_carrier import _ability_controller, performed_cast_triggers
+    from engine.effect_executors import self_return_from_graveyard
+    from engine.effect_spec import iter_specs
+    out = []
+    for src, h in performed_cast_triggers(game, player_idx, card):
+        if getattr(src, "zone", None) != "graveyard" \
+                or _ability_controller(src) != player_idx \
+                or not getattr(src.template, "is_creature", False):
+            continue
+        if any(self_return_from_graveyard(s)
+               and getattr(s.dest, "zone", None) == "battlefield"
+               for s in iter_specs(h.specs)):
+            out.append(src)
+    return out
+
+
 def _project_spell(card: "CardInstance", snap: EVSnapshot,
                    dk: Optional[DeckKnowledge] = None,
                    game: "GameState" = None, player_idx: int = 0,
@@ -2322,6 +2345,23 @@ def _project_spell(card: "CardInstance", snap: EVSnapshot,
     #     overvalues the spell when opp has a bigger graveyard.  LE-A2.
     is_symmetric_reanimation = getattr(t, 'has_symmetric_reanimation', False)
 
+    # What this cast's own cast triggers put onto the battlefield: a card a
+    # graveyard-homed ability returns (units GZ, OC; CR 113.6k, 603.2), read
+    # from the triggers the engine will perform for this cast. Only a cast
+    # sets them off -- not an ability, not a spell already on the stack.
+    if game is not None and not as_ability and not on_stack:
+        for returned in _cast_trigger_returns(card, game, player_idx):
+            rt = returned.template
+            p = max(0, rt.power or 0)
+            projected.my_power += p
+            projected.my_toughness += max(0, rt.toughness or 0)
+            projected.my_creature_count += 1
+            kws = {kw.value if hasattr(kw, 'value') else str(kw).lower()
+                   for kw in getattr(rt, 'keywords', set())}
+            if kws & {'flying', 'menace', 'trample'}:
+                projected.my_evasion_power += p
+            if 'lifelink' in kws:
+                projected.my_lifelink_power += p
     if is_symmetric_reanimation and game:
         # Credit my side using actual GY contents, same as the one-sided
         # path — but ALSO credit opp's side using their GY contents.

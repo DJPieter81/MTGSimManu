@@ -13780,3 +13780,29 @@ Found by the GZ/OC rules-lens review (the standing per-unit review, re-run after
 - **Enters tapped:** it is applied as a tap after entry for nonland permanents, so Amulet of Vigor misses it. This is an engine-wide class.
 
 **AI consumer (B8):** none of F1–F3 changes a choice. GZ's own AI consumer gap is units GZ-AI1/2, next.
+
+## Units GZ-AI1 and GZ-AI2: the AI consumers of GZ and OC (AI; blind-spot class B8; 2026-12-15)
+
+From the GZ/OC strategy-lens review. Units GZ and OC changed no `ai/` file, so the engine performed Vengevine's return and the AI ignored it. The five fields:
+1. **Symptom:** with two Vengevines in the graveyard, the AI scored a second creature spell the same as with none. It cycled where two creature casts were exact lethal. It also protected Vengevine from discard (−30, `combo` tag) and binned castable threats.
+2. **Root cause:**
+   - the cast projection (`ai.ev_evaluator._project_spell`) read no cast trigger except draws (`combo_calc._cast_triggers_draw`);
+   - the discard ranking had no notion of a card whose own graveyard ability returns it.
+3. **Class:** B8, a rules unit without its AI consumer.
+4. **Detector:** process. Every rules unit names its AI consumer and lands a decision test, or records why none is needed (CLAUDE.md B8).
+5. **Sweep:** Vengevine is the only registered card with a graveyard self-return (review deck scan).
+
+**Built** (red first):
+- **GZ-AI1:** `_project_spell` adds what the cast's own performed cast triggers put onto the battlefield (`_cast_trigger_returns`: a graveyard source owned by the caster, running the self-return-to-battlefield shape). Tests: `tests/test_a_cast_that_returns_a_card_from_the_graveyard_projects_it.py` (3; the Nth-spell case red first).
+  - Also fixed: `combo_calc._cast_triggers_draw` reads the ability's controller (`_ability_controller`), not `src.controller`, which is stale for a graveyard card.
+- **GZ-AI2:** `ai.discard_advisor.returns_itself_from_graveyard`, read from the typed hosts.
+  - Such a card is usable from the graveyard (`_usable_from_graveyard`) and credited like flashback.
+  - The `combo` tag no longer protects it.
+  - The reviewer's probe hands now bin Vengevine first (90 vs 0).
+  - Tests: `tests/test_a_card_that_returns_itself_from_the_graveyard_is_discarded_first.py` (2; red first).
+- **Checks:** digest byte-identical; one anchor turn-only drift (Hollow One beats Eldrazi Ramp a turn sooner, 6 → 5), refreshed.
+
+**Not built (recorded):**
+- **GZ-AI1b, the planner lookahead.** The turn planner's `VirtualBoard`/`VirtualSpell` model carries no cast tally. So "cast creature 1 to enable creature 2's return" is not seen, and the reviewer's lethal probe still cycles. The planner needs a per-turn cast tally on the virtual board, and a virtual spell that knows the returns its Nth cast triggers.
+- **GZ-AI3:** opponents' threat and removal valuations do not see a self-returning creature (exile over destroy).
+- **The clean Hollow One A/B** (`38b0d898` vs head, n≥100, with a return counter) waits on GZ-AI1b, since the projection alone cannot change the first-cast decision.
