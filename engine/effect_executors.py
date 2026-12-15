@@ -634,8 +634,9 @@ def _put_searched(ctx: Resolution, s: EffectSpec,
                     or all(card is not c for c in game.players[p].library):
                 continue
             if zone == "battlefield" and card.template.is_land:
-                LandManager.put_land_from_library(game, card, p,
-                                                  s.dest.tapped, cause)
+                if not LandManager.put_land_from_library(
+                        game, card, p, s.dest.tapped, cause):
+                    continue
                 LandManager.trigger_landfall(game, p)
             elif zone == "battlefield":
                 if _NONPERMANENT_TYPES & set(card.template.card_types):
@@ -694,9 +695,10 @@ def _put_land_from_hand(ctx: Resolution, s: EffectSpec) -> Outcome:
         return Outcome(False, {})
     card = picked[0]
     played = player.lands_played_this_turn
-    LandManager.enter_land(
-        ctx.game, card, ctx.controller, "hand", s.dest.tapped,
-        getattr(_source_object(ctx), "name", ""))
+    if not LandManager.enter_land(
+            ctx.game, card, ctx.controller, "hand", s.dest.tapped,
+            getattr(_source_object(ctx), "name", "")):
+        return Outcome(False, {})
     # The put is audited as it happens: what the land's entry then sets
     # off (a bounce land returning itself) is a later event (CR 603.2).
     _audit_land_put(ctx, card, played)

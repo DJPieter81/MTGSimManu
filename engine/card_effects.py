@@ -2199,7 +2199,7 @@ def phelia_end_step(game, card, controller, targets=None, item=None):
         if exiled_card in owner.exile:
             # CR 400.7 / 306.5b: it returns as a new object under its
             # owner's control (a planeswalker at printed loyalty).
-            game.zone_mgr.move_card(game, exiled_card, "exile", "battlefield",
+            game.zone_mgr.move_card(game, exiled_card, "exile", "battlefield",  # entry-refusal-allow: from exile, which no entry prohibition covers
                                     controller_override=owner_idx)
             game.log.append(
                 f"T{game.display_turn}: "
@@ -2498,8 +2498,8 @@ def scapeshift_resolve(game, card, controller, targets=None, item=None):
             continue  # safety guard (shouldn't happen in Phase 1)
         # Enters tapped, by its own entry rules too (the land-entry owner;
         # Amulet/Spelunking untap in Phase 2).
-        _LM.enter_land(game, land, controller, "library", True, "")
-        lands_entered.append(land)
+        if _LM.enter_land(game, land, controller, "library", True, ""):
+            lands_entered.append(land)
 
     # ── Phase 2: fire ETBs in LIFO order (MTG stack semantics) ──────
     # When multiple triggers go on the stack simultaneously the

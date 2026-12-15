@@ -121,3 +121,19 @@ def test_the_audit_fires_when_a_countered_cast_skips_its_triggers(
     game = _board(card_db)
     _cast(game, card_db, "Grizzly Bears")
     assert _pass_violations(audit)
+
+
+def test_a_spell_countered_as_it_is_cast_does_not_trigger_its_own_graveyard_ability(
+        card_db):
+    # The cast triggers trigger at the cast event (CR 601.2i, 603.2), while
+    # the spell is on the stack -- where its graveyard-only ability does not
+    # function (CR 113.6k). Being countered afterwards puts it into the
+    # graveyard too late to see its own cast.
+    game = _board(card_db)
+    chalice = next(c for c in game.players[1].battlefield
+                   if c.name == "Chalice of the Void")
+    chalice.other_counters["charge"] = 4
+    game.callbacks.choose_optional_effect = lambda *a, **k: True
+    _cast(game, card_db, "Grizzly Bears")
+    vine = _cast(game, card_db, "Vengevine")
+    assert vine.zone == "graveyard", "countered, and it did not return itself"

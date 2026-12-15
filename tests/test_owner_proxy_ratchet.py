@@ -38,3 +38,17 @@ def test_each_known_proxy_shape_is_seen_and_an_annotated_one_is_not():
         assert rx.search(line), cat
     allowed = shapes["target_count"] + f"  # {t.ALLOW} a combat question"
     assert t.ALLOW in allowed
+
+
+def test_an_entry_whose_answer_is_discarded_is_seen_and_an_annotated_one_is_not():
+    t = _tool()
+    ignored = "game.zone_mgr.move_card(game, c, 'library', 'battlefield')\n"
+    used = "ok = game.zone_mgr.move_card(game, c, 'library', 'battlefield')\n"
+    leaving = "game.zone_mgr.move_card(game, c, 'battlefield', 'graveyard')\n"
+    allowed = ("game.zone_mgr.move_card(game, c, 'exile', 'battlefield')"
+               f"  # {t.ENTRY_ALLOW} from exile\n")
+    assert len(t.ignored_entries_in(ignored)) == 1
+    assert t.ignored_entries_in(used) == []
+    assert t.ignored_entries_in(leaving) == []
+    assert t.ignored_entries_in(allowed) == []
+    assert len(t.ignored_entries_in("LandManager.enter_land(g, c, 0, 'library', True, '')\n")) == 1

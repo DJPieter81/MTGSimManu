@@ -785,15 +785,15 @@ class ManaPayment:
 
         def _generic_order(unit):
             # committed sources' spare units first; then repeatable sources;
-            # a sacrifice source last. Among the rest, a unit that can make
-            # no colour pays generic before one that can: spending it never
-            # costs a colour option, so the choice dominates (CR 106.1,
-            # 605.3a).
+            # a sacrifice source last. Which of the rest pays is the
+            # player's choice (CR 601.2g, 605.3a) and no fixed order
+            # dominates: a {C}-only unit is the only payer of a {C} symbol,
+            # a colourless utility land loses its own {T} ability, and a
+            # coloured land can strand a coloured spell. So no preference is
+            # made here (unit PAY-AI: the AI supplies reservations).
             on_committed = 0 if id(unit[0]) in committed_lands else \
                 1 + _is_sacrifice(unit[0])
-            coloured = any(o in "WUBRG" for o in unit[2])
-            return (on_committed, _is_creature_source(unit[0]), coloured,
-                    len(unit[2]))
+            return (on_committed, _is_creature_source(unit[0]), len(unit[2]))
 
         for unit in sorted((u for u in unit_pool if u[3] is None),
                            key=_generic_order):

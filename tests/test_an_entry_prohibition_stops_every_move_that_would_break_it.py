@@ -153,3 +153,39 @@ def test_the_audit_fires_when_a_move_breaks_the_prohibition(card_db, audit,
     bear = _put(game, card_db, "Grizzly Bears", "graveyard")
     game.zone_mgr.move_card(game, bear, "graveyard", "battlefield")
     assert _entry_violations(audit)
+
+
+@pytest.mark.parametrize("name", ["Kitchen Finks", "Young Wolf"])
+def test_a_dies_return_keyword_cannot_return_a_card_under_the_static(
+        card_db, name):
+    # Persist and undying are dies triggers that return the card from the
+    # graveyard (CR 702.79a, 702.93a): the prohibition stops that return.
+    game = _game()
+    _put(game, card_db, "Grafdigger's Cage", "battlefield", idx=1)
+    creature = _put(game, card_db, name, "battlefield")
+    game._creature_dies(creature)
+    assert creature.zone == "graveyard"
+    assert creature not in game.players[0].battlefield
+
+
+def test_a_refused_tutor_put_sets_off_no_enter_effects(card_db):
+    # Green Sun's Zenith-style: the found creature card can't enter, so
+    # its enter ability (Elvish Visionary draws) does not happen.
+    from engine.activated_effects import put_tutor_target
+    game = _game()
+    _put(game, card_db, "Grafdigger's Cage", "battlefield", idx=1)
+    _put(game, card_db, "Island", "library")
+    elf = _put(game, card_db, "Elvish Visionary", "library")
+    hand_before = len(game.players[0].hand)
+    put_tutor_target(game, elf, 0, {"dest": "battlefield"}, cause="test")
+    assert elf.zone == "library"
+    assert len(game.players[0].hand) == hand_before
+
+
+def test_a_refused_fetch_sets_off_no_landfall(card_db):
+    from engine.land_manager import LandManager
+    game = _game()
+    _put(game, card_db, "Grafdigger's Cage", "battlefield", idx=1)
+    arbor = _put(game, card_db, "Dryad Arbor", "library")
+    entered = LandManager.put_land_from_library(game, arbor, 0, False, "test")
+    assert entered is False and arbor.zone == "library"

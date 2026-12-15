@@ -82,3 +82,29 @@ def test_a_returner_in_an_opponents_graveyard_is_not_mine(card_db):
     _cast_one_creature_earlier(game, card_db)
     bear = _add(game, card_db, "Grizzly Bears", "hand")
     assert _projected_power(game, bear) == 2
+
+
+def test_a_return_an_entry_prohibition_refuses_is_not_projected(card_db):
+    # The engine refuses the return under "creature cards in graveyards
+    # can't enter the battlefield" (CR 101.2), so the projection must not
+    # count it (the AI asks the same owner: ZoneManager.entry_prohibited).
+    game = _game()
+    for _ in range(4):
+        _add(game, card_db, "Mountain", "battlefield")
+    _add(game, card_db, "Grafdigger's Cage", "battlefield", idx=1)
+    _add(game, card_db, "Vengevine", "graveyard")
+    _cast_one_creature_earlier(game, card_db)
+    bear = _add(game, card_db, "Grizzly Bears", "hand")
+    assert _projected_power(game, bear) == 2
+
+
+def test_a_reanimation_spell_projects_no_creature_an_entry_prohibition_keeps(
+        card_db):
+    game = _game()
+    for _ in range(4):
+        _add(game, card_db, "Swamp", "battlefield")
+    _add(game, card_db, "Griselbrand", "graveyard")
+    persist = _add(game, card_db, "Persist", "hand")
+    assert _projected_power(game, persist) > 0, "control: it projects"
+    _add(game, card_db, "Grafdigger's Cage", "battlefield", idx=1)
+    assert _projected_power(game, persist) == 0

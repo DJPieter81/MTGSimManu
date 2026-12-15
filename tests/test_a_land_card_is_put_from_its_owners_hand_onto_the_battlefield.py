@@ -175,8 +175,9 @@ def test_the_audit_records_a_land_put_counted_as_a_land_played(
     real = LandManager.enter_land
 
     def counted(game, card, player_idx, from_zone, tapped, cause):  # the defect
-        real(game, card, player_idx, from_zone, tapped, cause)
+        entered = real(game, card, player_idx, from_zone, tapped, cause)
         game.players[player_idx].lands_played_this_turn += 1
+        return entered
     monkeypatch.setattr(LandManager, "enter_land", staticmethod(counted))
     game = _game(card_db)
     _cast(game, card_db, "Growth Spiral")

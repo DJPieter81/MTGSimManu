@@ -133,19 +133,3 @@ def test_the_audit_fires_when_an_equip_is_paid_with_nothing(card_db, audit,
     monkeypatch.setattr(game, "tap_lands_for_mana", lambda *a, **k: True)
     assert game.equip_creature(0, split, bear)
     assert _paid_violations(audit)
-
-
-# ── The payer spends generic from the least flexible source ──────────
-
-def test_a_generic_cost_is_paid_from_a_colourless_source_before_a_coloured_one(
-        card_db):
-    # Paying {1} with a {C}-only source never costs a colour the player
-    # may still need; paying it with a coloured land can (CR 106.1, 605.3a:
-    # the payer chooses, and a free choice that keeps strictly more
-    # options open dominates).
-    game = _game()
-    plains = _add(game, card_db, "Plains")
-    wastes = _add(game, card_db, "Wastes")
-    from engine.mana import ManaCost
-    assert game.tap_lands_for_mana(0, ManaCost(generic=1))
-    assert wastes.tapped and not plains.tapped

@@ -1,5 +1,5 @@
 {
-  "combined": "9269350d29aeb8c7a5f8e2537a11e723c028712a2485caf197d62499d138a238",
+  "combined": "8be05031ddeb84696ec6126e92d5c8c0dbe73c4fb7dab38a1c13488858134fc4",
   "comment": "sha256 of each seeded verbose game log (tools/seeded_game_digest.py). A pure refactor must reproduce every digest byte for byte.",
   "games": {
     "bo1|4c Omnath|Ruby Storm|57500": {
@@ -10,7 +10,7 @@
     },
     "bo1|Amulet Titan|Eldrazi Tron|54500": {
       "lines": 502,
-      "sha256": "45e76461a82e2cbd2604ad39384d258711d5df5adc2525d9265a1261a0284c6a",
+      "sha256": "3ecdbef4e702c5553e17ac7fc8b57c58903ea20d6aad94f2b21aa5cbe7dee02a",
       "turns": 7,
       "winner": "Eldrazi Tron"
     },
@@ -28,7 +28,7 @@
     },
     "bo1|Azorius Control|Azorius Control (WST)|53000": {
       "lines": 1005,
-      "sha256": "249c621b60bf35689c7adabb4a04fa06b61cc2d5b930a7066f1de8bbbd6907a3",
+      "sha256": "933ff37ec853b9df39aa957b4f0f42b6cd3356fb3168ea10b91fce92665ec418",
       "turns": 15,
       "winner": "Azorius Control"
     },
@@ -58,7 +58,7 @@
     },
     "bo1|Eldrazi Ramp|Broodscale Bloodchief|55500": {
       "lines": 730,
-      "sha256": "117b8c038ce83ec0a490be45fcfe51db55358e8cb121279485191a326ca2588b",
+      "sha256": "f0c89985a45f688c87f920788f548d079090304bccf9b596a9a4195b7ac3de60",
       "turns": 10,
       "winner": "Broodscale Bloodchief"
     },
@@ -69,8 +69,8 @@
       "winner": "Izzet Prowess"
     },
     "bo1|Instant Reanimator|Boros Ponza|55000": {
-      "lines": 932,
-      "sha256": "101417f6bf30018db509009535227a7ba469ace0e3979e886074a87d3e346717",
+      "lines": 933,
+      "sha256": "a0b9956e50906ba437e3c78388ec2d00b355597b32044543f32e05e4741cd2ed",
       "turns": 13,
       "winner": "Boros Ponza"
     },
@@ -105,9 +105,9 @@
       "winner": "Azorius Control"
     },
     "bo3|Azorius Control|Ruby Storm|58500|g2": {
-      "lines": 1183,
-      "sha256": "1fb67e96f3f6ba569c9e3fe47df7217d0d5801241df13a5caaa0043dac5a7f6b",
-      "turns": 15,
+      "lines": 989,
+      "sha256": "0dc5020266f0faf297dace3b850036be9d4989f3258335cb93d3cf5432f304e0",
+      "turns": 14,
       "winner": "Azorius Control"
     },
     "bo3|Boros Energy|Domain Zoo|58000|g1": {
@@ -136,7 +136,7 @@
     },
     "bo3|Jeskai Blink|Eldrazi Tron|59500|g3": {
       "lines": 671,
-      "sha256": "0943410b0987f8107e417c817674a9b567f78c5b0f632c129c1993d192d9c0f7",
+      "sha256": "9d4186820de237543b2e29b66955006dff45703afc9105fe13615fda58111318",
       "turns": 10,
       "winner": "Jeskai Blink"
     },

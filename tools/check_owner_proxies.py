@@ -27,6 +27,10 @@ per file and fails when a count GROWS over
                    source's own tap cost (CR 601.2g-h, 605.3a). Equip,
                    cycling and three runner activations paid this way let a
                    painland deal no damage and a rock pay nothing (unit MA-0).
+  entry_ignored    an entry to the battlefield whose answer is discarded
+                   (AST): the funnel may refuse it (CR 101.2), so every
+                   caller must act on the answer. Annotate a move that no
+                   prohibition can refuse with `# entry-refusal-allow:`.
   enter_queue      `.trigger_etb(` outside the enter owner. Owner:
                    GameState._handle_permanent_etb (CR 603.6a).
 
@@ -69,6 +73,52 @@ CATEGORIES = {
 }
 
 
+ENTRY_ALLOW = "entry-refusal-allow:"
+
+
+def _ignored_entries():
+    """`move_card(..., "battlefield")` / `enter_land` / `put_land_from_library`
+    used as a bare statement in engine/ or ai/: the funnel may refuse an
+    entry (an entry prohibition, CR 101.2), and a caller that discards the
+    answer runs the entry's follow-ups (enter triggers, landfall, a log of
+    the entry) for a card that never entered (review of unit GZ-F1)."""
+    out = []
+    for d in ("engine", "ai"):
+        for path in sorted((REPO_ROOT / d).rglob("*.py")):
+            rel = path.relative_to(REPO_ROOT).as_posix()
+            out.extend(ignored_entries_in(path.read_text(), rel))
+    return out
+
+
+def ignored_entries_in(src: str, rel: str = "<src>") -> list:
+    """The ignored entries in one source text (see `_ignored_entries`)."""
+    import ast
+    out = []
+    lines = src.splitlines()
+    for node in ast.walk(ast.parse(src)):
+        if not (isinstance(node, ast.Expr)
+                and isinstance(node.value, ast.Call)):
+            continue
+        call = node.value
+        f = call.func
+        name = f.attr if isinstance(f, ast.Attribute) \
+            else getattr(f, "id", None)
+        to = None
+        if name == "move_card":
+            if len(call.args) >= 4 and isinstance(call.args[3], ast.Constant):
+                to = call.args[3].value
+            for k in call.keywords:
+                if k.arg == "to_zone" and isinstance(k.value, ast.Constant):
+                    to = k.value.value
+        elif name in ("enter_land", "put_land_from_library",
+                      "put_land_onto_battlefield"):
+            to = "battlefield"
+        line = lines[node.lineno - 1]
+        if to == "battlefield" and ENTRY_ALLOW not in line:
+            out.append(f"{rel}:{node.lineno}: {line.strip()}")
+    return out
+
+
 def hits():
     out = {}
     for cat, (dirs, rx, owners) in CATEGORIES.items():
@@ -82,6 +132,7 @@ def hits():
                     if rx.search(line) and ALLOW not in line:
                         found.append(f"{rel}:{n}: {line.strip()}")
         out[cat] = found
+    out["entry_ignored"] = _ignored_entries()
     return out
 
 

@@ -133,9 +133,10 @@ def put_tutor_target(game: "GameState", found: "CardInstance",
     so they are on the permanent before the ETB fan-out (and before state-
     based actions can see a 0/0 body)."""
     if spec.get('dest') == 'battlefield':
-        game.zone_mgr.move_card(
-            game, found, found.zone, "battlefield",
-            cause=cause, controller_override=controller)
+        if not game.zone_mgr.move_card(
+                game, found, found.zone, "battlefield",
+                cause=cause, controller_override=controller):
+            return          # refused (CR 101.2): it stays where it was
         if spec.get('tapped'):
             found.tapped = True
         if entry_counters:

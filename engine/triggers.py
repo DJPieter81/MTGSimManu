@@ -129,13 +129,12 @@ class TriggerManager:
                 if ('top card' in w_oracle or 'top of your library' in w_oracle) and player.library:
                     top = player.library[0]
                     if top.template.is_land:
-                        game.zone_mgr.move_card(
-                            game, top, "library", "battlefield",
-                            cause=f"{watcher.name} → {top.name} enters tapped (land)",
-                            controller_override=controller,
-                        )
-                        top.tapped = True
-                        game._trigger_landfall(controller)
+                        if game.zone_mgr.move_card(
+                                game, top, "library", "battlefield",
+                                cause=f"{watcher.name} → {top.name} enters tapped (land)",
+                                controller_override=controller):
+                            top.tapped = True
+                            game._trigger_landfall(controller)
                     else:
                         game.draw_cards(controller, 1)
                         game.log.append(

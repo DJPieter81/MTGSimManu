@@ -13806,3 +13806,40 @@ From the GZ/OC strategy-lens review. Units GZ and OC changed no `ai/` file, so t
 - **GZ-AI1b, the planner lookahead.** The turn planner's `VirtualBoard`/`VirtualSpell` model carries no cast tally. So "cast creature 1 to enable creature 2's return" is not seen, and the reviewer's lethal probe still cycles. The planner needs a per-turn cast tally on the virtual board, and a virtual spell that knows the returns its Nth cast triggers.
 - **GZ-AI3:** opponents' threat and removal valuations do not see a self-returning creature (exile over destroy).
 - **The clean Hollow One A/B** (`38b0d898` vs head, n≥100, with a return counter) waits on GZ-AI1b, since the projection alone cannot change the first-cast decision.
+
+## Review round 2 on MA-0, GZ-F and GZ-AI: batch A fixes (rules and AI; 2026-12-15)
+
+Both lenses refuted all three units in part. Batch A fixes what today's units introduced, each red first (run on the old code from the pinned worktree):
+
+- **A1 (MA-0):** the "colourless pays generic first" key is **reverted**. Both reviewers showed it is not a dominance order:
+  - a {C}-only unit is the only payer of a {C} symbol (a Warping Wail stranded);
+  - colourless utility lands lose their own {T} abilities (Urza's Saga constructs 24 → 21 over 16 games; an Amulet game lost).
+
+  Which source pays is the player's choice (CR 601.2g, 605.3a). So the fixed key was B3, a strategic pick in the engine. Recorded as unit **PAY-AI**: the AI supplies reservations, and `held_instant_colors` has no production caller. The Orim's Chant strand it fixed is back to its pre-MA-0 state, and the wrong-rule test is deleted.
+- **A2 (GZ-F2 regression):** a spell countered as it is cast triggered its *own* graveyard ability from that cast. It had been moved to the graveyard before the cast-trigger pass. The pass now runs while the spell is on the stack (CR 601.2i, 113.6k), and the counter then removes the spell's own stack item by identity.
+- **A3 (GZ-F1's refusal):** callers that discarded `move_card`'s answer ran entry follow-ups for a card that never entered:
+  - the activated tutor put (Green Sun's Zenith → Elvish Visionary drew);
+  - the fetch (landfall counted for a refused Dryad Arbor);
+  - the Saga chapter III tutor, the top-card land put, the cast land search, the mass land put, and the searched/hand land puts.
+  
+  `LandManager.enter_land`, `put_land_onto_battlefield` and `put_land_from_library` now return whether the land entered, and every caller acts on it.
+  - **Detector:** owner-proxy category `entry_ignored`, an AST scan for an entry to the battlefield used as a bare statement. Baseline 0; one move from exile is annotated.
+- **A4:** persist and undying returned the card under Cage (their legacy shortcut bypasses the funnel). They now check the same owner (`ZoneManager.entry_prohibited`), and the creature simply dies.
+- **A5 (AI):** the cast-return projection and the one-sided reanimate projection skip a creature the prohibition keeps in the graveyard. The discard credit is withheld while a prohibition on *either* side bars the return (Cage is symmetric).
+  - The symmetric (Living End) branch is deliberately untouched: Living End returns cards from exile, which Cage does not cover. That's LE-C.
+
+**Checks:**
+- **Digest:** 6 games change, no flips. Azorius vs Storm g2 is back to the stranded Orim's Chant (the revert). Ponza activates Demolition Field instead of tapping it for mana.
+- **Anchor:** one turn-only drift, refreshed.
+
+**Recorded (batch B), each its own unit:**
+- **LE-C** (next): Living End exiles battlefield creatures instead of sacrificing them, and treats Cage as stopping a return from exile.
+- **PERSIST-F:** persist and undying skip the death fan-out, so "whenever a creature dies" observers miss them.
+- **MA-0b:** the cycling cost is built lossily (X, repeated and hybrid symbols); `can_cycle` refuses at life == cost.
+- **AURA-SBA:** CR 704.5m is missing, so GZ-F3 is parse-only, and its test was blind (B6).
+- **The Tron bonus:** `mana_payable(exclude=)` ignores it.
+- **CC-AI:** a countered-on-cast candidate is dropped even when its triggers carry value.
+- **Equip holdback:** equip can tap the source a held counterspell needs (profile gate).
+- **Land animation:** coloured pips are paid as generic.
+- **Discard credit:** it ignores whether the hand can meet the return condition (B4).
+- **Eldrazi Temple:** its restricted {C}{C} is modelled as unrestricted (MA-3).

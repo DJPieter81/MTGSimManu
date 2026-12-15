@@ -2217,9 +2217,11 @@ class GameRunner:
                         # Through the zone funnel (CR 400.7: a new object),
                         # then the one enter owner (CR 603.6a: its enter
                         # abilities trigger), as every other entry does.
-                        game.zone_mgr.move_card(game, best, "library",
-                                                "battlefield",
-                                                controller_override=active)
+                        if not game.zone_mgr.move_card(
+                                game, best, "library", "battlefield",
+                                controller_override=active):
+                            sagas_to_sacrifice.append(card)
+                            continue
                         best._game_state = game
                         game.log.append(f"T{game.display_turn} P{active+1}: "
                                         f"{card.name} tutors {best.name}")

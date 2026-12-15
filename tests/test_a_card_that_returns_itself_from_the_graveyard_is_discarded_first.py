@@ -62,3 +62,16 @@ def test_a_card_that_returns_itself_is_ranked_above_a_card_with_no_graveyard_rol
     bear = _add(game, card_db, "Grizzly Bears", "hand")
     # The returner is credited above a vanilla card of no special role.
     assert score(vine, 0) > score(bear, 0)
+
+
+def test_a_returner_is_not_credited_while_any_entry_prohibition_bars_its_return(
+        card_db):
+    # Grafdigger's Cage is symmetric: the owner's own Cage bars the return
+    # too, so the card has no graveyard value to credit.
+    from ai.discard_advisor import _self_discard_scorer
+    game = _game()
+    _add(game, card_db, "Grafdigger's Cage", "battlefield")      # our own
+    score, _safe = _self_discard_scorer(game, 0)
+    vine = _add(game, card_db, "Vengevine", "hand")
+    bear = _add(game, card_db, "Grizzly Bears", "hand")
+    assert score(vine, 0) <= score(bear, 0)

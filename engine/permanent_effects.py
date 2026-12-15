@@ -863,10 +863,17 @@ class PermanentEffects:
         # every death count, trigger and observer below stay silent.
         exiled_instead = game.zone_mgr.graveyard_exile_source(
             game, creature, "battlefield") is not None
+        # Undying and persist return the card from the graveyard (CR
+        # 702.79a, 702.93a): an entry prohibition stops that return (CR
+        # 101.2), so the creature simply dies.
+        from .zone_manager import ZoneManager
+        return_barred = ZoneManager.entry_prohibited(
+            game, creature, "graveyard") is not None
 
         # Replacement effects: counters must be readable BEFORE any cleanup.
         # Undying (CR 702.94): return to battlefield with +1/+1 counter if no +1/+1 counter.
-        if (not exiled_instead and Keyword.UNDYING in creature.keywords
+        if (not exiled_instead and not return_barred
+                and Keyword.UNDYING in creature.keywords
                 and creature.plus_counters == 0):
             if creature in game.players[controller].battlefield:
                 game.players[controller].battlefield.remove(creature)
@@ -884,7 +891,8 @@ class PermanentEffects:
             return
 
         # Persist (CR 702.78): return to battlefield with -1/-1 counter if no -1/-1 counter.
-        if (not exiled_instead and Keyword.PERSIST in creature.keywords
+        if (not exiled_instead and not return_barred
+                and Keyword.PERSIST in creature.keywords
                 and creature.minus_counters == 0):
             if creature in game.players[controller].battlefield:
                 game.players[controller].battlefield.remove(creature)

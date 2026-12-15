@@ -282,7 +282,12 @@ def _self_discard_scorer(game: "GameState", player_idx: int):
         # its value there exactly as a flashback card does: discarding it
         # is how it is played, so it is credited the same way and no
         # "combo" tag protects it below.
-        returns_itself = gy_safe and returns_itself_from_graveyard(t)
+        # The return needs the card to be able to enter from the graveyard:
+        # an entry prohibition on either side bars it (CR 101.2).
+        from engine.zone_manager import ZoneManager
+        returns_itself = (gy_safe and returns_itself_from_graveyard(t)
+                          and ZoneManager.entry_prohibited(
+                              game, card, "graveyard") is None)
         if returns_itself:
             score += DISCARD_FLASHBACK_BONUS * future_discount
 

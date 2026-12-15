@@ -748,11 +748,13 @@ def _ld_owner_searches_basic(game: "GameState", owner_idx: int,
         game, owner_idx, None, basics, ['W', 'U', 'B', 'R', 'G'])
     if choice is None:
         choice = basics[0]
-    LandManager.put_land_from_library(
+    entered = LandManager.put_land_from_library(
         game, choice, owner_idx, tapped,
         cause=f"{cause_name} basic-land replacement")
     game.shuffle_library(owner_idx)
     LandManager.note_library_search(game, owner_idx)
+    if not entered:
+        return
     LandManager.trigger_landfall(game, owner_idx)
     game.log.append(
         f"T{game.display_turn} P{owner_idx+1}: searches a basic "
@@ -1496,8 +1498,11 @@ def resolve_self_cast_trigger(game: "GameState", caster_idx: int,
                 # Temple over a basic), tie-break by name.
                 best = max(lands, key=lambda c: (
                     getattr(c.template, 'mana_count', 0) or 0, c.name))
-                game.zone_mgr.move_card(game, best, "library", "battlefield",
-                                        cause=f"{spell_cast.name} cast: land search")
+                if not game.zone_mgr.move_card(
+                        game, best, "library", "battlefield",
+                        cause=f"{spell_cast.name} cast: land search"):
+                    handled = True
+                    continue
                 game.log.append(
                     f"T{game.display_turn} P{caster_idx+1}: {spell_cast.name} "
                     f"cast — search land ({best.name})")

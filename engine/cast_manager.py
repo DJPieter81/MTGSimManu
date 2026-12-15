@@ -3375,9 +3375,21 @@ class CastManager:
                             f"countered ({lock.name})")
             lock = None
         if lock is not None:
+            # CR 603.3: a spell countered as it is cast has still been cast;
+            # every cast trigger it names triggers -- the watchers' (the
+            # carrier's, prowess-like, an ordinal head's) and its own. They
+            # trigger at the cast event, while the spell is on the stack
+            # (CR 601.2i, 603.2), so the pass runs before the counter moves
+            # it: a graveyard-homed ability of the spell's own card does not
+            # see its own cast (CR 113.6k).
+            CastManager._cast_trigger_pass(game, player_idx, card)
+            _audit_cast_trigger_pass(game, card)
             opp_idx = lock.controller
             charge = lock.other_counters.get("charge", 0)
-            item = game.stack.pop()
+            # The spell's own stack object, wherever the pass left it (a
+            # trigger it set off may sit above it).
+            item = stack_item
+            game.stack.remove(stack_item)
             # A countered spell "would be put into a graveyard from the
             # stack" — the one owner of that zone move applies the
             # alternate-cast replacements (a flashbacked spell is exiled,
@@ -3391,12 +3403,7 @@ class CastManager:
             game.log.append(
                 f"T{game.display_turn} P{opp_idx+1}: "
                 f"{lock.name}{label} counters {card.name}")
-            # CR 603.3: a spell countered as it is cast has still been cast;
-            # every cast trigger it names triggers -- the watchers' (the
-            # carrier's, prowess-like, an ordinal head's) and its own -- and
-            # those that use the stack go on it.
-            CastManager._cast_trigger_pass(game, player_idx, card)
-            _audit_cast_trigger_pass(game, card)
+            # The cast triggers that use the stack go on it (storm, cascade).
             CastManager.put_cast_triggers(game, stack_item)
             _audit_cascade_triggers_on_cast(game, card)
             _audit_cast_counter(game, card, stack_item)

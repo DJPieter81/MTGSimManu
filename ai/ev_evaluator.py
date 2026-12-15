@@ -2129,6 +2129,11 @@ def _cast_trigger_returns(card: "CardInstance", game: "GameState",
                 or _ability_controller(src) != player_idx \
                 or not getattr(src.template, "is_creature", False):
             continue
+        # The engine refuses a return an entry prohibition forbids (CR
+        # 101.2); the projection asks the same owner.
+        from engine.zone_manager import ZoneManager
+        if ZoneManager.entry_prohibited(game, src, "graveyard") is not None:
+            continue
         if any(self_return_from_graveyard(s)
                and getattr(s.dest, "zone", None) == "battlefield"
                for s in iter_specs(h.specs)):
@@ -2406,8 +2411,13 @@ def _project_spell(card: "CardInstance", snap: EVSnapshot,
         # Persist etc. target my graveyard, not opp's.
         me = game.players[player_idx]
         from engine.cards import CardType
+        # A creature an entry prohibition keeps in the graveyard (CR 101.2)
+        # is not one the spell can return: the same owner the engine asks.
+        from engine.zone_manager import ZoneManager
         gy_creatures = [c for c in me.graveyard
-                       if CardType.CREATURE in c.template.card_types]
+                        if CardType.CREATURE in c.template.card_types
+                        and ZoneManager.entry_prohibited(
+                            game, c, "graveyard") is None]
         if gy_creatures:
             best = max(gy_creatures, key=lambda c: (c.template.power or 0) + (c.template.toughness or 0))
             p = best.template.power or 0

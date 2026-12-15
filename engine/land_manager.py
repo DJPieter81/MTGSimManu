@@ -274,8 +274,13 @@ class LandManager:
             # router: `enter_land`). Then comes any conditional untap rider
             # ("Then if you control four or more lands, untap that land"),
             # whose count includes the land now on the battlefield.
-            LandManager.enter_land(game, best_land, player_idx, "library",
-                                   profile.target_enters_tapped, "")
+            if not LandManager.enter_land(game, best_land, player_idx,
+                                          "library",
+                                          profile.target_enters_tapped, ""):
+                game.log.append(
+                    f"T{game.display_turn} P{player_idx+1}: Crack "
+                    f"{fetch_name}{paid} -> {best_land.name} can't enter")
+                break
             if (profile.target_enters_tapped
                     and profile.untap_target_min_lands
                     and len(player.lands) >= profile.untap_target_min_lands):
@@ -317,7 +322,7 @@ class LandManager:
 
     @staticmethod
     def enter_land(game: "GameState", card, player_idx: int, from_zone: str,
-                   tapped: bool, cause: str) -> None:
+                   tapped: bool, cause: str) -> bool:
         """A land an effect puts onto the battlefield enters it under
         `player_idx` from `from_zone`, through the zone funnel. Putting a
         land is not playing one (CR 305.4), but it enters like any land:
@@ -331,13 +336,18 @@ class LandManager:
         Auditor `614.1d/land_entry`. The land's entry triggers and the
         statics that see it follow in `land_entered`; a simultaneous entry
         enters every land before any of them."""
-        game.zone_mgr.move_card(game, card, from_zone, "battlefield",
-                                cause=cause, controller_override=player_idx)
+        # False when the move is refused (an entry prohibition, CR 101.2):
+        # the land did not enter, and nothing its entry sets off happens.
+        if not game.zone_mgr.move_card(game, card, from_zone, "battlefield",
+                                       cause=cause,
+                                       controller_override=player_idx):
+            return False
         if tapped:
             card.tapped = True
         else:
             LandManager.settle_own_entry_tapped(game, card, player_idx)
         LandManager._audit_land_entry(game, card, player_idx, tapped)
+        return True
 
     @staticmethod
     def _audit_land_entry(game: "GameState", card, player_idx: int,
@@ -391,23 +401,26 @@ class LandManager:
     @staticmethod
     def put_land_onto_battlefield(game: "GameState", card, player_idx: int,
                                   from_zone: str, tapped: bool,
-                                  cause: str) -> None:
+                                  cause: str) -> bool:
         """A land an instruction puts onto the battlefield (one a search
         found, CR 701.19a; one from a hand, CR 305.4) enters
         (`enter_land`) and its entry sets off what it does
         (`land_entered`). Its caller fires landfall and its own triggers
         in their printed order."""
-        LandManager.enter_land(game, card, player_idx, from_zone, tapped,
-                               cause)
+        if not LandManager.enter_land(game, card, player_idx, from_zone,
+                                      tapped, cause):
+            return False
         LandManager.land_entered(game, card, player_idx)
+        return True
 
     @staticmethod
     def put_land_from_library(game: "GameState", card, player_idx: int,
-                              tapped: bool, cause: str) -> None:
+                              tapped: bool, cause: str) -> bool:
         """A land a search found enters the battlefield under its searcher
-        (`put_land_onto_battlefield` from the library)."""
-        LandManager.put_land_onto_battlefield(game, card, player_idx,
-                                              "library", tapped, cause)
+        (`put_land_onto_battlefield` from the library). False when its
+        entry is refused."""
+        return LandManager.put_land_onto_battlefield(game, card, player_idx,
+                                                     "library", tapped, cause)
 
     @staticmethod
     def note_library_search(game: "GameState", searcher_idx: int) -> None:
