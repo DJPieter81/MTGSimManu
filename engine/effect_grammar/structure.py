@@ -1299,8 +1299,14 @@ def _freeze_mode(ctx: _Ctx, b: _B, i: int) -> L1Host:
 # object into that zone ("when ~ dies, return ~ from your graveyard"), which
 # makes it a leaves-the-battlefield ability that looks back (CR 603.10a).
 _SELF_OUT_OF_GRAVEYARD = re.compile(r"(?<![\w~])~ from your graveyard\b")
+# The exception covers an Aura too: "when enchanted <object> dies / is put
+# into a graveyard / leaves the battlefield" triggers while the Aura is still
+# on the battlefield, before it goes to the graveyard as a state-based
+# action (CR 113.6k: "or, if the object is an Aura, that the object it
+# enchants leaves the battlefield").
 _HEAD_PUTS_INTO_GRAVEYARD = re.compile(
-    r"^(?:when|whenever) ~ (?:dies|is put into (?:a|your) graveyard)")
+    r"^(?:when|whenever) (?:~|enchanted [a-z ]+?) "
+    r"(?:dies|is put into (?:a|your) graveyard|leaves the battlefield)")
 
 
 def _home_zone(kind: HostKind, text: str, trigger, given: Optional[str]

@@ -33,6 +33,37 @@ class ZoneManager:
 
     # ── Public API ──────────────────────────────────────────────────
 
+    @staticmethod
+    def entry_prohibited(game: "GameState", card: "CardInstance",
+                         from_zone: str):
+        """The static that forbids `card` entering the battlefield from
+        `from_zone` (CR 101.2), or None: a creature card from a graveyard or
+        a library while a permanent with the typed
+        `prevents_graveyard_etb` static is on the battlefield."""
+        if from_zone not in ("graveyard", "library"):
+            return None
+        if not getattr(card.template, "is_creature", False):
+            return None
+        return game._gy_reanimation_hate_source()
+
+    @staticmethod
+    def _audit_entry(game: "GameState", card: "CardInstance",
+                     from_zone: str) -> None:
+        """CR 101.2, restated from the raw battlefield (not the gate under
+        test): a creature card arrived from a graveyard or library while no
+        permanent's typed static forbids it. Observation only."""
+        from . import rules_audit
+        if not rules_audit.enabled() or from_zone not in ("graveyard",
+                                                          "library"):
+            return
+        if not getattr(card.template, "is_creature", False):
+            return
+        forbidding = [p.name for pl in game.players for p in pl.battlefield
+                      if getattr(p.template, "prevents_graveyard_etb", False)]
+        rules_audit.check("101.2/entry_prohibited", not forbidding,
+                          f"{card.name} entered from the {from_zone} under "
+                          f"{forbidding}", game=game)
+
     def move_card(
         self,
         game: "GameState",
@@ -91,6 +122,20 @@ class ZoneManager:
                 return False
             source_owner, from_zone = located
             source_list = self._get_zone_list(game, source_owner, from_zone)
+
+        # ── An entry prohibition beats every "can" (CR 101.2) ───────
+        # "Creature cards in graveyards and libraries can't enter the
+        # battlefield": refused here, at the one funnel, so every effect
+        # that would move such a card -- a reanimation spell, a card's own
+        # graveyard trigger, a library put -- obeys it.
+        if to_zone == "battlefield":
+            barrier = ZoneManager.entry_prohibited(game, card, from_zone)
+            if barrier is not None:
+                game.log.append(
+                    f"T{game.display_turn}: {card.name} can't enter the "
+                    f"battlefield from the {from_zone} "
+                    f"({barrier.template.name})")
+                return False
 
         # ── A creature dies, whatever moves it (CR 700.4) ───────────
         # "Dies" means put into a graveyard from the battlefield: a
@@ -187,6 +232,7 @@ class ZoneManager:
             self._audit_entry_loyalty(game, card)
             self._audit_entry_counters(game, card)
             self._audit_new_object(game, card)
+            ZoneManager._audit_entry(game, card, from_zone)
             if face_down:
                 self._audit_face_down(game, card)
         else:

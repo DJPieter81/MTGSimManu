@@ -13747,3 +13747,36 @@ The prerequisite to MA-1, from the adversarial plan review (objection 1). The fi
 - **Anchor:** four turn-only drifts, refreshed.
 
 **Root-cause reflection:** MA-0 exists because the plan reviewer asked who else pays for coloured taps. The B1 ratchet built on 2026-11-15 looked only at payability proxies, so a whole second family of payers was invisible to it. The class is now in the ratchet.
+
+## GZ/OC review follow-ups GZ-F1..F3: an entry prohibition at the funnel; every cast sets off its triggers; an Aura's look-back is homed on the battlefield (rules; CR 101.2, 603.3, 113.6k; 2026-12-15)
+
+Found by the GZ/OC rules-lens review (the standing per-unit review, re-run after the container reset).
+
+**GZ-F1: an entry prohibition stops every move that would break it (CR 101.2).**
+1. **Symptom:** with Grafdigger's Cage on the battlefield, Vengevine and Silversmote Ghoul returned from the graveyard through GZ's self-return.
+2. **Root cause:** the "can't enter from graveyards or libraries" check lived in two handlers (Goryo's Vengeance and Living End), not at the zone funnel. `PermanentEffects.reanimate` bypassed the funnel entirely.
+3. **Class:** B1, a second path skipping an owner. **Why every check passed:** no test or invariant asked the funnel for entry prohibitions, and the new mover (GZ) was tested only without hate.
+4. **Detector:** the auditor invariant `101.2/entry_prohibited`, restated from the raw battlefield at arrival and tested both ways.
+5. **Sweep:** every graveyard- or library-to-battlefield move now passes the funnel's gate (`ZoneManager.entry_prohibited`), `reanimate` included. `reanimate` now finds the card in its *owner's* graveyard (CR 404.2); it used to look in the controller's, so an opponent's creature card silently failed. The two handler checks stay as early-outs; they ask the same query. Digest: two games gain the funnel's move log line only.
+- Tests: `tests/test_an_entry_prohibition_stops_every_move_that_would_break_it.py` (9; 5 red first).
+
+**GZ-F2: a spell countered as it is cast still sets off its cast triggers (CR 601.2i, 603.3).**
+1. **Symptom:** under Chalice of the Void, two countered Grizzly Bears never returned Vengevine, and the countered casts still advanced the ordinal tally.
+2. **Root cause:** `cast_spell`'s cast-counter branch returned after storm and cascade only, skipping the cast-trigger pass (prowess-like watchers, the carrier, the legacy branches, the spell's own cast trigger).
+3. **Class:** B6. **Why every check passed:** the 603.2 cast audits run inside the carrier, which that branch never reached.
+4. **Detector:** the pass is one function (`CastManager._cast_trigger_pass`) run by both branches. The invariant `603.3/cast_triggers_on_every_cast` is restated from the cast's own count and tested both ways.
+5. **Sweep:** that branch was the only early return after the tally append.
+- Tests: `tests/test_a_spell_countered_as_it_is_cast_still_sets_off_its_cast_triggers.py` (4; the two behaviour tests are red on the old code, run there from the pinned worktree).
+
+**GZ-F3: an Aura's return whose head is its enchanted object leaving is homed on the battlefield (CR 113.6k, 603.10a).**
+- The six Genju, Screams from Within and Reins of the Vinesteed were homed in the graveyard, so they could never trigger, and the 113.6k auditor would have flagged the correct look-back.
+- The head exception now covers "when enchanted <object> dies / is put into a graveyard / leaves the battlefield". Red-first tests are in the GZ test file.
+
+**Recorded, not built:**
+- **GZ-F4:** a card that left the graveyard and returned before its ability resolved is treated as the same object (CR 400.7). This needs a graveyard-entry identity on the handle. Low risk: the carriers resolve with no priority window.
+- **"Causes you to discard ~":** heads are unhomed. It is not settled where such an ability functions, so the home is not asserted.
+- **Two-zone homing:** "if ~ is in your graveyard" and two-zone abilities (Firemane Angel) need the home derived from the zone the ability names (GZ-2).
+- **Dead heads:** graveyard-homed attack, combat-damage and enter heads (Bloodghast, Prized Amalgam, Warcry Phoenix).
+- **Enters tapped:** it is applied as a tap after entry for nonland permanents, so Amulet of Vigor misses it. This is an engine-wide class.
+
+**AI consumer (B8):** none of F1–F3 changes a choice. GZ's own AI consumer gap is units GZ-AI1/2, next.

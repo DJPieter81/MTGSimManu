@@ -549,6 +549,20 @@ def _audit_madness_cast(game: "GameState", card) -> None:
           f" resolved", game=game)
 
 
+def _audit_cast_trigger_pass(game: "GameState", card) -> None:
+    """CR 601.2i, 603.3, restated from the cast's own count: the cast that
+    just happened (the storm count it raised) ran the cast-trigger pass,
+    whether or not a cast-triggered counter countered it. Observation only."""
+    from .rules_audit import enabled, check
+    if not enabled():
+        return
+    ran = getattr(card, "_cast_triggers_passed", None)
+    check("603.3/cast_triggers_on_every_cast",
+          ran == getattr(game, "_global_storm_count", 0),
+          f"{card.name}: cast #{getattr(game, '_global_storm_count', 0)} "
+          f"set off no cast-trigger pass", game=game)
+
+
 def _audit_cast_counter(game: "GameState", card, stack_item) -> None:
     """Rules audit (CR 603.2, 701.6, 202.3e), restated from the raw fields
     -- each battlefield permanent's printed cast counter, its controller and
@@ -2417,6 +2431,93 @@ class CastManager:
         return rules_query.cast_prohibited(game, player.player_idx, template)
 
     @staticmethod
+    def _cast_trigger_pass(game: "GameState", player_idx: int,
+                           card: "CardInstance") -> None:
+        """The triggers a cast sets off (CR 601.2i, 603.2): prowess-like
+        watchers, the cast carrier and the legacy cast branches
+        (`resolve_spell_cast_trigger`), and the spell's own "when you cast
+        this spell" trigger. One pass, run for every cast -- a spell a
+        cast-triggered counter counters as it is cast included (CR 603.3)."""
+        card._cast_triggers_passed = getattr(game, "_global_storm_count", 0)
+        player = game.players[player_idx]
+        template = card.template
+        # ── Prowess and prowess-like triggers (generic from oracle) ──
+        if not template.is_creature:
+            # A creature whose cast triggers the cast carrier takes has its
+            # printed pump performed there (unit SG), not by the scan below.
+            from .effect_carrier import cast_taken
+            taken = cast_taken(player.creatures)
+            for creature in player.creatures:
+                # Standard prowess keyword
+                if Keyword.PROWESS in creature.keywords:
+                    creature.temp_power_mod += 1
+                    creature.temp_toughness_mod += 1
+                    continue
+                # Oracle-based prowess variants:
+                # "Whenever you cast a noncreature spell, this creature gets +N/+M"
+                c_oracle = (creature.template.oracle_text or '').lower()
+                if 'noncreature spell' not in c_oracle and 'instant or sorcery' not in c_oracle:
+                    continue
+                import re
+                # Anchor the pump search to the actual "whenever you cast
+                # ... spell" triggered-ability CLAUSE (up to the next
+                # sentence boundary) rather than the creature's whole
+                # oracle text. A creature can print a "+N/+N" elsewhere for
+                # an unrelated reason (a delirium condition, an oil-counter
+                # static, an anthem for another creature type) alongside a
+                # real cast-trigger whose own effect has no P/T component
+                # (e.g. Dragon's Rage Channeler's trigger only surveils —
+                # its "+2/+2" belongs to a separate Delirium static). Class:
+                # >=11 Modern creatures share this "unrelated pump text
+                # co-present with a cast trigger" shape; searching the
+                # whole blob re-applies that unrelated bonus on every spell
+                # cast instead of leaving it to the static/condition that
+                # actually grants it.
+                trigger_clause = next(
+                    (m.group(0) for m in re.finditer(
+                        r'whenever you cast[^.]*?'
+                        r'(?:noncreature spell|instant or sorcery)[^.]*\.',
+                        c_oracle,
+                    )),
+                    None,
+                )
+                if trigger_clause is None:
+                    continue
+                if creature.instance_id not in taken:
+                    pump = re.search(r'gets?\s+\+(\d+)/\+(\d+)',
+                                     trigger_clause)
+                    if pump:
+                        creature.temp_power_mod += int(pump.group(1))
+                        creature.temp_toughness_mod += int(pump.group(2))
+                    elif re.search(r'gets?\s+\+(\d+)/\+0', trigger_clause):
+                        m = re.search(r'gets?\s+\+(\d+)/\+0', trigger_clause)
+                        creature.temp_power_mod += int(m.group(1))
+                # Delirium — check actual GY card types via _has_delirium()
+                # _dynamic_base_power() already scales to 3 with delirium; we also
+                # need to grant FLYING as a keyword so combat logic sees it.
+                if getattr(creature.template, 'has_delirium', False) and hasattr(creature, '_has_delirium'):
+                    if creature._has_delirium():
+                        if Keyword.FLYING not in creature.keywords:
+                            creature.keywords.add(Keyword.FLYING)
+
+                # Surveil-on-noncreature-spell-cast (DRC, Lightshell Duo,
+                # Garland) moved to resolve_spell_cast_trigger so the same
+                # generic dispatch handles spell-cast surveil AND land-ETB
+                # surveil. See R3 in
+                # docs/history/audits/2026-05-16_rules_audit.md.
+
+        # Generic oracle-text-based spell-cast triggers (incl. surveil)
+        from .oracle_resolver import resolve_spell_cast_trigger
+        resolve_spell_cast_trigger(game, player_idx, card)
+
+        # The spell's OWN "When you cast this spell, <effect>" trigger
+        # (CR 601.2i) — distinct from the watcher triggers above. Powers the
+        # Eldrazi ramp/interaction suite (Sowing Mycospawn land search,
+        # Devourer/Ugin exile a colored permanent on cast).
+        from .oracle_resolver import resolve_self_cast_trigger
+        resolve_self_cast_trigger(game, player_idx, card)
+
+    @staticmethod
     def cast_spell(game: "GameState", player_idx: int, card: "CardInstance",
                    targets=None, free_cast: bool = False) -> bool:
         """Cast a spell: pay costs and put on stack. free_cast skips mana payment."""
@@ -3291,7 +3392,11 @@ class CastManager:
                 f"T{game.display_turn} P{opp_idx+1}: "
                 f"{lock.name}{label} counters {card.name}")
             # CR 603.3: a spell countered as it is cast has still been cast;
-            # its cast triggers go on the stack.
+            # every cast trigger it names triggers -- the watchers' (the
+            # carrier's, prowess-like, an ordinal head's) and its own -- and
+            # those that use the stack go on it.
+            CastManager._cast_trigger_pass(game, player_idx, card)
+            _audit_cast_trigger_pass(game, card)
             CastManager.put_cast_triggers(game, stack_item)
             _audit_cascade_triggers_on_cast(game, card)
             _audit_cast_counter(game, card, stack_item)
@@ -3311,81 +3416,8 @@ class CastManager:
         cost_str = ''.join(cost_parts) if cost_parts else '0'
         game.log.append(f"T{game.display_turn} P{player_idx+1}: Cast {card.name} ({cost_str}){dash_label}{x_label}")
 
-        # ── Prowess and prowess-like triggers (generic from oracle) ──
-        if not template.is_creature:
-            # A creature whose cast triggers the cast carrier takes has its
-            # printed pump performed there (unit SG), not by the scan below.
-            from .effect_carrier import cast_taken
-            taken = cast_taken(player.creatures)
-            for creature in player.creatures:
-                # Standard prowess keyword
-                if Keyword.PROWESS in creature.keywords:
-                    creature.temp_power_mod += 1
-                    creature.temp_toughness_mod += 1
-                    continue
-                # Oracle-based prowess variants:
-                # "Whenever you cast a noncreature spell, this creature gets +N/+M"
-                c_oracle = (creature.template.oracle_text or '').lower()
-                if 'noncreature spell' not in c_oracle and 'instant or sorcery' not in c_oracle:
-                    continue
-                import re
-                # Anchor the pump search to the actual "whenever you cast
-                # ... spell" triggered-ability CLAUSE (up to the next
-                # sentence boundary) rather than the creature's whole
-                # oracle text. A creature can print a "+N/+N" elsewhere for
-                # an unrelated reason (a delirium condition, an oil-counter
-                # static, an anthem for another creature type) alongside a
-                # real cast-trigger whose own effect has no P/T component
-                # (e.g. Dragon's Rage Channeler's trigger only surveils —
-                # its "+2/+2" belongs to a separate Delirium static). Class:
-                # >=11 Modern creatures share this "unrelated pump text
-                # co-present with a cast trigger" shape; searching the
-                # whole blob re-applies that unrelated bonus on every spell
-                # cast instead of leaving it to the static/condition that
-                # actually grants it.
-                trigger_clause = next(
-                    (m.group(0) for m in re.finditer(
-                        r'whenever you cast[^.]*?'
-                        r'(?:noncreature spell|instant or sorcery)[^.]*\.',
-                        c_oracle,
-                    )),
-                    None,
-                )
-                if trigger_clause is None:
-                    continue
-                if creature.instance_id not in taken:
-                    pump = re.search(r'gets?\s+\+(\d+)/\+(\d+)',
-                                     trigger_clause)
-                    if pump:
-                        creature.temp_power_mod += int(pump.group(1))
-                        creature.temp_toughness_mod += int(pump.group(2))
-                    elif re.search(r'gets?\s+\+(\d+)/\+0', trigger_clause):
-                        m = re.search(r'gets?\s+\+(\d+)/\+0', trigger_clause)
-                        creature.temp_power_mod += int(m.group(1))
-                # Delirium — check actual GY card types via _has_delirium()
-                # _dynamic_base_power() already scales to 3 with delirium; we also
-                # need to grant FLYING as a keyword so combat logic sees it.
-                if getattr(creature.template, 'has_delirium', False) and hasattr(creature, '_has_delirium'):
-                    if creature._has_delirium():
-                        if Keyword.FLYING not in creature.keywords:
-                            creature.keywords.add(Keyword.FLYING)
-
-                # Surveil-on-noncreature-spell-cast (DRC, Lightshell Duo,
-                # Garland) moved to resolve_spell_cast_trigger so the same
-                # generic dispatch handles spell-cast surveil AND land-ETB
-                # surveil. See R3 in
-                # docs/history/audits/2026-05-16_rules_audit.md.
-
-        # Generic oracle-text-based spell-cast triggers (incl. surveil)
-        from .oracle_resolver import resolve_spell_cast_trigger
-        resolve_spell_cast_trigger(game, player_idx, card)
-
-        # The spell's OWN "When you cast this spell, <effect>" trigger
-        # (CR 601.2i) — distinct from the watcher triggers above. Powers the
-        # Eldrazi ramp/interaction suite (Sowing Mycospawn land search,
-        # Devourer/Ugin exile a colored permanent on cast).
-        from .oracle_resolver import resolve_self_cast_trigger
-        resolve_self_cast_trigger(game, player_idx, card)
+        CastManager._cast_trigger_pass(game, player_idx, card)
+        _audit_cast_trigger_pass(game, card)
 
         # CR 601.2i, 603.3: what triggered while the spell was being cast
         # (a madness card discarded for its additional cost) goes on the

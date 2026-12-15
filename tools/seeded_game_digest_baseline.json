@@ -1,5 +1,5 @@
 {
-  "combined": "0d0a7f151bd7abb518bde45c5b180d6c74388136af7da4beb17c9eced113def4",
+  "combined": "9269350d29aeb8c7a5f8e2537a11e723c028712a2485caf197d62499d138a238",
   "comment": "sha256 of each seeded verbose game log (tools/seeded_game_digest.py). A pure refactor must reproduce every digest byte for byte.",
   "games": {
     "bo1|4c Omnath|Ruby Storm|57500": {
@@ -39,8 +39,8 @@
       "winner": "Boros Energy"
     },
     "bo1|Creatures Toolbox|Grixis Reanimator|56000": {
-      "lines": 372,
-      "sha256": "e6d1d90818f17c0c4d38dcc6a6e8a98e16bbf62a0ced5309eaaaa7950e6cf82e",
+      "lines": 373,
+      "sha256": "965b2fa3e3837b84459f3d5a7ed6cbfa405791c2ec5e7d377e51ceb31708970f",
       "turns": 5,
       "winner": "Grixis Reanimator"
     },
@@ -69,8 +69,8 @@
       "winner": "Izzet Prowess"
     },
     "bo1|Instant Reanimator|Boros Ponza|55000": {
-      "lines": 928,
-      "sha256": "e436a9dee8e742e324f1fa669594aa9bf5ef7df3496242b1b5f8d1a973357608",
+      "lines": 932,
+      "sha256": "101417f6bf30018db509009535227a7ba469ace0e3979e886074a87d3e346717",
       "turns": 13,
       "winner": "Boros Ponza"
     },

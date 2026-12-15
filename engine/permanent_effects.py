@@ -311,16 +311,18 @@ class PermanentEffects:
     def reanimate(game: "GameState", controller: int, target_card: CardInstance,
                   exile_at_eot: bool = False, give_haste: bool = False):
         """Put a creature from graveyard onto the battlefield."""
-        player = game.players[controller]
+        player = game.players[target_card.owner]
         if target_card not in player.graveyard:
             return
-
-        player.graveyard.remove(target_card)
-        target_card.controller = controller
-        target_card.enter_battlefield()
+        # Through the one zone funnel: entry prohibitions (CR 101.2),
+        # replacements and the new-object rules apply to a reanimation as
+        # to every other move.
+        if not game.zone_mgr.move_card(game, target_card, "graveyard",
+                                       "battlefield", cause="reanimate",
+                                       controller_override=controller):
+            return
         if give_haste:
             target_card.temp_keywords.add(Keyword.HASTE)
-        player.battlefield.append(target_card)
 
         game.log.append(f"T{game.display_turn} P{controller+1}: "
                         f"Reanimate {target_card.name}")

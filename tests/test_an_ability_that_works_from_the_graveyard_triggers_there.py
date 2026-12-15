@@ -230,3 +230,16 @@ def test_the_audit_fires_when_an_ability_functions_outside_its_home(
     game.players[0].life_gained_this_turn = 3
     _step(game, "end_step")
     assert _home_violations(audit)
+
+
+# ── CR 113.6k's exceptions: the head puts the card in the graveyard ────
+
+@pytest.mark.parametrize("name", ["Genju of the Cedars", "Screams from Within",
+                                  "Reins of the Vinesteed"])
+def test_an_auras_return_whose_head_is_its_enchanted_object_leaving_is_homed_on_the_battlefield(
+        card_db, name):
+    # "When enchanted creature dies, return ~ from your graveyard ...": the
+    # ability triggers while the Aura is still on the battlefield (the Aura
+    # goes to the graveyard afterwards as a state-based action), so it is a
+    # leaves-the-battlefield ability that looks back (CR 113.6k, 603.10a).
+    assert _home(card_db.get_card(name)) == "battlefield"
