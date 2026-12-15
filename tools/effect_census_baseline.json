@@ -34,6 +34,7 @@
    "TRIGGER_EMBEDDED": 2
   },
   "residue_by_code": {
+   "filter.unbound_player": 28,
    "target.conjunctive_types": 23,
    "target.dependent_controller": 41,
    "target.exclude_source": 35,
@@ -88,7 +89,7 @@
   },
   "residue_by_polarity": {
    "NARROWING": 296,
-   "UNPARSED": 296,
+   "UNPARSED": 324,
    "WIDENING": 584
   },
   "typed_share": 0.7425,
@@ -1189,7 +1190,7 @@
     1
    ]
   ],
-  "residue": 1176,
+  "residue": 1204,
   "specs": 44380,
   "sub_abilities": [
    [

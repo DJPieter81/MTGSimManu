@@ -762,9 +762,9 @@
   }
  },
  "gate_parity": {
-  "legacy_fallback": 3062,
-  "new_path": 2645,
-  "pairs": 5707
+  "legacy_fallback": 3060,
+  "new_path": 2681,
+  "pairs": 5741
  },
  "templates": 22738,
  "totals": {

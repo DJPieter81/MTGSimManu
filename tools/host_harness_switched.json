@@ -7028,6 +7028,22 @@
   {
    "pair": [
     "dispatched",
+    "Blasphemous Act",
+    "SPELL:0:1"
+   ],
+   "reason": "unit MD: the same damage to the same permanents; the damage owner logs it per permanent where the legacy text fallback logged nothing"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Blazing Volley",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
+  },
+  {
+   "pair": [
+    "dispatched",
     "Bleeding Edge",
     "SPELL:0:0"
    ],
@@ -7756,6 +7772,14 @@
   {
    "pair": [
     "dispatched",
+    "Fiery Cannonade",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
+  },
+  {
+   "pair": [
+    "dispatched",
     "Fiery Conclusion",
     "SPELL:0:1"
    ],
@@ -7868,6 +7892,14 @@
   {
    "pair": [
     "dispatched",
+    "Fuel the Flames",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback also drew a card on resolution, read from the cycling reminder text; the typed host deals the damage only"
+  },
+  {
+   "pair": [
+    "dispatched",
     "Fulminous Forte",
     "MODE:0:1:mode1"
    ],
@@ -7880,6 +7912,14 @@
     "SPELL:0:0"
    ],
    "reason": "unit PO: the whole spell now resolves on the dispatcher (the tokens/counters family takes a P/T change until end of turn as a rider of its token instruction): the same -1/-1 on the target, and the token owner gives the Saproling its printed subtype, where the legacy handler made an untyped 'saproling' token (CR 111.3, 608.2c)"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Gale Force",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
   },
   {
    "pair": [
@@ -8180,10 +8220,34 @@
   {
    "pair": [
     "dispatched",
+    "Incandescent Aria",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Incendiary Sabotage",
+    "SPELL:0:1"
+   ],
+   "reason": "unit MD: the same damage to the same permanents; the damage owner logs it per permanent where the legacy text fallback logged nothing"
+  },
+  {
+   "pair": [
+    "dispatched",
     "Inescapable Blaze",
     "SPELL:0:1"
    ],
    "reason": "E1.b2 (no legacy clause handler; the dispatcher is its carrier): the dispatcher logs the damage the legacy per-ability fallback dealt without a log line (same state)."
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Inferno",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback dropped 'and each player'; the rider in the same simultaneity group now deals it"
   },
   {
    "pair": [
@@ -8248,6 +8312,14 @@
     "SPELL:0:0"
    ],
    "reason": "unit IV.2: investigate is typed as the Clue its player creates (CR 701.16a), so the dispatcher takes the host whole; the legacy apply made no Clue (it read the Clue's reminder text as a draw, CR 207.2, or did nothing)"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Jennika's Technique",
+    "SPELL:0:1"
+   ],
+   "reason": "unit MD: the same damage to the same permanents; the damage owner logs it per permanent where the legacy text fallback logged nothing"
   },
   {
    "pair": [
@@ -8360,6 +8432,14 @@
     "MODE:0:0:mode0"
    ],
    "reason": "A modal spell's chosen token mode resolves through the dispatcher (unit TK, the token family): the token owner builds the token its text prints (CR 111.3: its types, subtypes, colours, power and toughness, keywords and granted sacrifice-for-mana ability; CR 111.4: an unnamed token is named for its subtypes plus 'Token') for each player it names (CR 111.2). No clause handler created it (an X count, a target player who creates, or a count the token clause did not match), so the chosen mode did nothing."
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Kozilek's Return",
+    "SPELL:0:1"
+   ],
+   "reason": "unit MD: the same damage to the same permanents; the damage owner logs it per permanent where the legacy text fallback logged nothing"
   },
   {
    "pair": [
@@ -8748,6 +8828,14 @@
   {
    "pair": [
     "dispatched",
+    "Needle Storm",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
+  },
+  {
+   "pair": [
+    "dispatched",
     "New Generation's Technique",
     "SPELL:0:1"
    ],
@@ -8972,6 +9060,14 @@
   {
    "pair": [
     "dispatched",
+    "Pyroclasm",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the same damage to the same permanents; the damage owner logs it per permanent where the legacy text fallback logged nothing"
+  },
+  {
+   "pair": [
+    "dispatched",
     "Pyromatics",
     "SPELL:0:1"
    ],
@@ -8992,6 +9088,14 @@
     "SPELL:0:0"
    ],
    "reason": "E1.b2 (no legacy clause handler; the dispatcher is its carrier): the dispatcher logs the damage the legacy per-ability fallback dealt without a log line (same state); a spell that targets only creatures or planeswalkers, with no legal target chosen: the legacy per-ability fallback dealt its damage to the opponent's face (CR 115.1), the dispatcher deals none."
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Rain of Embers",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback dropped 'and each player'; the rider in the same simultaneity group now deals it"
   },
   {
    "pair": [
@@ -9356,6 +9460,22 @@
   {
    "pair": [
     "dispatched",
+    "Rolling Temblor",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Rough // Tumble",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
+  },
+  {
+   "pair": [
+    "dispatched",
     "Rumbling Rockslide",
     "SPELL:0:0"
    ],
@@ -9488,6 +9608,22 @@
     "SPELL:0:0"
    ],
    "reason": "unit TU: as the spell resolves, the search finds, in its searcher's library, the cards its description admits, chosen by the searcher (CR 701.19a-c), the instruction after it puts them where it says -- onto the battlefield tapped or untapped as printed, through the land-entry owner for a land, into the hand, into the graveyard -- the library is shuffled (CR 701.20a) and the search is counted for its watchers; the legacy spell resolver drew a card in place of the search"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Seismic Rupture",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Seismic Shudder",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
   },
   {
    "pair": [
@@ -9852,6 +9988,14 @@
   {
    "pair": [
     "dispatched",
+    "Storm's Wrath",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the same damage to the same permanents; the damage owner logs it per permanent where the legacy text fallback logged nothing"
+  },
+  {
+   "pair": [
+    "dispatched",
     "Strangle",
     "SPELL:0:0"
    ],
@@ -9968,6 +10112,14 @@
     "SPELL:0:0"
    ],
    "reason": "unit ML: no legacy apply performed the mill; the MILL executor mills each player the instruction names (CR 701.17a)"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Sweltering Suns",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback also drew a card on resolution, read from the cycling reminder text; the typed host deals the damage only"
   },
   {
    "pair": [
@@ -10192,6 +10344,14 @@
     "SPELL:0:0"
    ],
    "reason": "unit TU: as the spell resolves, the search finds, in its searcher's library, the cards its description admits, chosen by the searcher (CR 701.19a-c), the instruction after it puts them where it says -- onto the battlefield tapped or untapped as printed, through the land-entry owner for a land, into the hand, into the graveyard -- the library is shuffled (CR 701.20a) and the search is counted for its watchers; the legacy spell resolver put the land it found somewhere its text does not (the battlefield in place of the hand, tapped in place of untapped, or one land to each), or ignored the spell's condition"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Tremor",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy text fallback matched 'each creature' and damaged every creature; the typed description (with/without flying, nontoken, non-Pirate, 'your opponents control') now limits it (CR 120.3, 608.2b)"
   },
   {
    "pair": [
@@ -16580,6 +16740,14 @@
   {
    "pair": [
     "planeswalker_manager:DAMAGE",
+    "Chandra, Awakened Inferno",
+    "LOYALTY:0:2"
+   ],
+   "reason": "unit MD: 'deals 3 damage to each non-Elemental creature'; the legacy loyalty DAMAGE kind dealt 3 to one creature or the opponent's face"
+  },
+  {
+   "pair": [
+    "planeswalker_manager:DAMAGE",
     "Chandra, Bold Pyromancer",
     "LOYALTY:0:1"
    ],
@@ -16680,6 +16848,14 @@
     "LOYALTY:0:1"
    ],
    "reason": "Unit LY: the loyalty carrier deals the line's damage to the target chosen as the line is activated, among what its requirement admits (CR 602.2b, 601.2c; on the harness's default callbacks, the opponent for a slot that admits players, else the first admitted permanent, an opponent's first). The legacy DAMAGE resolver read only a number from the text and dealt it to the highest-mana-value creature it killed, else to the opponent, whatever the line admitted: a creature-only line hit the face on a board without creatures, and 'any target' never reached a planeswalker."
+  },
+  {
+   "pair": [
+    "planeswalker_manager:DAMAGE",
+    "Sarkhan, Dragonsoul",
+    "LOYALTY:0:0"
+   ],
+   "reason": "unit MD: 'deals 1 damage to each opponent and each creature your opponents control'; the legacy loyalty DAMAGE kind dealt 1 to one creature or the face"
   },
   {
    "pair": [
