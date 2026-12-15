@@ -884,8 +884,37 @@ def _bind_node(ctx: _Ctx, node: _Node, antecedent: Optional[_Node]) -> None:
                 continue
             node.fields[field] = ref
         _fill_holes(ctx, node)
+        _mark_unbound_players(node)
     except _Unbound as u:
         node.fail(_um(Stage.REFERENCE, node.lemma, u.code))
+
+
+UNBOUND_PLAYER = "filter.unbound_player"
+# The clause subject's own pronouns: with a player actor they name each of
+# its players (an edict's "creatures they control"), which the executors
+# that bind per actor read.
+_SUBJECT_PRONOUNS = frozenset({"they", "their", "he or she", "his or her"})
+
+
+def _mark_unbound_players(node: _Node) -> None:
+    """A description whose controller or owner is an anaphor no rule bound
+    ("each creature that player controls") would read as anyone's: wider
+    than the text. Such a spec carries residue `filter.unbound_player`,
+    which every executor refuses (fail closed, CR 608.2c)."""
+    pend = tuple(node.cm.pending if node.cm else ()) + tuple(
+        node.frame.pending if node.frame is not None else ())
+    f = node.get("filter")
+    if f is None or not hasattr(f, "controller"):
+        return
+    actor = node.get("actor")
+    for role, text in pend:
+        if role not in ("controller", "owner") or getattr(f, role) != "any":
+            continue
+        if text in _SUBJECT_PRONOUNS and actor is not None:
+            continue
+        node.fields["residue"] = tuple(node.get("residue")) + (
+            UNBOUND_PLAYER,)
+        return
 
 
 def _mark_lki(ctx: _Ctx, node: _Node) -> None:

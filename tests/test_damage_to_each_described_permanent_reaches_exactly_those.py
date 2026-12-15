@@ -162,3 +162,18 @@ def test_the_projection_takes_only_what_the_damage_kills(card_db):
     before, after = _projected(game, card_db, "Pyroclasm")
     assert after.opp_creature_count == 1
     assert after.opp_power == before.opp_power - 2
+
+
+def test_a_description_whose_player_is_an_unbound_anaphor_is_refused(card_db):
+    """"Deals 1 damage to each creature that player controls": the
+    grammar binds no rule for "that player" in a description, so the spec
+    is refused (fail closed) rather than read as every creature -- which
+    would deal the damage to the source's own side (CR 608.2c)."""
+    from engine import effect_resolver as er
+    from engine.effect_spec import HostKind
+    t = card_db.get_card("Shockmaw Dragon")
+    hosts = [h for h in t.effects.walk(include_sub=False)
+             if h.kind is HostKind.TRIGGERED]
+    dmg = [s for h in hosts for s in h.specs if s.verb.name == "DAMAGE"]
+    assert dmg and all("filter.unbound_player" in s.residue for s in dmg)
+    assert not any(er.can_execute(h) for h in hosts)

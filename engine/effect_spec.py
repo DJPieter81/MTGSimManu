@@ -925,6 +925,9 @@ RESIDUE_CODES: Mapping[str, str] = _ResidueCodes({
     "target.union:*": NARROWING,
     "target.zone_union": UNPARSED,
     "target.unparsed": UNPARSED,
+    # A description's controller or owner anaphor no rule bound (link
+    # `_mark_unbound_players`): refused, never read as anyone's.
+    "filter.unbound_player": UNPARSED,
 })
 
 
