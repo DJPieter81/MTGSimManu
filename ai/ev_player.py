@@ -1786,11 +1786,15 @@ class EVPlayer:
                 # contributes its `permanent_threat` value (already
                 # imported elsewhere in this method).
                 from ai.permanent_threat import permanent_threat
-                me_lost = sum(
-                    permanent_threat(c, me, game)
-                    for c in me.battlefield
-                    if c.template.is_creature
-                )
+                from ai.ev_evaluator import _typed_sweep_victims
+                # The sweep's own victims when its typed host is known
+                # (description and lethality, `ai.sweep_value`); else
+                # every creature, as the tag reads it.
+                typed = _typed_sweep_victims(card, game, self.player_idx)
+                lost = ([c for c in typed if c.controller == self.player_idx]
+                        if typed is not None else
+                        [c for c in me.battlefield if c.template.is_creature])
+                me_lost = sum(permanent_threat(c, me, game) for c in lost)
                 waste_penalty = ((t.cmc or 0) * mana_clock_impact(snap) * CLOCK_IMPACT_LIFE_SCALING
                                  + 1.0 + me_lost)
                 ev -= waste_penalty

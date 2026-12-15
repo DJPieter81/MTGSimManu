@@ -13892,3 +13892,31 @@ Refuted in part. Living End itself resolves as printed in every probe except die
 6. **"All other … they control" was accepted as a mass sacrifice.** **Fixed:** refused. Restore Balance's bare "creatures" is recorded (not executable; whole card refused).
 7. **Wrong citation:** CR 614.12 is about entering. **Corrected** to CR 614.6 and 101.4: the replacement exists as the one event happens. Audit id `614.6/replacement_applies_to_whole_event`. The audit still uses the funnel's matcher `_rule_covers`, which is the question under test only for timing; recorded.
 8. **The AI cursor across games.** Already fixed in the strategy follow-up (keyed on the player state).
+
+## Unit MD: "~ deals N damage to each <description> [and each player]" reaches exactly those (rules + AI; CR 120.3, 608.2b; 2026-12-15)
+
+Planned and adversarially reviewed first (plan file, "CU/MD plan review: answers", 9 objections, all adopted). Found by the claimed-but-unperformed census prototype (unit CU).
+1. **Symptom:** Whipflare ("deals 2 damage to each nonartifact creature", Affinity sideboard x2) resolved as nothing through the stack. Volcanic Fallout dealt no damage to players. Chandra, Awakened Inferno's −3 ("each non-Elemental creature") damaged the wrong objects.
+2. **Root cause:** the generic fallback in `ResolutionManager._execute_spell_effects` matched the substring "each creature" and dropped any description and the "and each player" rider. The DAMAGE executor bound only a single target. The typed hosts (a described FILTER subject, and the rider as a second DAMAGE in one simultaneity group) had no executor (B2, B1).
+3. **Class:** B2 and B6. **Why every check passed:** `effect_diagnostics.record_unhandled_effect` did record Whipflare, but that sink only feeds a coverage census, never a gate. No check asked whether a resolved spell did what its text says.
+4. **Detector:** the unhandled-effect gate (next step: resolve every registered host, fail on an unnamed record), and the census CU.
+5. **Sweep:** "deals N damage to each" matches 363 pool cards. What the executor now admits: a description the description owner reads, of creatures, planeswalkers or battles, on any side; plus the rider for each player or each opponent. Hosts still refused are recorded:
+   - Anger of the Gods ("exile instead" is unmodelled);
+   - X-amount members whose amount owner refuses;
+   - Extinguisher Battleship, whose enter trigger's first instruction ("destroy target noncreature permanent") is untyped, so the whole ability does nothing. That is a separate gap, recorded as **BS-1**.
+
+**Built** (tests red first, `tests/test_damage_to_each_described_permanent_reaches_exactly_those.py`, 9):
+- `effect_executors.mass_damage` / `mass_damage_description` / `damaged_by_description`: the mass form of the DAMAGE executor, read from the typed subject and the spec's description. Controller scope is applied by the caller. The player rider is admitted inside a simultaneity group. `EXECUTOR_DESCRIPTIONS[DAMAGE]` is the description owner.
+- `effect_views.strict_damage` admits one mass damage, or it and its rider in one group. Spells, trigger carriers and the loyalty carrier reach it: Chandra's −3 now dispatches in the damage family.
+- **Auditor** `120.3/each_described_permanent_dealt_damage`, restated from the raw battlefields and tested both ways.
+- **AI consumer (B8):**
+  - `ai.sweep_value` reads mass damage: victims are the permanents the description admits *and* the damage is lethal to, with indestructible creatures surviving.
+  - The cast projection (`_project_spell`) removes exactly those victims when the spell's typed host has a sweep, where it used to zero both boards on the `board_wipe` tag.
+  - The self-wipe gate charges only the caster's own victims.
+  - Decision tests: Whipflare's projection keeps the caster's artifact creatures; Pyroclasm's takes only what 2 damage kills (red without the AI change).
+
+**Not built (recorded):**
+- the fallback's "each creature" branch stays for hosts the dispatcher still refuses;
+- standalone "deals N damage to each opponent" (no group) is a follow-up;
+- X amounts in the projection read 0;
+- Whipflare still carries no role tags, because tags come from the legacy text parser at load, and typed effects parse lazily.

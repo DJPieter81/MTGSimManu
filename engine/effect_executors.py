@@ -212,6 +212,8 @@ def _damage_supported(s: EffectSpec) -> bool:
     object is that object. "~ deals <amount> damage to that player": to
     the player the trigger event names (CR 603.2). "~ deals <amount>
     damage to you": to the ability's controller (CR 109.5)."""
+    if mass_damage(s):
+        return True
     if s.verb is not Verb.DAMAGE or not _plain_participants(s) or s.flags:
         return False
     src = s.other
@@ -234,6 +236,134 @@ def _damage_supported(s: EffectSpec) -> bool:
             or req.mode_group is not None:
         return False
     return conditions.amount_supported(s.amount)
+
+
+# The permanents damage can be dealt to (CR 120.1).
+_DAMAGEABLE_TYPES = frozenset({"creature", "planeswalker", "battle"})
+_MASS_DAMAGE_PLAYERS = frozenset({SelectorKind.ALL_PLAYERS,
+                                  SelectorKind.OPPONENTS})
+_DESCRIPTION_CONTROLLERS = frozenset({"any", "you", "opponents", "not_you"})
+
+
+def subject_description(subj: Any) -> Any:
+    """The battlefield description a FILTER subject's entries spell
+    (`CardFilter.as_tuple` read back), or None for an entry it cannot."""
+    if not (isinstance(subj, Selector) and subj.kind is SelectorKind.FILTER
+            and subj.filter):
+        return None
+    fields = {f.name for f in dataclasses.fields(CardFilter)}
+    kw = {}
+    for key, value in subj.filter:
+        if key == "without_keyword":
+            kw["without_keywords"] = frozenset({value})
+        elif key in fields and key not in ("zone", "raw"):
+            kw[key] = frozenset(value) if isinstance(value, tuple) \
+                and key not in ("stat_bounds", "counters") else value
+        else:
+            return None
+    try:
+        return CardFilter(zone="battlefield", **kw)
+    except TypeError:
+        return None
+
+
+def mass_damage_description(s: Any) -> Any:
+    """The description a mass damage names: the spec's own battlefield
+    filter when it is the subject's (as "destroy each" reads it), else the
+    subject's entries read back; None when they disagree."""
+    f, subj = s.filter, s.subject
+    if isinstance(f, CardFilter):
+        ok = (isinstance(subj, Selector) and subj.kind is SelectorKind.FILTER
+              and f.zone == "battlefield"
+              and dict(subj.filter or ()) == dict(f.as_tuple()))
+        return f if ok else None
+    return subject_description(subj)
+
+
+def mass_damage(s: Any) -> bool:
+    """"~ deals <amount> damage to each <description> [and each player |
+    each opponent]" (CR 120.3): to every permanent the description admits
+    -- a description the description owner reads, of creatures,
+    planeswalkers or battles, any player's or one side's -- and, as the
+    rider of the same simultaneity group, to each player the rider names.
+    No target and no choice."""
+    if not (s.verb is Verb.DAMAGE and s.target is None
+            and s.target_slot is None and s.ref is None and s.actor is None
+            and s.dest is None and s.payload is None
+            and s.duration is None and s.condition is None
+            and not s.replaces and not s.optional and not s.alternatives
+            and set(s.flags) <= {"gapped"}
+            and s.chooser is Chooser.CONTROLLER
+            and isinstance(s.other, Ref) and s.other.kind is RefKind.SELF
+            and conditions.amount_supported(s.amount)):
+        return False
+    subj = s.subject
+    if isinstance(subj, Selector) and subj.kind in _MASS_DAMAGE_PLAYERS:
+        return (subj.filter is None and s.filter is None
+                and s.group is not None)
+    f = mass_damage_description(s)
+    return (f is not None and conditions.description_supported(f)
+            and bool(f.types) and f.types <= _DAMAGEABLE_TYPES
+            and f.controller in _DESCRIPTION_CONTROLLERS)
+
+
+def _described_controllers(game: Any, controller: int, f: Any) -> list:
+    n = len(game.players)
+    return {"any": list(range(n)), "you": [controller],
+            "opponents": [p for p in range(n) if p != controller],
+            "not_you": [p for p in range(n) if p != controller]}[f.controller]
+
+
+def damaged_by_description(ctx: Resolution, f: Any, source: Any) -> list:
+    """The permanents the description admits as the instruction applies
+    (CR 608.2b: fixed then), in turn order."""
+    return [c for p in _described_controllers(ctx.game, ctx.controller, f)
+            for c in ctx.game.players[p].battlefield
+            if conditions.permanent_described(c, f, source=source)]
+
+
+def _mass_damage(ctx: Resolution, s: EffectSpec, amount: int,
+                 source: Any) -> Outcome:
+    from .oracle_resolver import deal_damage_to
+    subj = s.subject
+    if subj.kind in _MASS_DAMAGE_PLAYERS:
+        players = [p for p in range(len(ctx.game.players))
+                   if subj.kind is SelectorKind.ALL_PLAYERS
+                   or p != ctx.controller]
+        for p in players:
+            deal_damage_to(ctx.game, source, ctx.controller, amount, p)
+        return Outcome(bool(players), {ctx.controller: tuple(players)})
+    f = mass_damage_description(s)
+    victims = damaged_by_description(ctx, f, source)
+    for perm in victims:
+        deal_damage_to(ctx.game, source, ctx.controller, amount, perm)
+    _audit_mass_damage(ctx, f, source, victims)
+    return Outcome(bool(victims),
+                   {ctx.controller: tuple(handle_of(v) for v in victims)})
+
+
+def _audit_mass_damage(ctx: Resolution, f: Any, source: Any,
+                       victims: list) -> None:
+    """CR 120.3, restated from the raw battlefields: the permanents dealt
+    the damage are exactly those of the named controllers the description
+    admits. Observation only."""
+    from . import rules_audit
+    if not rules_audit.enabled():
+        return
+    n = len(ctx.game.players)
+    sides = [p for p in range(n)
+             if f.controller == "any" or (f.controller == "you"
+                                          and p == ctx.controller)
+             or (f.controller in ("opponents", "not_you")
+                 and p != ctx.controller)]
+    dealt = {id(v) for v in victims}
+    missed = [c.name for p in sides for c in ctx.game.players[p].battlefield
+              if id(c) not in dealt and c.zone == "battlefield"
+              and conditions.permanent_described(c, f, source=source)]
+    rules_audit.check(
+        "120.3/each_described_permanent_dealt_damage", not missed,
+        f"{getattr(source, 'name', '?')} dealt no damage to {missed}",
+        game=ctx.game)
 
 
 def _bind_recipient(ctx: Resolution, req: Any, source: Any, value: Any) -> Any:
@@ -304,6 +434,8 @@ def execute_damage(ctx: Resolution, s: EffectSpec,
     _audit_damage_upgrade(ctx, source, amount)
     if amount <= 0:                 # CR 120.8: no damage is dealt
         return Outcome(False, {})
+    if mass_damage(s):              # "to each <description>" (CR 120.3)
+        return _mass_damage(ctx, s, amount, source)
     if damages_you(s):              # "to you": the controller (CR 109.5)
         marked = getattr(source, "damage_marked", 0)
         deal_damage_to(ctx.game, source, ctx.controller, amount,
@@ -3677,6 +3809,9 @@ EXECUTOR_FILTER_KEYS[Verb.PUT_COUNTERS] = frozenset(
 # (unit PF): "each Cat", "each other artifact creature", "each attacking
 # creature".
 EXECUTOR_DESCRIPTIONS[Verb.PUT_COUNTERS] = conditions.description_supported
+# "~ deals N damage to each <description>" (unit MD): any description the
+# owner reads (`mass_damage`).
+EXECUTOR_DESCRIPTIONS[Verb.DAMAGE] = conditions.description_supported
 # "Destroy each <description>": any description the owner reads, its
 # characteristic bounds included (`destroy_each_supported`).
 EXECUTOR_DESCRIPTIONS[Verb.DESTROY] = (

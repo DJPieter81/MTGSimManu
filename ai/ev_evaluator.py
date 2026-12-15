@@ -2141,6 +2141,29 @@ def _cast_trigger_returns(card: "CardInstance", game: "GameState",
     return out
 
 
+def _typed_sweep_victims(card: "CardInstance", game: "GameState",
+                         player_idx: int) -> Optional[list]:
+    """The permanents the spell's typed sweeps would take now (`ai.
+    sweep_value`), or None when its spell host has no sweep the engine
+    performs (the tag-driven projection stands)."""
+    if game is None or not (card.template.is_instant
+                            or card.template.is_sorcery):
+        return None
+    from engine.effect_carrier import spell_family
+    if spell_family(card.template) is None:
+        return None
+    from ai.sweep_value import sweeps, victims
+    found = list(sweeps(card.template.effects.spell(0)))
+    if not found:
+        return None
+    out = []
+    for s in found:
+        for c in victims(game, player_idx, s, None):
+            if all(c is not o for o in out):
+                out.append(c)
+    return out
+
+
 def _project_spell(card: "CardInstance", snap: EVSnapshot,
                    dk: Optional[DeckKnowledge] = None,
                    game: "GameState" = None, player_idx: int = 0,
@@ -2528,7 +2551,24 @@ def _project_spell(card: "CardInstance", snap: EVSnapshot,
     # our board is a strict loss → negative EV. If both empty, diff is ~0 and
     # mana cost drives EV negative. If opp board is wide, the power/count drop
     # is already credited by position_value. No magic numbers needed.
-    if 'board_wipe' in tags:
+    typed_victims = _typed_sweep_victims(card, game, player_idx)
+    if typed_victims is not None:
+        # The typed sweep's own victims (`ai.sweep_value.victims`): what
+        # its description admits and, for damage, what it is lethal to.
+        for c in typed_victims:
+            mine = c.controller == player_idx
+            power = max(0, c.power or 0) if c.template.is_creature else 0
+            if mine:
+                projected.my_power = max(0, projected.my_power - power)
+                projected.my_creature_count = max(
+                    0, projected.my_creature_count - (
+                        1 if c.template.is_creature else 0))
+            else:
+                projected.opp_power = max(0, projected.opp_power - power)
+                projected.opp_creature_count = max(
+                    0, projected.opp_creature_count - (
+                        1 if c.template.is_creature else 0))
+    elif 'board_wipe' in tags:
         projected.opp_power = 0
         projected.opp_creature_count = 0
         projected.opp_evasion_power = 0

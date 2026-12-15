@@ -28,14 +28,30 @@ from typing import Any, Iterator, List, Optional, Tuple
 
 
 def sweeps(host: Any) -> Iterator[Any]:
-    """The "destroy each <description>" instructions of one host."""
-    from engine.effect_executors import destroy_each_supported
+    """The "destroy each <description>" instructions of one host, and its
+    "~ deals N damage to each <description>" ones (unit MD; the damage
+    owner's `mass_damage`, a player-set rider excluded)."""
+    from engine.effect_executors import (destroy_each_supported, mass_damage,
+                                         mass_damage_description)
     from engine.effect_spec import iter_specs
     if host is None:
         return
     for s in iter_specs(host.specs):
-        if destroy_each_supported(s):
+        if destroy_each_supported(s) or (
+                mass_damage(s) and mass_damage_description(s) is not None):
             yield s
+
+
+def _lethal(c: Any, amount: int) -> bool:
+    """Is `amount` damage lethal to `c` now (CR 704.5g, 704.5i): a
+    creature's toughness less the damage already marked, a planeswalker's
+    loyalty. An indestructible creature survives lethal damage (CR
+    702.12b)."""
+    from engine.cards import Keyword
+    if c.template.is_creature:
+        return (Keyword.INDESTRUCTIBLE not in c.keywords
+                and (c.toughness or 0) - (c.damage_marked or 0) <= amount)
+    return (getattr(c, "loyalty_counters", 0) or 0) <= amount
 
 
 def victims(game: Any, controller: int, s: Any, source: Any,
@@ -43,10 +59,21 @@ def victims(game: Any, controller: int, s: Any, source: Any,
     """The permanents the sweep `s` would destroy now: those its
     description admits, every player's (or its controller's alone), not
     indestructible, and never its source, which its cost removes first.
+    For a mass damage: those it admits that the damage is lethal to.
     `bounds` are the bound values; by default the source's counters now --
     what it will last have had when its cost removes it."""
     from engine import effect_conditions as conditions
     from engine.cards import Keyword
+    from engine.effect_executors import mass_damage, mass_damage_description
+    if mass_damage(s):
+        f = mass_damage_description(s)
+        amount = conditions.amount_value(game, controller, s.amount, 0)
+        sides = [p for p in range(len(game.players))
+                 if f.controller == "any"
+                 or (f.controller == "you") == (p == controller)]
+        return [c for p in sides for c in game.players[p].battlefield
+                if conditions.permanent_described(c, f, source=source)
+                and _lethal(c, amount)]
     f = s.filter
     if bounds is None:
         lki = source.last_known() if source is not None else None

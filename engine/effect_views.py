@@ -374,6 +374,13 @@ def strict_damage(h: AbilityEffects) -> bool:
     else."""
     if not _strict_host(h, _DAMAGE_VERBS, conditions=True):
         return False
+    from .effect_executors import mass_damage
+    if all(mass_damage(s) and _plain(s) for s in h.specs):
+        # "~ deals N damage to each <description> [and each player]"
+        # (unit MD): one mass damage, or it and its rider in one group.
+        groups = {s.group for s in h.specs}
+        return len(h.specs) == 1 or (len(groups) == 1
+                                     and None not in groups)
     base = [s for s in h.specs if not s.replaces]
     if len(base) != 1 or not _plain(base[0]):
         return False
