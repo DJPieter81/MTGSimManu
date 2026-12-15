@@ -1,0 +1,3152 @@
+{
+ "_doc": "Every registered-deck equivalence disagreement (legacy field vs typed derivation) by name -- blind-spot class B7. Gate: tools/check_frozen_findings.py.",
+ "findings": {
+  "ActivatedAbility.effect_kind[ANIMATE_SELF_UEOT]|Celestial Colonnade": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "ActivatedAbility.effect_kind[UNTAP_TARGET_PERMANENT]|Formidable Speaker": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "LoyaltyAbility.effect_kind[DRAW_AND_UNTAP_LANDS]|Teferi, Hero of Dominaria": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "LoyaltyAbility.effect_kind[EMBLEM_EXILE_PERMANENT]|Teferi, Hero of Dominaria": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "aura_mana_units|Utopia Sprawl": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Abrupt Decay": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Brotherhood's End": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Cityscape Leveler": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Devourer of Destiny": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Flickerwisp": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Force of Vigor": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Leyline Binding": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|March of Otherworldly Light": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Phelia, Exuberant Shepherd": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Prismatic Ending": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Ugin, Eye of the Storms": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Ulamog, the Ceaseless Hunger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_artifact|Wistfulness": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Abrupt Decay": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Cityscape Leveler": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Devourer of Destiny": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Flickerwisp": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Force of Vigor": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Leyline Binding": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|March of Otherworldly Light": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Nature's Claim": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Phelia, Exuberant Shepherd": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Prismatic Ending": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Ugin, Eye of the Storms": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Ulamog, the Ceaseless Hunger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Wear // Tear": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Wistfulness": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_enchantment|Witch Enchanter // Witch-Blessed Meadow": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_destroy_nonland_permanent|Cityscape Leveler": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Boggart Trawler // Boggart Bog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Cling to Dust": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Flickerwisp": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Nihil Spellbomb": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Phelia, Exuberant Shepherd": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Solitude": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Soul-Guide Lantern": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Sowing Mycospawn": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Teferi, Hero of Dominaria": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Tormod's Crypt": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Ugin, Eye of the Storms": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_exile_permanent|Ulamog, the Ceaseless Hunger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_planeswalker|Ajani, Nacatl Pariah // Ajani, Nacatl Avenger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_planeswalker|Archon of Cruelty": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_planeswalker|Brotherhood's End": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_planeswalker|Omnath, Locus of Creation": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_planeswalker|Psychic Frog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_planeswalker|Sheoldred's Edict": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_planeswalker|Weapons Manufacturing": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_player|Ajani, Nacatl Pariah // Ajani, Nacatl Avenger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_player|Archon of Cruelty": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_player|Endurance": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_player|Practiced Offense": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_player|Thought Scour": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "can_target_player|Weapons Manufacturing": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cast_targets|Kozilek's Command": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cast_targets|Practiced Offense": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cast_targets|Thraben Charm": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cast_targets|Warping Wail": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cast_trigger_token|Stormchaser's Talent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "creature_dies_observer|Ajani, Nacatl Pariah // Ajani, Nacatl Avenger": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cycling_variant_data|Generous Ent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cycling_variant_data|Lórien Revealed": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cycling_variant_data|Oliphaunt": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "cycling_variant_data|Troll of Khazad-dûm": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Ajani, Nacatl Pariah // Ajani, Nacatl Avenger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Avengers Disassembled": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Brotherhood's End": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Curse of Shaken Faith": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Fire Magic": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Galvanic Discharge": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Glaring Fleshraker": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Omnath, Locus of Creation": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Pyroclasm": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Rough // Tumble": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Weapons Manufacturing": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "deals_targeted_damage|Whipflare": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "destroys_target_land|Break the Ice": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "direct_damage_data|Goblin Bombardment": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "energy_production|Guide of Souls": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "exile_hits_noncreature|Sowing Mycospawn": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "exile_hits_noncreature|Teferi, Hero of Dominaria": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_another_creature_enters_trigger|Amulet of Vigor": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_another_creature_enters_trigger|Glaring Fleshraker": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_another_creature_enters_trigger|Kappa Cannoneer": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_another_creature_enters_trigger|Risen Reef": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_another_creature_enters_trigger|Weapons Manufacturing": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_attack_trigger|Fable of the Mirror-Breaker // Reflection of Kiki-Jiki": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_attack_trigger|Voice of Victory": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_spell_draw|Artist's Talent": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Artist's Talent": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Boromir, Warden of the Tower": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Chalice of the Void": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Consign to Memory": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Cori-Steel Cutter": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Curse of Shaken Faith": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Dragon's Rage Channeler": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Empty the Warrens": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Flusterstorm": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Glaring Fleshraker": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Grapeshot": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Pinnacle Emissary": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Ral, Monsoon Mage // Ral, Leyline Prodigy": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Sanctum of Ugin": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Shardless Agent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Vengevine": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Vexing Bauble": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_cast_trigger|Violent Outburst": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_charge_counter_ability|Chalice of the Void": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_charge_counter_ability|Engineered Explosives": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_damage_equal_scaling|Ajani, Nacatl Pariah // Ajani, Nacatl Avenger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Abhorrent Oculus": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Blazing Rootwalla": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Chandra, Awakened Inferno": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Endurance": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Faithful Mending": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Faithless Looting": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Force of Negation": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Haliya, Guided by Light": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Lava Dart": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Murktide Regent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Nature's Rhythm": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Otherworldly Gaze": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Past in Flames": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Pinnacle Emissary": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Practiced Offense": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Psychic Frog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Seasoned Pyromancer": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Shardless Agent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Teferi, Hero of Dominaria": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Twinned Vision": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Unburial Rites": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_destroy_or_exile|Violent Outburst": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_discard_effect|Burning Inquiry": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_discard_effect|Fable of the Mirror-Breaker // Reflection of Kiki-Jiki": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_discard_effect|Hardened Academic": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_discard_effect|Pompous Battlemage // Improvised Act": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_discard_effect|Psychic Frog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_discard_effect|Twinned Vision": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Abhorrent Oculus": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Burning Inquiry": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Commercial District": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Day's Undoing": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Dragon's Rage Channeler": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Elegant Parlor": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Fable of the Mirror-Breaker // Reflection of Kiki-Jiki": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Geier Reach Sanitarium": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Griselbrand": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Hedge Maze": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Hex Magic": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Hollow One": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Indatha Triome": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Kozilek's Command": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Lush Portico": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Marauding Mako": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Meticulous Archive": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Ob Nixilis, the Adversary": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Otherworldly Gaze": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Pest Control": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Pompous Battlemage // Improvised Act": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Raucous Theater": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Raugrin Triome": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Shadowy Backstreet": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Spara's Headquarters": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Street Wraith": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Striped Riverwinder": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Thought-Knot Seer": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Thundering Falls": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Undercity Sewers": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Underground Mortuary": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_draw_effect|Unearth": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Arid Mesa": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Bloodstained Mire": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Flooded Strand": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Marsh Flats": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Misty Rainforest": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Polluted Delta": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Primeval Titan": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Scalding Tarn": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Verdant Catacombs": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Windswept Heath": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_dual_land_search|Wooded Foothills": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_energy_production|Guide of Souls": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_hate|Emperor of Bones": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_hate|Force of Negation": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_hate|Living End": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_hate|Murktide Regent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_hate|Psychic Frog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_hate|Seasoned Pyromancer": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Abhorrent Oculus": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Cling to Dust": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Emperor of Bones": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Endurance": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Faithful Mending": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Faithless Looting": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Lava Dart": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Murktide Regent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Nature's Rhythm": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Otherworldly Gaze": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Past in Flames": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Practiced Offense": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Psychic Frog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Seasoned Pyromancer": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Soul-Guide Lantern": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Twinned Vision": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_recursion|Vengevine": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Colossal Skyturtle": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Emry, Lurker of the Loch": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Eternal Witness": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Goryo's Vengeance": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Lorehold Charm": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Marwyn, the Preserver": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Persist": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Surgical Extraction": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Unburial Rites": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Unearth": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_graveyard_target|Wrenn and Six": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Arena of Glory": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Ba Sing Se": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Blood Crypt": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Bojuka Bog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Breeding Pool": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Castle Ardenvale": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Cavern of Souls": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Celestial Colonnade": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Commercial District": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Concealed Courtyard": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Cori Mountain Monastery": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Crumbling Vestige": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Dalkovan Encampment": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Darkslick Shores": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Elegant Parlor": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Godless Shrine": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Gruul Turf": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Hallowed Fountain": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Hedge Maze": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Indatha Triome": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Lush Portico": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Meticulous Archive": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Mirrorpool": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Monumental Henge": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Overgrown Tomb": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Raucous Theater": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Raugrin Triome": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Sacred Foundry": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Shadowy Backstreet": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Shifting Woodland": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Silverbluff Bridge": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Simic Growth Chamber": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Spara's Headquarters": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Spirebluff Canal": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Steam Vents": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Stomping Ground": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Sunken Citadel": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Temple Garden": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Theorist's Sanctum": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Thundering Falls": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Tolaria West": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Ugin's Labyrinth": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Undercity Sewers": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Underground Mortuary": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_landfall|Watery Grave": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_look_hand_selection|Inquisition of Kozilek": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_look_hand_selection|Thought-Knot Seer": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_look_hand_selection|Thoughtseize": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_mana_value_wipe|Brotherhood's End": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_mana_value_wipe|Engineered Explosives": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_mana_value_wipe|Isochron Scepter": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_mana_value_wipe|Meltdown": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_mana_value_wipe|Pest Control": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_mana_value_wipe|Ugin's Labyrinth": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Break the Ice": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Cling to Dust": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Ephemerate": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Faithful Mending": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Faithless Looting": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Haliya, Guided by Light": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Ingot Chewer": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Isochron Scepter": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Lava Dart": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Nature's Rhythm": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Otherworldly Gaze": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Past in Flames": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Pinnacle Emissary": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Practiced Offense": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Shardless Agent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Twinned Vision": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Unburial Rites": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Violent Outburst": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Wear // Tear": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Wistfulness": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_may_play_or_cast|Wrenn and Six": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_noncreature_spell_cast_trigger|Monastery Swiftspear": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_opponent_cast_damage|Curse of Shaken Faith": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_opponent_cast_damage|Ral, Monsoon Mage // Ral, Leyline Prodigy": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Craterhoof Behemoth": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Dismember": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Dragon's Rage Channeler": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Fiend Artisan": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Kaheera, the Orphanguard": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Lavaspur Boots": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Lorehold Charm": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Monastery Swiftspear": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Shadowspear": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Skateboard": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Toxic Deluge": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Tyvar, the Pummeler": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_pump_grant|Violent Outburst": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Archon of Cruelty": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Artist's Talent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Fable of the Mirror-Breaker // Reflection of Kiki-Jiki": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Marauding Mako": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Omnath, Locus of Creation": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Orcish Bowmasters": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Psychic Frog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Teferi, Hero of Dominaria": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Territorial Kavu": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Ugin, Eye of the Storms": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_draw_trigger|Vexing Bauble": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Ajani, Nacatl Pariah // Ajani, Nacatl Avenger": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Amulet of Vigor": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Archon of Cruelty": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Artist's Talent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Basking Broodscale": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Blade of the Bloodchief": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Boromir, Warden of the Tower": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Chalice of the Void": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Chandra, Awakened Inferno": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Cityscape Leveler": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Curse of Shaken Faith": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Dalkovan Encampment": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Devourer of Destiny": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Dragon's Rage Channeler": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Ephemerate": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Fable of the Mirror-Breaker // Reflection of Kiki-Jiki": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Flickerwisp": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Glaring Fleshraker": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Goryo's Vengeance": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Guide of Souls": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Hardened Academic": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Icetill Explorer": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Kappa Cannoneer": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Lavaspur Boots": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Leyline of Abundance": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Marauding Mako": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Mishra's Bauble": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Monastery Swiftspear": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Moonshadow": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Murktide Regent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Oliphaunt": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Omnath, Locus of Creation": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Orcish Bowmasters": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Pinnacle Emissary": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Primeval Titan": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Psychic Frog": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Ragavan, Nimble Pilferer": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Ral, Monsoon Mage // Ral, Leyline Prodigy": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Roiling Canopy": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Sanctum of Ugin": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Six": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Skysovereign, Consul Flagship": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Stormchaser's Talent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Summoner's Pact": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Teferi, Hero of Dominaria": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Territorial Kavu": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|The Mind Stone": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Ugin, Eye of the Storms": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Utopia Sprawl": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Valakut, the Molten Pinnacle": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Vengevine": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Vexing Bauble": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Voice of Victory": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_recurring_trigger|Weapons Manufacturing": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Arid Mesa": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Bloodstained Mire": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Flooded Strand": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Marsh Flats": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Misty Rainforest": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Polluted Delta": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Sanctum of Ugin": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Scalding Tarn": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Scapeshift": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Verdant Catacombs": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Windswept Heath": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_sacrifice_search_land|Wooded Foothills": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_scaling_token_finisher|Empty the Warrens": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_scaling_token_finisher|Kozilek's Command": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_scry|Kozilek's Command": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Ajani, Nacatl Pariah // Ajani, Nacatl Avenger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Archon of Cruelty": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Atraxa, Grand Unifier": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Cityscape Leveler": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Emry, Lurker of the Loch": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Haliya, Guided by Light": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Kappa Cannoneer": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Ob Nixilis, the Adversary": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Oliphaunt": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Omnath, Locus of Creation": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Overlord of the Balemurk": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Phelia, Exuberant Shepherd": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Primeval Titan": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Risen Reef": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Six": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Skysovereign, Consul Flagship": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Territorial Kavu": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|The Echoverse Fulcrum": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Ulamog, the Ceaseless Hunger": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Wan Shi Tong, Librarian": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_self_trigger|Weapons Manufacturing": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_symmetric_reanimation|Sanctifier en-Vec": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "has_token_effect|The Legend of Roku // Avatar Roku": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "has_x_counter_scaling|Walking Ballista": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Avengers Disassembled": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Cleansing Wildfire": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Erode": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Field of Ruin": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Generous Ent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Ghost Quarter": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Kaheera, the Orphanguard": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Lórien Revealed": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Oliphaunt": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Path to Exile": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Price of Freedom": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Surgical Extraction": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|Tolaria West": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "is_tutor|White Orchid Phantom": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "land_destruction_data|Break the Ice": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "landfall_first_life_gain|Omnath, Locus of Creation": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "landfall_second_mana_colors|Omnath, Locus of Creation": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "library_dig_data|Narset, Parter of Veils": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "library_dig_data|Stock Up": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "mana_units|Abstergo Entertainment": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy keeps only {C}; the '{1}, {T}: any colour' filter ability is dropped",
+   "status": "declared",
+   "unit": "MA-2"
+  },
+  "mana_units|Arena of Glory": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy is right ({T}: Add {R}); the typed derivation sums the exert ability's mana lines into three units",
+   "status": "declared",
+   "unit": "MA-1 (derivation: alternatives are alternatives)"
+  },
+  "mana_units|Bleachbone Verge": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy merges both lines into one unit: the second colour's activation condition is dropped, so it taps unconditionally",
+   "status": "declared",
+   "unit": "MA-1b"
+  },
+  "mana_units|Cavern of Souls": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy keeps only {C}; the any-colour mana spendable only on the chosen creature type is dropped (and the chosen-type mechanic is unmodelled)",
+   "status": "declared",
+   "unit": "MA-3"
+  },
+  "mana_units|Delighted Halfling": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy merges {C} and the restricted any-colour unit into one free any-colour unit: the spend restriction is dropped",
+   "status": "declared",
+   "unit": "MA-3"
+  },
+  "mana_units|Eldrazi Temple": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy {C}{C} with its 'only colorless Eldrazi' restriction unenforced (documented simplification); the typed derivation also sums the two abilities into three mana",
+   "status": "declared",
+   "unit": "MA-3 (restriction) and MA-1 (derivation sums alternatives)"
+  },
+  "mana_units|Fiery Islet": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "legacy units empty, so payment falls back to the printed colours as one FREE unit: the '{T}, Pay 1 life' cost is never paid (verified: Fiery Islet pays a Bolt, life 20 -> 20)",
+   "status": "declared",
+   "unit": "MA-1"
+  },
+  "mana_units|Gemstone Caverns": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy keeps only {C}; the any-colour ability gated on a luck counter is dropped",
+   "status": "declared",
+   "unit": "MA-1b"
+  },
+  "mana_units|Gloomlake Verge": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy merges both lines into one unit: the second colour's activation condition is dropped, so it taps unconditionally",
+   "status": "declared",
+   "unit": "MA-1b"
+  },
+  "mana_units|Horizon Canopy": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "legacy units empty, so payment falls back to the printed colours as one FREE unit: the '{T}, Pay 1 life' cost is never paid (verified: Fiery Islet pays a Bolt, life 20 -> 20)",
+   "status": "declared",
+   "unit": "MA-1"
+  },
+  "mana_units|Mox Opal": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "legacy field empty but the runtime owner (effective_produces_mana, metalcraft predicate) supplies it; the typed condition is not yet the source",
+   "status": "declared",
+   "unit": "MA-4 (typed mana-ability condition)"
+  },
+  "mana_units|Mystic Gate": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy keeps only {C}; the '{W/U}, {T}' filter ability is dropped",
+   "status": "declared",
+   "unit": "MA-2"
+  },
+  "mana_units|Nurturing Peatland": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "legacy units empty, so payment falls back to the printed colours as one FREE unit: the '{T}, Pay 1 life' cost is never paid (verified: Fiery Islet pays a Bolt, life 20 -> 20)",
+   "status": "declared",
+   "unit": "MA-1"
+  },
+  "mana_units|Shang-Chi, Master of Kung Fu": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "legacy produces nothing for its costed mana ability",
+   "status": "declared",
+   "unit": "MA-4 (non-land costed mana sources)"
+  },
+  "mana_units|Shivan Reef": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy is right (one unit: C or U/R, with tap_damage); the typed derivation wrongly sums the two alternative abilities into two mana per tap",
+   "status": "declared",
+   "unit": "MA-1 (derivation: alternatives are alternatives)"
+  },
+  "mana_units|Silent Clearing": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "legacy units empty, so payment falls back to the printed colours as one FREE unit: the '{T}, Pay 1 life' cost is never paid (verified: Fiery Islet pays a Bolt, life 20 -> 20)",
+   "status": "declared",
+   "unit": "MA-1"
+  },
+  "mana_units|Spire of Industry": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy keeps only {T}: Add {C}; the 'pay 1 life, any colour, only if you control an artifact' ability is dropped (under-produces)",
+   "status": "declared",
+   "unit": "MA-1b"
+  },
+  "mana_units|Springleaf Drum": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "produces nothing: its '{T}, tap an untapped creature you control' cost is unmodelled",
+   "status": "declared",
+   "unit": "MA-4 (non-land costed mana sources)"
+  },
+  "mana_units|Sunbaked Canyon": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "legacy units empty, so payment falls back to the printed colours as one FREE unit: the '{T}, Pay 1 life' cost is never paid (verified: Fiery Islet pays a Bolt, life 20 -> 20)",
+   "status": "declared",
+   "unit": "MA-1"
+  },
+  "mana_units|Sunken Citadel": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "reason": "legacy produces nothing; its restricted mana (only for land abilities) is unmodelled",
+   "status": "declared",
+   "unit": "MA-3"
+  },
+  "mana_units|Talisman of Resilience": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy is right (one unit: C or B/G); the typed derivation wrongly sums the alternative abilities into two mana per tap",
+   "status": "declared",
+   "unit": "MA-1 (derivation: alternatives are alternatives)"
+  },
+  "mana_units|The Mycosynth Gardens": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "reason": "legacy keeps only {C}; the '{1}, {T}: any colour' filter ability is dropped",
+   "status": "declared",
+   "unit": "MA-2"
+  },
+  "mass_graveyard_return|Tyvar, Jubilant Brawler": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "pump_spell_keywords|Practiced Offense": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "pump_spell_keyword|Practiced Offense": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "reanimates_from_graveyard|Abhorrent Oculus": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "reanimates_from_graveyard|Emperor of Bones": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "reanimates_from_graveyard|Nihil Spellbomb": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "reanimates_from_graveyard|Sanctifier en-Vec": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "reanimates_from_graveyard|Vengevine": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Arena of Glory": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Artist's Talent": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Cavern of Souls": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Chandra, Awakened Inferno": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Colossal Skyturtle": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Cori-Steel Cutter": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Cranial Plating": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Dovin's Veto": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Dragon's Rage Channeler": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Drown in the Loch": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Erode": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Fear of Missing Out": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Force of Negation": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Galvanic Discharge": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Goryo's Vengeance": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Grist, the Hunger Tide": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Hanweir Battlements // Hanweir, the Writhing Township": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Hardened Academic": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Kaito, Bane of Nightmares": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Kozilek's Command": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Kraul Harpooner": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Mirrorpool": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Monastery Swiftspear": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Oliphaunt": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Persist": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Practiced Offense": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Ranger-Captain of Eos": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Roiling Canopy": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Sanctum Prelate": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Secluded Starforge": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Skateboard": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Skysovereign, Consul Flagship": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Solitude": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Soulless Jailer": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Spell Pierce": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Stubborn Denial": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Subtlety": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|The Wandering Emperor": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Thraben Charm": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Tyvar, Jubilant Brawler": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Unholy Heat": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Vengevine": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "requires_creature_target|Warping Wail": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "saga_chapter_one_material|The Legend of Roku // Avatar Roku": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "saga_chapter_one_material|Urza's Saga": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  },
+  "tap_for_mana_trigger|Utopia Sprawl": {
+   "classes": [
+    "DERIVED_COVERAGE_GROWTH"
+   ],
+   "status": "untriaged"
+  },
+  "team_pump_data|Craterhoof Behemoth": {
+   "classes": [
+    "UNEXPLAINED"
+   ],
+   "status": "untriaged"
+  }
+ },
+ "untriaged_ceiling": 495
+}

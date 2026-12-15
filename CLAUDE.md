@@ -98,6 +98,11 @@ Full analysis and ledger: `docs/design/2026-11-15_root_cause_blindspot_analysis.
      (spells its own mana base cannot cast).
    - **B6 a measurement blind spot:** the check only sees what it was told to
      look for.
+   - **B7 a baseline that freezes findings:** a ratchet pins a COUNT of
+     known disagreements, so each finding in it becomes anonymous debt and
+     the check stays green. Registered-deck findings are named, never
+     counted (`tools/check_frozen_findings.py`). Precedent: horizon lands
+     tapped for free for weeks while the equivalence check had flagged them.
    - Or a **new class**, defined in the analysis doc.
 4. **Generic detector** for the class (ratchet, census or invariant), or the
    recorded reason none can exist.

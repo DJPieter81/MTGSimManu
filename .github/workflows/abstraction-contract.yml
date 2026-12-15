@@ -107,6 +107,13 @@ jobs:
         # a stale declaration fails too.
         run: python tools/check_colour_feasibility.py
 
+      - name: Frozen findings (blind-spot class B7; needs the card DB)
+        # A count-ratchet freezes a detector's findings as anonymous debt.
+        # Every registered-deck equivalence disagreement is named in
+        # tools/frozen_findings.json; a new one fails, a fixed one still
+        # listed fails, and the untriaged count may only fall.
+        run: python tools/check_frozen_findings.py
+
       - name: Loyalty-dispatch ratchet (needs the assembled card DB)
         run: python tools/check_loyalty_dispatch.py
 

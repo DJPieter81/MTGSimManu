@@ -118,6 +118,21 @@ Every defect above passed all four.
 
 **Generic detector:** make both standing steps, not occasional ones (see the protocol below).
 
+### B7. A baseline that freezes a detector's findings (added 2026-12-15)
+A ratchet pins a **count** of known disagreements. The count stays flat, the check stays green, and every finding in it becomes anonymous debt that nobody triages.
+
+**The case:** from 2026-10-02, `tools/effect_spec_equivalence.py` reported that the legacy `mana_units` of horizon lands disagreed with their typed MANA_ABILITY hosts. A "{T}, Pay 1 life" ability was tapping for free. The baseline (`fields.mana_units`: 215 UNEXPLAINED and 156 DERIVED_COVERAGE_GROWTH pool-wide) froze those counts. Fiery Islet, Sunbaked Canyon, Silent Clearing, Horizon Canopy and Nurturing Peatland went on tapping for free in five registered decks.
+
+**Why we missed it:** the ratchets did exactly what they were built to do, which is stop growth. None of them asked whether a pinned finding touched a card we play.
+
+**Generic detector:** `tools/check_frozen_findings.py`, a hard gate in CI. Every registered-deck equivalence disagreement (UNEXPLAINED or DERIVED_COVERAGE_GROWTH) is named by field and card in `tools/frozen_findings.json`:
+- a new finding fails;
+- a fixed one still listed fails;
+- a declared one needs a reason and the unit that closes it;
+- the untriaged count may only fall.
+
+**Extending it:** the other count baselines (census unmodelled spans for deck cards, the effect-parser `f`) are its next inputs.
+
 ## The protocol (standing, from 2026-11-15)
 
 For every defect, before the unit closes, record five things in its tracker section:
@@ -143,6 +158,7 @@ And three standing steps:
 | B4 valuation not in one currency | 2 | strategy-lens review (standing) |
 | B5 data validity | 1 | **check built** (`tools/check_colour_feasibility.py`, hard gate in CI); its sweep surfaced two engine gaps (units GZ and MA, below) |
 | B6 measurement blind spot | all of the above | adversarial review and outlier diagnosis (standing) |
+| B7 a baseline freezes findings | 517 registered-deck findings across 64 fields, hidden in counts | **gate built** (`tools/check_frozen_findings.py`); 22 declared (`mana_units`, with units MA-1/1b/2/3/4), 495 untriaged, ratchet falling |
 
 **Build order for the detectors:**
 1. B1 proxy ratchet (cheap greps over the codebase);
@@ -173,3 +189,13 @@ And three standing steps:
 
 - **Unit GZ (B2, partial implementation):** an ability whose cost or effect moves its own card out of a zone functions only from that zone (CR 113.6k). The grammar homes every such host on the battlefield, except channel (hand). The cast, step and activation carriers scan only the battlefield. So graveyard and hand abilities never function: Vengevine never returns, and Faerie Macabre is never activated. Why every check passed: the census counts what the grammar refuses, and these hosts parse cleanly with the wrong home. The rules auditor has no invariant for "an ability functions from the zone it says". Class: 112 pool cards return themselves from a graveyard; hand-homed activations come on top.
 - **Unit MA (B2, partial implementation):** a land's mana abilities with an additional cost, an activation condition or a spending restriction are left out of `mana_units` on purpose (`OracleTextParser.detect_land_mana_units`: "not always-available production"). So, for example, Spire of Industry taps for {C} only. Verified: with Spire and an artifact on the battlefield, `GameState.can_cast` refuses a {1}{W} spell. Class: 91 lands whose printed colours exceed their parsed units; 6 are in registered lists (Abstergo Entertainment, Cavern of Souls, Gemstone Caverns, Mystic Gate, Spire of Industry, The Mycosynth Gardens). Why every check passed: the payment owner is internally consistent, and nothing compares a land's units with its printed mana abilities.
+
+**2026-12-15, B7 frozen-findings sweep** (`tools/check_frozen_findings.py --list`):
+- 517 registered-deck disagreements across 64 equivalence fields were frozen inside count baselines.
+- **The first field triaged is `mana_units`**, with 22 findings. Three different mechanisms are behind them:
+  - **Fallback, free:** the horizon lands pay no life.
+  - **Costed line dropped, under-producing:** Spire, Gemstone Caverns, the filter lands, Cavern.
+  - **Lines merged, parameter dropped:** the Verges' condition; Delighted Halfling's and Eldrazi Temple's restrictions.
+- In three of the cases the typed derivation is the wrong side: Shivan Reef, Talisman and Arena of Glory, where it sums alternative abilities.
+- Each finding is declared with its unit.
+- **The largest untriaged fields:** `has_recurring_trigger` (55), `has_landfall` (45), `requires_creature_target` (41), `has_destroy_or_exile` (22) and `has_draw_effect` (22). Triage goes rules-executed fields first.
