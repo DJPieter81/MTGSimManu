@@ -5,24 +5,20 @@ Oracle text:
      battlefield. Players can't cast spells from graveyards or
      libraries."
 
-The engine must honour BOTH clauses as continuous effects while Cage is
-on any player's battlefield:
-
-1. ``_resolve_living_end`` must NOT return graveyard creatures to the
-   battlefield; they stay in the graveyard.
-2. ``_resolve_living_end`` must STILL exile the creatures that are on
-   the battlefield (the first clause of Cage only gates enter-from-GY;
-   it does not block leaves-the-battlefield actions).
-3. ``can_cast`` must reject casting a spell whose zone is ``graveyard``
+1. Cage stops a creature card entering the battlefield FROM a graveyard
+   or a library. It does not stop Living End: Living End exiles the
+   graveyard creatures first and puts them onto the battlefield from
+   EXILE (CR 101.2: the prohibition names its zones; unit LE-C1 corrected
+   the earlier reading, which this file used to endorse).
+2. ``can_cast`` must reject casting a spell whose zone is ``graveyard``
    or ``library`` (flashback/escape/etc.) while Cage is active.
 
 Diagnostic: docs/diagnostics/2026-04-24_living_end_consolidated_findings.md
 (LE-E1).
 
-The gate is oracle-driven — it matches the continuous-effect oracle
+The gate is oracle-driven -- it matches the continuous-effect oracle
 pattern "creature cards in graveyards" + "can't enter the battlefield",
-so any functional reprint (e.g., a future hate card with identical
-text) also gets gated without code changes.
+so any functional reprint also gets gated without code changes.
 """
 from __future__ import annotations
 
@@ -32,6 +28,7 @@ import pytest
 
 from engine.cards import CardInstance
 from engine.game_state import GameState
+from engine.stack import StackItem, StackItemType
 
 
 def _put_in_graveyard(game, card_db, name, controller):
@@ -65,87 +62,57 @@ def _put_on_battlefield(game, card_db, name, controller):
     return card
 
 
-class TestLivingEndGatedByGrafdiggersCage:
-    """Living End on a board containing Cage must not reanimate."""
+def _resolve_living_end(game, card_db, controller):
+    spell = CardInstance(template=card_db.get_card("Living End"),
+                         owner=controller, controller=controller,
+                         instance_id=game.next_instance_id(), zone="stack")
+    spell._game_state = game
+    game.stack.items.append(StackItem(item_type=StackItemType.SPELL,
+                                      source=spell, controller=controller,
+                                      targets=[]))
+    game.resolve_stack()
 
-    def test_cage_blocks_living_end_graveyard_return(self, card_db):
-        """With Cage in play on the opponent, Living End exiles the
-        battlefield creatures but leaves the graveyards untouched."""
+
+class TestLivingEndUnderGrafdiggersCage:
+    """Living End returns its cards from exile, which Cage does not
+    cover."""
+
+    def test_cards_living_end_exiled_return_despite_the_cage(self, card_db):
         game = GameState(rng=random.Random(0))
-
-        # P2 controls Grafdigger's Cage
         _put_on_battlefield(game, card_db, "Grafdigger's Cage", 1)
-
-        # P1 puts 3 creatures in its graveyard to target with LE
         gy_creatures = [
             _put_in_graveyard(game, card_db, "Striped Riverwinder", 0),
             _put_in_graveyard(game, card_db, "Architects of Will", 0),
             _put_in_graveyard(game, card_db, "Curator of Mysteries", 0),
         ]
-
-        # Resolve Living End controlled by P1
-        game._resolve_living_end(0)
-
-        # Creatures must still be in GY (Cage blocks the ETB from GY)
-        p1_gy_names = [c.name for c in game.players[0].graveyard]
-        for creature in gy_creatures:
-            assert creature in game.players[0].graveyard, (
-                f"{creature.name} entered the battlefield despite "
-                f"Grafdigger's Cage. GY: {p1_gy_names}, "
-                f"BF: {[c.name for c in game.players[0].battlefield]}"
-            )
-            assert creature not in game.players[0].battlefield
-
-        # Log must cite Grafdigger's Cage (rule cite)
-        cage_log = [l for l in game.log if "Grafdigger" in l]
-        assert cage_log, (
-            f"No Grafdigger's Cage rule cite in log. Log tail: "
-            f"{game.log[-10:]}"
-        )
-
-    def test_no_cage_allows_living_end(self, card_db):
-        """Regression: Living End resolves normally when no Cage is in
-        play — creatures come back to the battlefield."""
-        game = GameState(rng=random.Random(0))
-
-        gy_creatures = [
-            _put_in_graveyard(game, card_db, "Striped Riverwinder", 0),
-            _put_in_graveyard(game, card_db, "Architects of Will", 0),
-            _put_in_graveyard(game, card_db, "Curator of Mysteries", 0),
-        ]
-
-        game._resolve_living_end(0)
-
-        # All creatures should be on battlefield, GY now empty
-        bf_names = [c.name for c in game.players[0].battlefield]
+        _resolve_living_end(game, card_db, 0)
         for creature in gy_creatures:
             assert creature in game.players[0].battlefield, (
-                f"{creature.name} did NOT return to battlefield "
-                f"without Cage. GY: "
-                f"{[c.name for c in game.players[0].graveyard]}, "
-                f"BF: {bf_names}"
-            )
-            assert creature not in game.players[0].graveyard
+                f"{creature.name} entered from exile; Cage names only "
+                f"graveyards and libraries")
 
-    def test_cage_blocks_own_living_end_too(self, card_db):
-        """Cage is symmetric — if the Living End controller owns Cage,
-        their own graveyard stays on lockdown as well."""
+    def test_no_cage_allows_living_end(self, card_db):
         game = GameState(rng=random.Random(0))
-
-        # P1 (the LE controller) owns the Cage
-        _put_on_battlefield(game, card_db, "Grafdigger's Cage", 0)
-
         gy_creatures = [
             _put_in_graveyard(game, card_db, "Striped Riverwinder", 0),
+            _put_in_graveyard(game, card_db, "Architects of Will", 0),
+            _put_in_graveyard(game, card_db, "Curator of Mysteries", 0),
         ]
-
-        game._resolve_living_end(0)
-
+        _resolve_living_end(game, card_db, 0)
         for creature in gy_creatures:
-            assert creature in game.players[0].graveyard, (
-                f"{creature.name} entered the battlefield despite "
-                f"controller's own Grafdigger's Cage."
-            )
+            assert creature in game.players[0].battlefield
+            assert creature not in game.players[0].graveyard
+
+    def test_cage_still_stops_a_creature_entering_from_a_graveyard(
+            self, card_db):
+        """The prohibition itself is untouched: a creature card moved from
+        a graveyard straight to the battlefield is refused."""
+        game = GameState(rng=random.Random(0))
+        _put_on_battlefield(game, card_db, "Grafdigger's Cage", 0)
+        wraith = _put_in_graveyard(game, card_db, "Striped Riverwinder", 0)
+        assert not game.zone_mgr.move_card(game, wraith, "graveyard",
+                                           "battlefield")
+        assert wraith in game.players[0].graveyard
 
 
 class TestCastFromGraveyardGatedByGrafdiggersCage:

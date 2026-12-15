@@ -8,9 +8,6 @@ Owns stack resolution and ETB/spell-effect execution:
   rebound / evoke-sac / escape-sac post-resolution transitions.
 - _handle_permanent_etb: pre-ETB modal choice + generic ETB
   registry fan-out for permanents entering the battlefield.
-- _resolve_living_end: mass-reanimate (exile battlefield creatures,
-  return all creature cards from graveyards to battlefield under
-  owner's control).
 - _execute_spell_effects: dispatch instants/sorceries to the
   EFFECT_REGISTRY or to generic oracle-text-driven fallbacks.
 - _blink_permanent: exile-then-return for Ephemerate / Whirlwind-of-
@@ -527,6 +524,7 @@ class ResolutionManager:
         if item.item_type == StackItemType.SPELL:
             if CardType.INSTANT in template.card_types or CardType.SORCERY in template.card_types:
                 game._execute_spell_effects(item)
+                game.players[item.controller].resolved_spells.append(template)
                 # Kicker (CR 702.33) additive payoff: a kicked spell whose
                 # "if it was kicked, <clause>" rider is a standalone effect
                 # resolves that clause after its base. Gated to the
@@ -884,108 +882,6 @@ class ResolutionManager:
 
     # ─── STORM ───────────────────────────────────────────────────
 
-
-    @staticmethod
-    def _resolve_living_end(game: "GameState", controller: int):
-        """Living End: exile all creatures from battlefield, return all from graveyard."""
-        game.log.append(f"T{game.display_turn}: Living End resolves!")
-
-        # Grafdigger's Cage and functional reprints: creatures can't
-        # enter the battlefield from graveyards. We still perform the
-        # battlefield exile (Cage gates entry-from-GY only, not
-        # leaves-battlefield), but skip the graveyard-return portion
-        # entirely. Oracle-driven detection so any hate card with the
-        # same clause is handled without a name check.
-        hate_card = game._gy_reanimation_hate_source()
-
-        # CR 608.2 / 614: Living End resolves as a SINGLE event. Exile ALL
-        # creatures from BOTH battlefields, then return ALL creatures from
-        # BOTH graveyards, and only THEN put the returned creatures' ETB
-        # triggers on the stack. A returned creature's ETB (Solitude, Grief,
-        # ...) must see the FINISHED board — every original already exiled,
-        # every graveyard creature already returned — not a half-resolved
-        # one where the other player's originals are still present and look
-        # like legal targets. The old per-player exile/return/fire-ETB loop
-        # fired P0's ETBs while P1's originals were still on the battlefield.
-
-        # Phase 1: exile every creature on both battlefields -- a creature on
-        # the face it shows (CR 712.8e): a back face that is no creature
-        # stays.
-        for p_idx in range(2):
-            player = game.players[p_idx]
-            for creature in [c for c in player.battlefield
-                             if c.effective_is_creature]:
-                game.zone_mgr.move_card(
-                    game, creature, "battlefield", "exile", cause="living end")
-
-        if hate_card is not None:
-            # Grafdigger's Cage: creatures can't enter from graveyards; the
-            # exile above still happened, but the return is prevented.
-            for p_idx in range(2):
-                gy_creatures = [c for c in game.players[p_idx].graveyard
-                                if c.template.is_creature]
-                if gy_creatures:
-                    game.log.append(
-                        f"T{game.display_turn}: {hate_card.name} prevents "
-                        f"{len(gy_creatures)} creature(s) from returning "
-                        f"to the battlefield for P{p_idx+1} "
-                        f"(cards stay in graveyard).")
-        else:
-            # Phase 2: return every graveyard creature to the battlefield
-            # (physical entry only — ETBs are deferred to phase 3). CR 614
-            # simultaneity: bulk-remove from each GY before entering, so an
-            # ETB that later mutates a graveyard can't desync a live list.
-            returned = []  # (creature, p_idx), in turn order
-            for p_idx in range(2):
-                player = game.players[p_idx]
-                gy_creatures = [c for c in player.graveyard
-                                if c.template.is_creature]
-                to_return = set(map(id, gy_creatures))
-                player.graveyard[:] = [c for c in player.graveyard
-                                       if id(c) not in to_return]
-                for creature in gy_creatures:
-                    creature.controller = p_idx
-                    creature.enter_battlefield()
-                    player.battlefield.append(creature)
-                    returned.append((creature, p_idx))
-                    game.log.append(f"T{game.display_turn}: Living End returns "
-                                    f"{creature.name} for P{p_idx+1}")
-
-            # Phase 3: now that every creature is exiled and every returnee
-            # is on the battlefield, fire the returned creatures' ETBs.
-            for creature, p_idx in returned:
-                if creature.zone == "battlefield":
-                    game._handle_permanent_etb(creature, p_idx)
-
-        # Mark the controller's next combat as aggressive. Living End resets the
-        # board in our favour; the AI should swing all-in even with blockers back
-        # because the opponent has no creatures and any incremental damage is
-        # close to lethal.
-        #
-        # Set to 2 (not 1): the first decrement happens in end_combat on the
-        # turn Living End resolves, but the returned creatures have summoning
-        # sickness on that turn and can't attack anyway. We need the flag to
-        # SURVIVE that wasted decrement so the NEXT turn's combat sees it.
-        game.players[controller].aggression_boost_turns = max(
-            getattr(game.players[controller], 'aggression_boost_turns', 0), 2
-        )
-
-        # Sustained post-combo push: GoalEngine stays in PUSH_DAMAGE for
-        # the next 3 turns. Opponent has no board; any incremental damage
-        # is worth vastly more than the usual curve-out / deploy-engine
-        # fill-in plays. Decremented each upkeep.
-        game.players[controller].post_combo_push_turns = max(
-            getattr(game.players[controller], 'post_combo_push_turns', 0), 3
-        )
-
-        # Signal the AI's GoalEngine to advance past CURVE_OUT / DEPLOY_ENGINE
-        # into PUSH_DAMAGE on the next main-phase entry. Without this the
-        # cascade deck keeps casting tutors / ritual fodder instead of
-        # closing the game with the board it just produced. Consumed once
-        # by ev_player._execute_main_phase.
-        if not hasattr(game, '_pending_goal_advance'):
-            game._pending_goal_advance = {}
-        game._pending_goal_advance[controller] = 'post_combo_aggression'
 
     # ─── REANIMATION ─────────────────────────────────────────────
 

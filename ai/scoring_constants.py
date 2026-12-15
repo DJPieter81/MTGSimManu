@@ -2331,6 +2331,23 @@ already failing, so racing for damage maximizes win probability.
 Used by `decide_attackers` in `ai/ev_player.py`.
 """
 
+POST_BOARD_RESET_AGGRESSION_TURNS: int = 2
+"""Rules-derived: after my own mass board-reset spell resolves, the
+attack-gate loosening (`aggression_boost_turns`) lasts 2 of MY combats'
+decrements. The first decrement is spent in the combat of the turn the
+spell resolves (the returned creatures are summoning-sick, CR 302.6, and
+cannot attack), so the window must survive it to reach the next turn's
+combat. Moved from the retired legacy resolver unchanged.
+"""
+
+POST_BOARD_RESET_PUSH_TURNS: int = 3
+"""Rules-derived: the forced PUSH_DAMAGE goal window
+(`post_combo_push_turns`) after my own mass board-reset spell resolves:
+the resolving turn (sick creatures) plus the two attack steps a reset
+board needs to deal 20 with a typical returned army. Moved from the
+retired legacy resolver unchanged.
+"""
+
 ATTACK_THRESHOLD_REDUCTION_AGGRESSION: float = 2.0
 """Derived: attack-threshold reduction during aggression-boost or
 racing windows. 2.0 ≈ TRADE_UP_BONUS — "the trade-up window justifies

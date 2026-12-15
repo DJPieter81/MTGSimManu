@@ -429,8 +429,8 @@ def springleaf_drum_etb(game, card, controller, targets=None, item=None):
                            description="Reanimate legendary creature with haste, exile at EOT")
 def goryos_vengeance_resolve(game, card, controller, targets=None, item=None):
     # GV2-3: honour continuous GY→battlefield hate (Grafdigger's Cage
-    # and any functional reprint). Matches the LE-E1 gate in
-    # _resolve_living_end; the check is oracle-driven, not name-bound.
+    # and any functional reprint); the check is oracle-driven, not
+    # name-bound.
     hate_source = game._gy_reanimation_hate_source()
     if hate_source is not None:
         game.log.append(
@@ -558,7 +558,7 @@ def faithful_mending_resolve(game, card, controller, targets=None, item=None):
 #     neither `game._creature_dies` nor `game._permanent_destroyed`
 #     check it internally (same finding the removal-spell cluster
 #     documented: indestructible is the CALLER's responsibility).
-#   - Sacrifice (All Is Dust: "each player sacrifices...") is NOT
+#   - Sacrifice ("each player sacrifices all ...") is NOT
 #     blocked by indestructible (CR 701.20a — sacrificing is not a
 #     destroy event) and is not a "may" for the permanent's
 #     controller once the effect resolves. Zone-wise both funnel
@@ -570,7 +570,8 @@ def faithful_mending_resolve(game, card, controller, targets=None, item=None):
 #
 # See docs/design/rules-foundation-sweep-tracker.md, Phase 3, for the
 # per-card table this generalizes (Damnation, Supreme Verdict,
-# All Is Dust, Wrath of the Skies).
+# Wrath of the Skies). A mass sacrifice ("each player sacrifices all
+# <description>") is the edict executor's (unit LE-C1).
 
 def _board_sweep_pool(game, types):
     """Every battlefield permanent (both players) matching `types`.
@@ -628,17 +629,6 @@ def _wrath_of_the_skies_mv_filter(x_val):
     def _filter(game, controller, permanent):
         return (permanent.template.cmc or 0) <= x_val
     return _filter
-
-
-def _all_is_dust_has_color(game, controller, permanent):
-    # Oracle: "sacrifices all permanents ... that are one or more
-    # colors." Uses the permanent's CURRENT color (CardInstance.colors:
-    # printed color, or whatever a layer-5 color-setting effect set it
-    # to — CR 105.2) rather than color_identity (a format-legality
-    # superset that can include colors not actually on the permanent,
-    # e.g. a colored activated-ability cost) — the same distinction
-    # Phase 0b's Scion of Draco fix established `colors` for.
-    return len(permanent.colors) > 0
 
 
 @EFFECT_REGISTRY.register("Wrath of the Skies", EffectTiming.SPELL_RESOLVE,
@@ -1573,9 +1563,8 @@ def psychic_frog_etb(game, card, controller, targets=None, item=None):
 # and Supreme Verdict (both byte-identical destroy-all-creatures handlers) are
 # DELETED, verified redundant with the typed path first
 # (tests/test_board_sweep_shared_resolver.py). Conditional/asymmetric sweeps
-# (All Is Dust's color filter, Wrath of the Skies' MV-gated energy wipe) keep
-# their handlers — those carry resolution-time parameters the plain typed
-# field does not. See docs/design/rules-foundation-sweep-tracker.md (Phase 3).
+# (Wrath of the Skies' MV-gated energy wipe) keep their handlers -- those
+# carry resolution-time parameters the plain typed field does not. See docs/design/rules-foundation-sweep-tracker.md (Phase 3).
 
 
 @EFFECT_REGISTRY.register("Sheoldred, the Apocalypse", EffectTiming.ETB,
@@ -2220,28 +2209,6 @@ def phelia_end_step(game, card, controller, targets=None, item=None):
                 f"T{game.display_turn} P{phelia_controller+1}: "
                 f"{source.name} gets +1/+1 counter "
                 f"({source.power}/{source.toughness})")
-
-
-# ═══════════════════════════════════════════════════════════════════
-# All Is Dust — sacrifice all colored permanents
-# ═══════════════════════════════════════════════════════════════════
-@EFFECT_REGISTRY.register("All Is Dust", EffectTiming.SPELL_RESOLVE,
-                           description="Each player sacrifices all colored permanents")
-def all_is_dust_resolve(game, card, controller, targets=None, item=None):
-    """All Is Dust: each player SACRIFICES (not destroys — CR 701.20a,
-    indestructible does not apply) all colored nonland permanents they
-    control (leaves colorless permanents, e.g. Eldrazi, alive). Bug
-    fix migrating this handler: the pre-migration check used
-    `color_identity` (a format-legality superset — can include colors
-    not actually on the permanent, e.g. from a colored activated-
-    ability cost) instead of `colors` (the permanent's real color,
-    CR 105.2a) — see `_all_is_dust_has_color` above."""
-    _resolve_board_sweep(
-        game, card, controller, targets, item,
-        action="sacrifice", types=frozenset({"permanent_nonland"}),
-        filter_fn=_all_is_dust_has_color,
-        log_verb="sacrifices", log_noun="colored permanents",
-    )
 
 
 # ═══════════════════════════════════════════════════════════════════

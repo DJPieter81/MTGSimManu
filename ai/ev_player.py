@@ -444,6 +444,28 @@ class EVPlayer:
     # MAIN PHASE — the core EV decision
     # ═══════════════════════════════════════════════════════════
 
+    def _react_to_own_board_reset(self, game: "GameState", me) -> None:
+        """Read the spells of mine that resolved since my last decision;
+        one that resets both boards to the graveyards' creatures
+        (`has_symmetric_reanimation`) opens the post-payoff windows."""
+        from ai.scoring_constants import (POST_BOARD_RESET_AGGRESSION_TURNS,
+                                          POST_BOARD_RESET_PUSH_TURNS)
+        log = me.resolved_spells
+        seen = getattr(self, '_resolved_seen', 0)
+        if seen > len(log):              # a new game's player state
+            seen = 0
+        fresh = log[seen:]
+        self._resolved_seen = len(log)
+        if not any(getattr(t, 'has_symmetric_reanimation', False)
+                   for t in fresh):
+            return
+        if self.goal_engine:
+            self.goal_engine.advance_goal(game, reason='post_combo_aggression')
+        me.aggression_boost_turns = max(me.aggression_boost_turns,
+                                        POST_BOARD_RESET_AGGRESSION_TURNS)
+        me.post_combo_push_turns = max(me.post_combo_push_turns,
+                                       POST_BOARD_RESET_PUSH_TURNS)
+
     def decide_main_phase(self, game: "GameState",
                           excluded_cards: set = None,
                           excluded_activations: set = None
@@ -468,16 +490,12 @@ class EVPlayer:
         me = game.players[self.player_idx]
         opp = game.players[1 - self.player_idx]
 
-        # Consume any post-combo goal-advance signal set by mass-reanimate
-        # resolution (e.g. Living End). Engine sets game._pending_goal_advance
-        # when a board-resetting cascade lands; AI advances to PUSH_DAMAGE
-        # so it stops casting curve spells and starts swinging.
-        pending = getattr(game, '_pending_goal_advance', None)
-        if pending and self.player_idx in pending:
-            if self.goal_engine:
-                self.goal_engine.advance_goal(game,
-                                              reason='post_combo_aggression')
-            del pending[self.player_idx]
+        # A mass board reset of my own resolved since my last decision
+        # (the engine records every resolved spell; the choice to swing is
+        # this layer's): advance to PUSH_DAMAGE and open the post-payoff
+        # attack windows, so the deck stops casting curve spells and
+        # attacks with the board it just produced.
+        self._react_to_own_board_reset(game, me)
 
         # Check if current goal should advance before evaluating plays
         if self.goal_engine:

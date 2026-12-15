@@ -1,5 +1,5 @@
 {
-  "combined": "8be05031ddeb84696ec6126e92d5c8c0dbe73c4fb7dab38a1c13488858134fc4",
+  "combined": "9bbbeefabfddba3939c294e9863e17c6264837fbb071b1a6100dc2b9bbba97d1",
   "comment": "sha256 of each seeded verbose game log (tools/seeded_game_digest.py). A pure refactor must reproduce every digest byte for byte.",
   "games": {
     "bo1|4c Omnath|Ruby Storm|57500": {
@@ -51,8 +51,8 @@
       "winner": "Dimir Midrange"
     },
     "bo1|Domain Zoo|Eldrazi Tron|51000": {
-      "lines": 778,
-      "sha256": "6797fbb2c088604703e14d513a51c6bc6fae240ac207e1619a939d5f575122ae",
+      "lines": 779,
+      "sha256": "f0ef0992ceedb53cff85210ec1b99520cc3e5b93326dfffbc60a72a7e0c97d33",
       "turns": 13,
       "winner": "Domain Zoo"
     },
@@ -81,8 +81,8 @@
       "winner": "4c Omnath"
     },
     "bo1|Living End|Jeskai Blink|54000": {
-      "lines": 675,
-      "sha256": "c598cb671a437994f665a25b9b01af421187012f10d59bc64a1b370de0b4b3fc",
+      "lines": 686,
+      "sha256": "cc793bc89db5900aba61cdca4689419f9066a418d3be6681338f747ed4c208de",
       "turns": 10,
       "winner": "Jeskai Blink"
     },
@@ -123,8 +123,8 @@
       "winner": "Boros Energy"
     },
     "bo3|Jeskai Blink|Eldrazi Tron|59500|g1": {
-      "lines": 814,
-      "sha256": "5e5de6741afda2f341438e6da1fb1f347db5620c1eacfcf80a3af1268fcf6ddb",
+      "lines": 816,
+      "sha256": "4cadfc2d0a76a91817f070c002b4d6efffa78c04d2221b1d12ea9c429ba11098",
       "turns": 11,
       "winner": "Eldrazi Tron"
     },
@@ -141,21 +141,21 @@
       "winner": "Jeskai Blink"
     },
     "bo3|Living End|Dimir Midrange|59000|g1": {
-      "lines": 457,
-      "sha256": "beaf583e7a2ddbde6289560e126ed1f61921f86118d459dd870a9e0da816d67a",
+      "lines": 471,
+      "sha256": "bc9c5d585920101e390d30703994668b77a51099c87a60036a93824d49226638",
       "turns": 6,
       "winner": "Living End"
     },
     "bo3|Living End|Dimir Midrange|59000|g2": {
-      "lines": 476,
-      "sha256": "3585cc5a7e45340c2ad92d60d0c3474ac49738e5a5e05a2a24d29656e7b07aad",
+      "lines": 482,
+      "sha256": "7f77a0a9e4e116ee387e61ecda6147fdf04f3fc12079d5cdb4e2b66c5e086780",
       "turns": 7,
       "winner": "Dimir Midrange"
     },
     "bo3|Living End|Dimir Midrange|59000|g3": {
-      "lines": 526,
-      "sha256": "99db57bbb7de1edebf100eb350552094fc3ebd1056db245b4edc4585bce5d057",
-      "turns": 7,
+      "lines": 442,
+      "sha256": "74753b273465f89b652871190b9ed695fd8506c9640b7a83f1dabf8aae7186f0",
+      "turns": 6,
       "winner": "Living End"
     }
   },

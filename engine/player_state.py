@@ -109,10 +109,14 @@ class PlayerState:
     counter_density: float = 0.0    # fraction of deck that is counterspells
     removal_density: float = 0.0    # fraction of deck that is single-target removal
     exile_density: float = 0.0      # fraction that exiles (ignores toughness)
-    # Transient combat-aggression flag: set by board-refill events like Living End
-    # so the next combat phase swings hard. Decremented after combat.
+    # Transient combat-aggression windows the AI opens after its own mass
+    # board-reset spell resolves (ai/ev_player.py reads `resolved_spells`).
+    # Decremented after combat (combat_manager).
     aggression_boost_turns: int = 0
     post_combo_push_turns: int = 0  # sustained PUSH_DAMAGE window after mass reanimate
+    # Every instant or sorcery this player controlled that resolved (CR
+    # 608.2), in order: a fact, not a choice; the decision layer reads it.
+    resolved_spells: List = field(default_factory=list)
 
     @property
     def is_alive(self) -> bool:

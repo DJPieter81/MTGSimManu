@@ -1,8 +1,8 @@
 {
  "description": "Clause-grammar census (design doc 2026-09-29 section 9): pinned typed shares may only rise, pinned refusal totals may only fall. Regenerate with `python tools/effect_census.py --update`.",
  "pinned": {
-  "deck_removal_ready_share": 0.2879,
-  "deck_removal_typed_share": 0.8638,
+  "deck_removal_ready_share": 0.2918,
+  "deck_removal_typed_share": 0.8677,
   "deck_residue_by_code": {
    "target.keyword:flying": 1,
    "target.scope:not_you": 1,
@@ -17,13 +17,13 @@
    "target.union:sorcery": 1,
    "target.unparsed": 5
   },
-  "deck_typed_share": 0.762,
+  "deck_typed_share": 0.763,
   "deck_unmodelled_by_stage": {
    "AMOUNT": 8,
    "CLAUSE": 25,
    "CONDITION": 17,
    "DURATION": 3,
-   "FILTER": 29,
+   "FILTER": 28,
    "ITERATION": 2,
    "NO_LEMMA": 21,
    "RECOGNIZED_UNSUPPORTED": 7,
@@ -91,9 +91,9 @@
    "UNPARSED": 296,
    "WIDENING": 584
   },
-  "typed_share": 0.7424,
+  "typed_share": 0.7425,
   "typed_share_by_host_kind": {
-   "ACTIVATED": 0.8021,
+   "ACTIVATED": 0.8022,
    "ALTERNATIVE_COST": 0.0,
    "CHAPTER": 0.7525,
    "KEYWORD": 0.0,
@@ -101,7 +101,7 @@
    "MANA_ABILITY": 0.9448,
    "MODE": 0.7947,
    "REPLACEMENT": 0.0,
-   "SPELL": 0.7483,
+   "SPELL": 0.7488,
    "STATIC": 0.6313,
    "TRIGGERED": 0.8023,
    "UNKNOWN": 0.0
@@ -112,12 +112,12 @@
    "CONDITION": 1108,
    "DELAY": 16,
    "DURATION": 53,
-   "FILTER": 1532,
+   "FILTER": 1529,
    "ITERATION": 110,
    "NO_LEMMA": 1166,
    "QUANTITY": 133,
    "RECOGNIZED_UNSUPPORTED": 410,
-   "REFERENCE": 1363,
+   "REFERENCE": 1360,
    "REPLACEMENT": 1543,
    "STRUCTURE": 231,
    "TARGET": 1156,
@@ -128,9 +128,9 @@
  "report": {
   "by_host_kind": {
    "ACTIVATED": {
-    "share": 0.8021,
+    "share": 0.8022,
     "specs": 6670,
-    "typed": 5350
+    "typed": 5351
    },
    "ALTERNATIVE_COST": {
     "share": 0.0,
@@ -168,9 +168,9 @@
     "typed": 0
    },
    "SPELL": {
-    "share": 0.7483,
+    "share": 0.7488,
     "specs": 9998,
-    "typed": 7482
+    "typed": 7487
    },
    "STATIC": {
     "share": 0.6313,
@@ -239,9 +239,9 @@
      "typed": 0
     },
     "SPELL": {
-     "share": 0.8983,
+     "share": 0.904,
      "specs": 177,
-     "typed": 159
+     "typed": 160
     },
     "STATIC": {
      "share": 0.4045,
@@ -264,13 +264,13 @@
     "clauses": 257,
     "gate": 0.85,
     "met": false,
-    "ready": 74,
-    "ready_share": 0.2879,
-    "typed": 222,
-    "typed_share": 0.8638
+    "ready": 75,
+    "ready_share": 0.2918,
+    "typed": 223,
+    "typed_share": 0.8677
    },
    "specs": 920,
-   "typed": 701
+   "typed": 702
   },
   "keyword_lines": [
    [
@@ -1229,9 +1229,9 @@
     2
    ]
   ],
-  "typed": 32947,
-  "unmodelled": 11433,
-  "unmodelled_row_count": 1939,
+  "typed": 32953,
+  "unmodelled": 11427,
+  "unmodelled_row_count": 1938,
   "unmodelled_rows": [
    [
     "REPLACEMENT",
@@ -1552,12 +1552,6 @@
     27
    ],
    [
-    "REFERENCE",
-    "put",
-    "participant.reference:the",
-    26
-   ],
-   [
     "AMOUNT",
     "must",
     "amount.scaler:if",
@@ -1588,6 +1582,12 @@
     24
    ],
    [
+    "REFERENCE",
+    "put",
+    "participant.reference:the",
+    24
+   ],
+   [
     "TARGET",
     "exile",
     "patterns.possessive_object",
@@ -1595,5 +1595,5 @@
    ]
   ]
  },
- "session": "2026-11-15"
+ "session": "2026-12-15"
 }

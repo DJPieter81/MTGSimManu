@@ -234,11 +234,11 @@
    "UNEXPLAINED": 2
   },
   "deals_targeted_damage": {
-   "AGREE": 21012,
+   "AGREE": 21013,
    "DERIVED_COVERAGE_GROWTH": 23,
    "LEGACY_TARGETED_DAMAGE_SCOPE": 8,
    "UNEXPLAINED": 902,
-   "UNMODELLED_CLAUSE": 793
+   "UNMODELLED_CLAUSE": 792
   },
   "destroys_target_land": {
    "AGREE": 22726,
@@ -379,10 +379,10 @@
    "DERIVED_COVERAGE_GROWTH": 35
   },
   "has_damage_equal_scaling": {
-   "AGREE": 22533,
+   "AGREE": 22534,
    "DERIVED_COVERAGE_GROWTH": 5,
    "UNEXPLAINED": 55,
-   "UNMODELLED_CLAUSE": 145
+   "UNMODELLED_CLAUSE": 144
   },
   "has_destroy_or_exile": {
    "AGREE": 20835,
@@ -431,11 +431,11 @@
    "UNMODELLED_CLAUSE": 188
   },
   "has_graveyard_recursion": {
-   "AGREE": 21475,
+   "AGREE": 21476,
    "DERIVED_COVERAGE_GROWTH": 29,
    "LEGACY_GRAVEYARD_RECURSION": 5,
    "UNEXPLAINED": 717,
-   "UNMODELLED_CLAUSE": 512
+   "UNMODELLED_CLAUSE": 511
   },
   "has_graveyard_target": {
    "AGREE": 22121,
@@ -605,8 +605,8 @@
    "AGREE": 22738
   },
   "library_dig_data": {
-   "AGREE": 22565,
-   "DERIVED_COVERAGE_GROWTH": 171,
+   "AGREE": 22564,
+   "DERIVED_COVERAGE_GROWTH": 172,
    "UNMODELLED_CLAUSE": 2
   },
   "library_search_trigger_draws_card": {
@@ -675,11 +675,11 @@
    "UNMODELLED_CLAUSE": 6
   },
   "reanimates_from_graveyard": {
-   "AGREE": 22302,
+   "AGREE": 22303,
    "DERIVED_COVERAGE_GROWTH": 9,
    "LEGACY_GRAVEYARD_RECURSION": 1,
    "UNEXPLAINED": 264,
-   "UNMODELLED_CLAUSE": 162
+   "UNMODELLED_CLAUSE": 161
   },
   "removal_mv_condition": {
    "AGREE": 22738
@@ -762,14 +762,14 @@
   }
  },
  "gate_parity": {
-  "legacy_fallback": 3076,
-  "new_path": 2643,
-  "pairs": 5719
+  "legacy_fallback": 3062,
+  "new_path": 2645,
+  "pairs": 5707
  },
  "templates": 22738,
  "totals": {
-  "AGREE": 2813986,
-  "DERIVED_COVERAGE_GROWTH": 7857,
+  "AGREE": 2813989,
+  "DERIVED_COVERAGE_GROWTH": 7858,
   "LEGACY_DRAW_SCOPE": 162,
   "LEGACY_GRAVEYARD_HATE": 1,
   "LEGACY_GRAVEYARD_RECURSION": 7,
@@ -786,6 +786,6 @@
   "REMINDER_TEXT": 71,
   "SEMANTIC_FIX": 38,
   "UNEXPLAINED": 18075,
-  "UNMODELLED_CLAUSE": 9272
+  "UNMODELLED_CLAUSE": 9268
  }
 }

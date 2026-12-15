@@ -53,7 +53,8 @@ from types import MappingProxyType
 from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 
 from .effect_model import DurationKind, ModKind, SelectorKind
-from .effect_spec import (AbilityEffects, AmountKind, CardEffects, Chooser,
+from .effect_spec import (AbilityEffects, AmountKind, CardEffects, CardFilter,
+                          Chooser,
                           ConditionKind, CounterSpec, EventHint, Granted,
                           HostKind, ManaSpec, Modification, Ref, RefKind,
                           RefPart,
@@ -988,8 +989,28 @@ def strict_enter_exile(h: AbilityEffects) -> bool:
 def strict_edict(h: AbilityEffects) -> bool:
     """Every spec an edict: a SACRIFICE, unconditional, its shape the
     SACRIFICE executor's (a player set or a chosen player sacrifices a
-    printed number of filtered permanents of their choice)."""
-    return _strict_host(h, frozenset({Verb.SACRIFICE}))
+    printed number of filtered permanents of their choice, or all of
+    them). Beside an edict, a mass zone change rides (unit LE-C1): the
+    exile of every described card in the graveyards named, and the put of
+    an earlier instruction's result -- "each player exiles all creature
+    cards from their graveyard, then sacrifices all creatures they
+    control, then puts all cards they exiled this way onto the
+    battlefield"; whether each is its executor's shape is `can_execute`'s
+    question."""
+    if not _strict_host(h, frozenset({Verb.SACRIFICE, Verb.EXILE,
+                                      Verb.MOVE})):
+        return False
+    from .effect_executors import mass_graveyard_exile
+    specs = list(iter_specs(h.specs))
+    exiled = {s.seq for s in specs if mass_graveyard_exile(s)}
+    for s in specs:
+        if s.verb is Verb.EXILE and s.seq not in exiled:
+            return False
+        if s.verb is Verb.MOVE and not (
+                isinstance(s.ref, Ref) and s.ref.kind is RefKind.RESULT
+                and s.ref.index in exiled):
+            return False
+    return any(s.verb is Verb.SACRIFICE for s in specs)
 
 
 STRICT: Mapping[str, Callable[[AbilityEffects], bool]] = MappingProxyType({
@@ -1523,6 +1544,27 @@ def _destroys_target_land(effects, key=None, template=None):
 def _gy_to_battlefield(s) -> bool:
     return (s.verb is Verb.MOVE and s.dest is not None
             and s.dest.zone == "battlefield")
+
+
+def _moves_graveyard_cards(h, s, zones) -> bool:
+    """A MOVE into one of `zones` of cards that come from a graveyard:
+    named by its target or its filter, or the result of an earlier exile
+    of graveyard cards in the same host ("each player exiles all creature
+    cards from their graveyard, ..., then puts all cards they exiled this
+    way onto the battlefield", CR 608.2c)."""
+    if not (s.verb is Verb.MOVE and s.dest is not None
+            and s.dest.zone in zones):
+        return False
+    if (s.target is not None and s.target.zone == "graveyard") or \
+            (s.filter is not None and s.filter.zone == "graveyard"):
+        return True
+    r = s.ref
+    if not (isinstance(r, Ref) and r.kind is RefKind.RESULT):
+        return False
+    src = next((x for x in iter_specs(h.specs) if x.seq == r.index), None)
+    return (src is not None and src.verb is Verb.EXILE
+            and isinstance(src.filter, CardFilter)
+            and src.filter.zone == "graveyard")
 
 
 def _mass_graveyard_return(effects, key=None, template=None):
@@ -3076,8 +3118,10 @@ _row("requires_creature_target", R, "B", "E2", lambda e, k=None, t=None: (
     all(r.types == frozenset({"creature"}) for r in e.spell(0).targets)),
     default=False, partial=True)
 _row("reanimates_from_graveyard", R, "B", "E2", _any_spec(
-    lambda h, s: _gy_to_battlefield(s) and s.target is not None and
-    s.target.zone == "graveyard", "_reanimates"), default=False)
+    lambda h, s: _gy_to_battlefield(s) and (
+        (s.target is not None and s.target.zone == "graveyard")
+        or (s.ref is not None and _moves_graveyard_cards(
+            h, s, ("battlefield",)))), "_reanimates"), default=False)
 _row("has_exile_own_creature", R, "B", "E2", _any_spec(
     lambda h, s: s.verb is Verb.EXILE and s.target is not None and
     s.target.owner_scope == "you" and "creature" in s.target.types,
@@ -3148,10 +3192,7 @@ _row("has_sacrifice_search_land", F, "B", "E3", _any_spec(
     bool(dict(h.cost.items).get("sacrifice_self")), "_sac_search"),
     default=False, partial=True)
 _row("has_graveyard_recursion", F, "B", "E3", _any_spec(
-    lambda h, s: s.verb is Verb.MOVE and s.dest is not None and
-    s.dest.zone in ("hand", "battlefield") and (
-        (s.target is not None and s.target.zone == "graveyard") or
-        (s.filter is not None and s.filter.zone == "graveyard")),
+    lambda h, s: _moves_graveyard_cards(h, s, ("hand", "battlefield")),
     "_recursion"), default=False)
 _row("has_may_play_or_cast", F, "B", "E3", _any_spec(
     lambda h, s: _mod(s) is not None and _mod(s).kind is ModKind.PERMIT,
@@ -3328,7 +3369,6 @@ RUNTIME_CARRIERS: Mapping[str, Tuple[str, str]] = MappingProxyType({
     "ai.card_classes.burn_damage": (FAMILY_DAMAGE, "E1"),
     "oracle_resolver.resolve_self_cast_trigger": (FAMILY_REMOVAL, "E2"),
     "clause_resolver._reanimate_ability": (FAMILY_REMOVAL, "E2"),
-    "clause_resolver._g_mass_reanimate": (FAMILY_REMOVAL, "E2"),
     "clause_resolver._bounce_shape": (FAMILY_REMOVAL, "E2"),
     "oracle_resolver._resolve_mass_mode_clause": (FAMILY_REMOVAL, "E2"),
     "clause_resolver._card_flow_effects": (FAMILY_CARD_FLOW, "E3"),

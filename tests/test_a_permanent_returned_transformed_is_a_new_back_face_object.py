@@ -182,13 +182,21 @@ def test_a_saga_returned_transformed_is_no_longer_a_saga(card_db):
 
 def test_a_creature_sweep_reads_the_face_a_permanent_shows(card_db):
     """A flipped back face that is a planeswalker is not a creature: the
-    mass creature exile (Living End's battlefield half) leaves it."""
+    mass creature sacrifice (Living End's battlefield half) leaves it."""
     game = _game()
     tamiyo = _put(game, card_db, TAMIYO, "battlefield")
     bears = _put(game, card_db, "Grizzly Bears", "battlefield")
     _draw(game, card_db, 0, 3)
     assert tamiyo.is_transformed
-    game._resolve_living_end(0)
+    from engine.stack import StackItem, StackItemType
+    spell = CardInstance(template=card_db.get_card("Living End"), owner=0,
+                         controller=0, instance_id=game.next_instance_id(),
+                         zone="stack")
+    spell._game_state = game
+    game.stack.items.append(StackItem(item_type=StackItemType.SPELL,
+                                      source=spell, controller=0,
+                                      targets=[]))
+    game.resolve_stack()
     assert tamiyo.zone == "battlefield"
     assert bears.zone != "battlefield"
 

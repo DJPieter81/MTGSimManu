@@ -165,8 +165,8 @@ And three standing steps:
 | Class | Count this stretch | Detector status |
 |---|---|---|
 | B1 proxy for an owned question | 6, plus 2 siblings found by the sweep | **ratchet built** (`tools/check_owner_proxies.py`, in CI); sweep done for target_count, mana_total_pay and enter_queue; tap_colours (31 reads in ai/) baselined, sweep open |
-| B2 partial implementation | 4 | clause-coverage census to build |
-| B3 wrong chooser or layer | 2 | engine-pick ratchet to build |
+| B2 partial implementation | 5 (LE-C1: one legacy resolver, written from one card, run for 20 cards by a substring gate -- B1 too) | clause-coverage census to build; next: the claimed-but-unperformed census (a handler claims a card whose typed host has verbs it never performs) |
+| B3 wrong chooser or layer | 3 (LE-C1: the engine set the AI's post-combo push windows; moved to `ai/`, the engine records a fact) | engine-pick ratchet to build |
 | B4 valuation not in one currency | 2 | strategy-lens review (standing) |
 | B5 data validity | 1 | **check built** (`tools/check_colour_feasibility.py`, hard gate in CI); its sweep surfaced two engine gaps (units GZ and MA, below) |
 | B6 measurement blind spot | all of the above | adversarial review and outlier diagnosis (standing) |

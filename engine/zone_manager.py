@@ -15,7 +15,8 @@ Replaces the scattered pattern of:
     player.graveyard.append(card)
 """
 from __future__ import annotations
-from typing import List, Optional, TYPE_CHECKING
+from contextlib import contextmanager
+from typing import Iterator, List, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .cards import CardInstance
@@ -439,6 +440,13 @@ class ZoneManager:
         owner's), by colour, card type, token-ness and, for a death, by
         who controls the creature. A transformed permanent has only its
         back face's abilities (CR 712.8e)."""
+        # Leaving the battlefield together with others (CR 614.12): the
+        # answer was decided from the board before any of them left.
+        decided = getattr(game, "_replacements_before_event", None)
+        if decided and from_zone == "battlefield":
+            key = (card.instance_id, card.battlefield_entry_seq)
+            if key in decided:
+                return decided[key]
         for player in game.players:
             for perm in player.battlefield:
                 t = perm.template
@@ -452,6 +460,74 @@ class ZoneManager:
                                          perm.controller):
                         return perm
         return None
+
+    @contextmanager
+    def simultaneous(self, game: "GameState", leaving) -> Iterator[None]:
+        """Permanents leaving the battlefield in one event (CR 101.4: an
+        instruction several players perform at once): a replacement that
+        modifies how one of them leaves applies from the game state before
+        the event (CR 614.12), so it is decided for every one of them
+        before the first leaves -- a replacement whose source leaves in the
+        same event still applies to the others, whatever order the moves
+        are made in."""
+        prior = getattr(game, "_replacements_before_event", None)
+        before = ZoneManager._exiling_rules_before(game, leaving)
+        decided = dict(prior or {})
+        for perm in leaving:
+            if perm.zone == "battlefield":
+                decided[(perm.instance_id, perm.battlefield_entry_seq)] = \
+                    self.graveyard_exile_source(game, perm, "battlefield")
+        game._replacements_before_event = decided
+        try:
+            yield
+        finally:
+            game._replacements_before_event = prior
+        ZoneManager._audit_simultaneous(game, leaving, before)
+
+    @staticmethod
+    def _exiling_rules_before(game: "GameState", leaving) -> dict:
+        """Observation only: for each permanent about to leave, a permanent
+        on the battlefield now whose raw graveyard-to-exile rule covers it
+        (the snapshot the audit compares with, taken independently of the
+        one the funnel reads); empty while the rules audit is off."""
+        from . import rules_audit
+        if not rules_audit.enabled():
+            return {}
+        out = {}
+        for perm in leaving:
+            for player in game.players:
+                for src in player.battlefield:
+                    if getattr(src, "is_transformed", False) and \
+                            src.template.back_face_oracle:
+                        continue        # only its back face (CR 712.8e)
+                    for rule in (getattr(src.template,
+                                         "graveyard_exile_replacements",
+                                         None) or ()):
+                        if ZoneManager._rule_covers(rule, perm,
+                                                    "battlefield",
+                                                    src.controller):
+                            out[id(perm)] = src
+        return out
+
+    @staticmethod
+    def _audit_simultaneous(game: "GameState", leaving, before) -> None:
+        """CR 614.12, restated from the raw replacement rules of the board
+        before the event: a permanent that left in it while some permanent
+        then on the battlefield carried a graveyard-to-exile rule covering
+        it is not in a graveyard. Observation only."""
+        from . import rules_audit
+        if not rules_audit.enabled():
+            return
+        for perm in leaving:
+            src = before.get(id(perm))
+            if src is None or perm.zone == "battlefield":
+                continue
+            rules_audit.check(
+                "614.12/replacement_from_board_before_event",
+                perm.zone != "graveyard",
+                f"{perm.name} went to a graveyard although "
+                f"{src.name}, on the battlefield as it left, exiles it "
+                f"instead", game=game)
 
     @staticmethod
     def _rule_covers(rule: dict, card: "CardInstance", from_zone: str,

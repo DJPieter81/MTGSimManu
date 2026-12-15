@@ -320,7 +320,15 @@ _REST_RE = re.compile(r"^the (?:(?P<rest>rest)|(?P<others>others)|(?P<other>othe
 # "the cards exiled this way", and the bare one-word plural "cards exiled
 # this way". A bare noun phrase of more words ("creature and land cards
 # revealed this way") stays with the filter, which reads its members.
-_THIS_WAY_RE = re.compile(r"^(?:the (?P<noun>.+?)|(?P<bare>[a-z]+)) "
+# The participle may carry its own subject, a pronoun for the player who
+# performed the earlier step ("all cards they exiled this way", "the cards
+# you revealed this way"): the same reference to that step's result (CR
+# 608.2c). "all" and "each" over the result are the whole of it; a
+# singular "a card they revealed this way" is a choice among it, and stays
+# with the partitive forms.
+_THIS_WAY_RE = re.compile(r"^(?:(?P<det>the|all|all the|each) (?P<noun>.+?)"
+                          r"|(?P<bare>[a-z]+))"
+                          r"(?: (?:they|you|he or she))? "
                           r"(?P<part>[a-z]+ed) this way$")
 
 
@@ -417,7 +425,9 @@ def _object_ref(t: str) -> Optional[_Rel]:
         r = _noun(m.group("noun") or m.group("bare"))
         if r is None or m.group("part") not in _PARTICIPLES:
             return None
-        return _ok(Anaphor(noun=r[0], plural=r[1], participle=m.group("part")),
+        # "each card ... this way" is every one of them, like "all cards".
+        plural = r[1] or m.group("det") == "each"
+        return _ok(Anaphor(noun=r[0], plural=plural, participle=m.group("part")),
                    {OBJECT}, None, pending)
     det, _, rest = t.partition(" ")
     if det not in ("that", "those", "the", "these", "this") or not rest:

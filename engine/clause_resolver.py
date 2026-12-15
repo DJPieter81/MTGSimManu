@@ -350,17 +350,6 @@ def _a_pump(ctx):
     return True
 
 
-def _g_mass_reanimate(ctx):
-    return any('all creature cards' in a and 'graveyard' in a
-               and 'battlefield' in a for a in ctx.abilities)
-
-
-def _a_mass_reanimate(ctx):
-    # Living End shape — the same effect the cascade path runs.
-    ctx.game._resolve_living_end(ctx.controller)
-    return True
-
-
 def _g_energy_damage(ctx):
     return bool(getattr(ctx.template, 'has_energy_damage_target', False))
 
@@ -981,7 +970,6 @@ HANDLERS: List[ClauseHandler] = [
     ClauseHandler("until_next_turn", _g_until_next_turn, _a_until_next_turn),
     ClauseHandler("mass_mode_clause", _g_mass_mode, _a_mass_mode),
     ClauseHandler("targeted_pump", _g_pump, _a_pump),
-    ClauseHandler("mass_reanimate", _g_mass_reanimate, _a_mass_reanimate),
     ClauseHandler("energy_damage", _g_energy_damage, _a_energy_damage),
     ClauseHandler("land_destruction", _g_land_destruction, _a_land_destruction),
     ClauseHandler("direct_damage", _g_direct_damage, _a_direct_damage),

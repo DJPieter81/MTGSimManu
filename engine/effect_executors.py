@@ -904,6 +904,136 @@ def _return_self_from_graveyard(ctx: Resolution, s: EffectSpec) -> Outcome:
     return Outcome(True, {ctx.controller: (handle_of(card),)})
 
 
+_EXILED_PUTTERS = frozenset({SelectorKind.ALL_PLAYERS,
+                             SelectorKind.OPPONENTS})
+
+
+def exiled_to_battlefield(s: Any) -> bool:
+    """"[then] put[s] all cards they exiled this way onto the battlefield"
+    (CR 608.2c, 110.2): the cards an earlier exile of this resolution
+    exiled, still in exile, put onto the battlefield by the player who put
+    them there -- with a player-set actor, each player their own part of
+    that result -- under that player's control."""
+    d, r, actor = s.dest, s.ref, s.actor
+    if not (s.verb is Verb.MOVE and isinstance(d, Destination)
+            and dataclasses.replace(d, tapped=False)
+            == Destination(zone="battlefield")
+            and isinstance(r, Ref) and r.kind is RefKind.RESULT
+            and isinstance(r.index, int) and r.part is RefPart.ALL
+            and r.n is None and r.of is None):
+        return False
+    if isinstance(actor, Selector):
+        actor_ok = (actor.kind in _EXILED_PUTTERS and actor.filter is None
+                    and r.per_actor)
+    else:
+        actor_ok = actor is None and not r.per_actor
+    return (actor_ok and not s.flags and s.target is None
+            and s.target_slot is None and s.filter is None
+            and s.amount is None and s.payload is None
+            and s.duration is None and s.group is None
+            and s.condition is None and not s.replaces
+            and not s.alternatives and not s.optional and s.subject is None
+            and s.other is None and s.chooser is Chooser.CONTROLLER)
+
+
+def _exiled_parts(ctx: Resolution, s: EffectSpec,
+                  actors: Tuple[int, ...]) -> list:
+    """(putter, card) for each card of the named result still in exile as
+    the same object it was exiled as (CR 400.7)."""
+    produced = ctx.results.get(s.ref.index) or {}
+    if s.ref.per_actor:
+        parts = [(p, produced.get(p, ())) for p in actors]
+    else:
+        parts = [(ctx.controller,
+                  tuple(h for v in produced.values() for h in v))]
+    out = []
+    for putter, handles in parts:
+        for h in handles:
+            if not isinstance(h, Handle) or h.zone != "exile":
+                continue
+            card = ctx.game.get_card_by_id(h.instance_id)
+            if card is not None and card.zone == "exile" and any(
+                    card is c for pl in ctx.game.players for c in pl.exile):
+                out.append((putter, card))
+    return out
+
+
+def _put_exiled(ctx: Resolution, s: EffectSpec,
+                actors: Tuple[int, ...]) -> Outcome:
+    """Every card of the result enters the battlefield in one event (CR
+    101.4) under the player who puts it, through the zone funnel; a card no
+    permanent can be stays in exile (CR 400.4a). Their enter effects run
+    once all of them have entered, so each sees the finished board (CR
+    603.3, 603.6a)."""
+    game = ctx.game
+    cause = getattr(_source_object(ctx), "name", "")
+    before = _exiled_before(ctx, s, actors)
+    entering = _exiled_parts(ctx, s, actors)
+    moved, entered = {}, []
+    for putter, card in entering:
+        if _NONPERMANENT_TYPES & set(card.template.card_types):
+            continue
+        if not game.zone_mgr.move_card(game, card, "exile", "battlefield",
+                                       cause=cause,
+                                       controller_override=putter):
+            continue
+        if s.dest.tapped:                    # CR 614.1c: it enters tapped
+            card.tap()
+        game.log.append(f"T{game.display_turn}: {cause} puts {card.name} "
+                        f"onto the battlefield for P{putter + 1}")
+        entered.append((card, putter))
+        moved.setdefault(putter, []).append(handle_of(card))
+    for card, putter in entered:
+        if card.zone == "battlefield":
+            game._handle_permanent_etb(card, putter)
+    _audit_exiled_put(ctx, before)
+    return Outcome(bool(moved), {p: tuple(v) for p, v in moved.items()})
+
+
+def _exiled_before(ctx: Resolution, s: EffectSpec,
+                   actors: Tuple[int, ...]) -> list:
+    """Observation only: (putter, card) for every card the named result
+    holds that is in an exile zone now, read from the raw result and the
+    raw zone lists (the putter: the player whose part it is when the
+    reference is per player, else the controller); empty while the rules
+    audit is off."""
+    from . import rules_audit
+    if not rules_audit.enabled():
+        return []
+    produced = ctx.results.get(s.ref.index) or {}
+    in_exile = {id(c): c for pl in ctx.game.players for c in pl.exile}
+    out = []
+    for part, handles in produced.items():
+        putter = part if s.ref.per_actor else ctx.controller
+        if s.ref.per_actor and part not in actors:
+            continue
+        for h in handles:
+            card = ctx.game.get_card_by_id(getattr(h, "instance_id", None))
+            if card is not None and id(card) in in_exile:
+                out.append((putter, card))
+    return out
+
+
+def _audit_exiled_put(ctx: Resolution, before) -> None:
+    """CR 608.2c / 110.2, restated from the zones: every permanent card of
+    the result that was in exile as the put began entered the battlefield
+    under the player who put it (it may have left again since, by an
+    enter effect, but it is not in exile). Observation only."""
+    from . import rules_audit
+    if not rules_audit.enabled():
+        return
+    for putter, card in before:
+        if {t.value for t in card.template.card_types} & {"instant",
+                                                          "sorcery"}:
+            continue
+        ok = card.zone != "exile" and (card.zone != "battlefield"
+                                       or card.controller == putter)
+        rules_audit.check(
+            "608.2c/put_what_was_exiled", ok,
+            f"{card.name}, exiled by this resolution, did not enter the "
+            f"battlefield under P{putter + 1}", game=ctx.game)
+
+
 def execute_move(ctx: Resolution, s: EffectSpec,
                  actors: Tuple[int, ...]) -> Outcome:
     if self_return_transformed(s):
@@ -915,6 +1045,9 @@ def execute_move(ctx: Resolution, s: EffectSpec,
     if getattr(named, "verb", None) is Verb.SEARCH \
             and (searched_to_battlefield(s) or searched_moved(s)):
         return _put_searched(ctx, s, actors)
+    if getattr(named, "verb", None) is Verb.EXILE \
+            and exiled_to_battlefield(s):
+        return _put_exiled(ctx, s, actors)
     if land_from_hand(s):
         return _put_land_from_hand(ctx, s)
     if revealed_to_hand(s):
@@ -926,6 +1059,7 @@ execute_move.supports = (lambda s: _move_to_hand_supported(s)
                          or self_return_transformed(s)
                          or searched_to_battlefield(s)
                          or searched_moved(s)
+                         or exiled_to_battlefield(s)
                          or land_from_hand(s)
                          or revealed_to_hand(s))
 # The self-return from the graveyard is the same printed spec as a
@@ -943,6 +1077,8 @@ def _move_result_verbs(s: Any) -> Any:
         verbs.add(Verb.SEARCH)
     if revealed_to_hand(s):
         verbs.add(Verb.REVEAL)
+    if exiled_to_battlefield(s):
+        verbs.add(Verb.EXILE)
     return frozenset(verbs) or None
 
 
@@ -1258,14 +1394,121 @@ def _exile_until_source_leaves(ctx: Resolution, s: EffectSpec) -> Outcome:
     return Outcome(bool(out), {p: tuple(v) for p, v in out.items()})
 
 
+def graveyard_description(f: Any) -> bool:
+    """A description of cards in a graveyard that its one owner reads as it
+    reads a permanent's (`effect_conditions.description_supported`): "all
+    creature cards", "all cards". The graveyard is anyone's or "your"; a
+    characteristic bound is refused."""
+    return (isinstance(f, CardFilter) and f.zone == "graveyard"
+            and not f.zones and f.owner in ("any", "you")
+            and f.controller == "any" and not f.stat_bounds
+            and conditions.description_supported(
+                dataclasses.replace(f, zone="battlefield", owner="any")))
+
+
+_GRAVEYARD_EXILE_ACTORS = frozenset({SelectorKind.ALL_PLAYERS,
+                                     SelectorKind.OPPONENTS})
+
+
+def mass_graveyard_exile(s: EffectSpec) -> bool:
+    """"Exile all <description> cards from all graveyards" / "from your
+    graveyard", and "<each player | each opponent> exiles all
+    <description> cards from their graveyard" (CR 406.2): every card the
+    description admits in each graveyard the instruction names, with no
+    choice (the grammar types "all <noun>" as a filter subject with no
+    amount). A player-set actor names each of its players' own graveyard,
+    as an edict's names each one's battlefield."""
+    actor, subj, f = s.actor, s.subject, s.filter
+    if not (s.verb is Verb.EXILE and s.amount is None
+            and isinstance(subj, Selector)
+            and subj.kind is SelectorKind.FILTER
+            and graveyard_description(f)):
+        return False
+    actor_ok = actor is None or (
+        isinstance(actor, Selector) and actor.kind in _GRAVEYARD_EXILE_ACTORS
+        and actor.filter is None and f.owner == "any")
+    return (actor_ok and s.target is None and s.target_slot is None
+            and s.ref is None and s.other is None and s.dest is None
+            and s.payload is None and s.duration is None and s.group is None
+            and s.condition is None and not s.replaces
+            and not s.alternatives and not s.flags and not s.optional)
+
+
+def _graveyards_named(ctx: Resolution, s: EffectSpec,
+                      actors: Tuple[int, ...]) -> Tuple[int, ...]:
+    if s.actor is not None:
+        return tuple(actors)
+    if s.filter.owner == "you":
+        return (ctx.controller,)
+    return tuple(range(len(ctx.game.players)))
+
+
+def _exile_graveyard_cards(ctx: Resolution, s: EffectSpec,
+                           actors: Tuple[int, ...]) -> Outcome:
+    """Each named graveyard's cards the description admits move to exile
+    together, through the zone funnel; what each player exiled is that
+    player's part of the result ("the cards they exiled this way")."""
+    g = dataclasses.replace(s.filter, zone="battlefield", owner="any")
+    cause = getattr(_source_object(ctx), "name", "")
+    named = _graveyards_named(ctx, s, actors)
+    chosen = {p: [c for c in ctx.game.players[p].graveyard
+                  if conditions.permanent_described(c, g)] for p in named}
+    out = {}
+    for p in named:
+        for card in chosen[p]:
+            if ctx.game.zone_mgr.move_card(ctx.game, card, "graveyard",
+                                           "exile", cause=cause):
+                out.setdefault(p, []).append(handle_of(card))
+    if out:
+        ctx.game.log.append(
+            f"T{ctx.game.display_turn}: {cause} exiles "
+            + "; ".join(f"P{p + 1}: {len(v)} card(s)"
+                        for p, v in sorted(out.items()))
+            + " from graveyards")
+    _audit_graveyard_exiled(ctx, s, actors)
+    return Outcome(bool(out), {p: tuple(v) for p, v in out.items()})
+
+
+def _audit_graveyard_exiled(ctx: Resolution, s: EffectSpec,
+                            actors: Tuple[int, ...]) -> None:
+    """CR 406.2, restated from the raw spec and the raw printed types of
+    the cards left in each graveyard it names (the actors' own; else
+    "your" or every graveyard): none of the card types the description
+    lists remains (a description with no type list: no card remains).
+    Observation only; a description with more than types is left to its
+    owner."""
+    from . import rules_audit
+    if not rules_audit.enabled():
+        return
+    f = s.filter
+    if set(dict(f.as_tuple())) - {"zone", "types", "owner"}:
+        return
+    if s.actor is not None:
+        named = tuple(actors)
+    elif dict(f.as_tuple()).get("owner") == "you":
+        named = (ctx.controller,)
+    else:
+        named = tuple(range(len(ctx.game.players)))
+    for p in named:
+        left = [c.name for c in ctx.game.players[p].graveyard
+                if not f.types
+                or {t.value for t in c.template.card_types} & set(f.types)]
+        rules_audit.check(
+            "406.2/exile_all_described", not left,
+            f"P{p + 1}'s graveyard still holds {left} after "
+            f"{getattr(_source_object(ctx), 'name', '?')} exiled every "
+            f"such card", game=ctx.game)
+
+
 def _exile_supported(s: EffectSpec) -> bool:
     """The top N of a library, the controller's whole hand, the ability's
     own permanent ("exile ~"), the cards an earlier instruction found
-    ("exile them"), the cards chosen in a graveyard, or the permanents
-    chosen on the battlefield, for good or until the source leaves. Any
-    other exile is refused."""
+    ("exile them"), the cards chosen in a graveyard, every described card
+    in the graveyards named, or the permanents chosen on the battlefield,
+    for good or until the source leaves. Any other exile is refused."""
     return (exile_top_supported(s) or _exile_hand_supported(s)
             or self_exile(s) or exile_found(s) or graveyard_target_exile(s)
+            or mass_graveyard_exile(s)
             or exile_target_supported(s) or exile_until_leaves(s))
 
 
@@ -1359,6 +1602,8 @@ def execute_exile(ctx: Resolution, s: EffectSpec,
         return _exile_them(ctx, s)
     if graveyard_target_exile(s):
         return _exile_graveyard_targets(ctx, s)
+    if mass_graveyard_exile(s):
+        return _exile_graveyard_cards(ctx, s, actors)
     if exile_target_supported(s):
         return _exile_targets(ctx, s)
     if exile_until_leaves(s):
@@ -2349,20 +2594,39 @@ def _edict_filter(f: Any) -> bool:
     return set(entries.get("types", ())) <= _CARD_TYPE_VALUES
 
 
+def mass_sacrifice(s: EffectSpec) -> bool:
+    """"<players> sacrifice(s) all <permanents> they control" (CR
+    701.21a): no count and no choice -- the description names every
+    permanent it admits (the grammar types "all <noun>" as a filter
+    subject with no amount, as it does for "destroy all")."""
+    subj = s.subject
+    return (s.verb is Verb.SACRIFICE and s.amount is None
+            and isinstance(subj, Selector)
+            and subj.kind is SelectorKind.FILTER)
+
+
 def _sacrifice_supported(s: EffectSpec) -> bool:
     """An edict: the player set or the chosen player sacrifices a printed
-    number of filtered permanents of their choice, unconditionally."""
+    number of filtered permanents of their choice, or every one of them,
+    unconditionally."""
     a, actor = s.amount, s.actor
     actor_ok = ((isinstance(actor, Selector) and actor.kind in _EDICT_ACTORS
                  and actor.filter is None)
                 or (isinstance(actor, Ref) and actor.kind is RefKind.TARGET))
+    counted = (isinstance(a, Amount) and a.kind is AmountKind.LITERAL
+               and isinstance(a.n, int) and a.n >= 1 and s.subject is None
+               and _edict_filter(s.filter))
+    # "all" chooses nothing, so any description the description owner
+    # reads names them ("all permanents they control that are one or
+    # more colors").
+    every = mass_sacrifice(s) and (_edict_filter(s.filter)
+                                   or conditions.description_supported(
+                                       s.filter))
     return (s.verb is Verb.SACRIFICE and actor_ok
             and s.chooser is Chooser.PARTICIPANT
-            and isinstance(a, Amount) and a.kind is AmountKind.LITERAL
-            and isinstance(a.n, int) and a.n >= 1
-            and _edict_filter(s.filter)
+            and (counted or every)
             and s.target is None and s.target_slot is None
-            and s.subject is None and s.ref is None and s.payload is None
+            and s.ref is None and s.payload is None
             and s.dest is None and s.duration is None and s.group is None
             and not s.optional and not s.alternatives and not s.flags)
 
@@ -2386,10 +2650,14 @@ def execute_sacrifice(ctx: Resolution, s: EffectSpec,
                       actors: Tuple[int, ...]) -> Outcome:
     if sacrifice_self(s):
         return _sacrifice_self(ctx)
-    n = s.amount.n
+    every = mass_sacrifice(s)
+    n = None if every else s.amount.n
     choices = []
     for player in actors:                        # choices in APNAP order
         legal = edict_victims(ctx.game, player, s.filter)
+        if every:                                # no choice: every one
+            choices.append((player, legal))
+            continue
         picks = []
         while legal and len(picks) < n:
             pick = ctx.game.callbacks.choose_sacrifice(ctx.game, player,
@@ -2401,8 +2669,12 @@ def execute_sacrifice(ctx: Resolution, s: EffectSpec,
         choices.append((player, picks))
     chosen = dict(choices)
     before = _edict_before(ctx, s, actors)
-    for player in actors:                        # then one simultaneous move
-        for perm in chosen[player]:
+    # Then one simultaneous move (CR 101.4): every replacement that would
+    # modify how one of them leaves is decided from the board before any
+    # of them has left (CR 614.12).
+    leaving = [perm for player in actors for perm in chosen[player]]
+    with ctx.game.zone_mgr.simultaneous(ctx.game, leaving):
+        for perm in leaving:
             _sacrifice(ctx, perm)
     _audit_edict(ctx, s, actors, before)
     return Outcome(any(chosen.values()),
@@ -2410,16 +2682,28 @@ def execute_sacrifice(ctx: Resolution, s: EffectSpec,
                     for p, v in chosen.items() if v})
 
 
+# The description entries the audit restates itself; an edict whose
+# description holds any other is left to the description owner.
+_EDICT_AUDITED = frozenset({"zone", "types", "token", "classes"})
+
+
 def _edict_matches(perm: Any, f: CardFilter) -> bool:
     """The audit's restatement of an edict's description from the raw
     printed types of the face that is up (CR 712.8: a transformed permanent
-    has only its back face's) and the token status."""
+    has only its back face's), the token status and, for "one or more
+    colors", the colours the permanent has now (CR 105.2)."""
     types = set(f.types or ())
     t = perm.template
     printed = (t.back_face_types if getattr(perm, "is_transformed", False)
                and t.back_face_types else t.card_types)
     return ((not types or any(x.value in types for x in printed))
-            and (f.token is None or bool(perm.is_token) == f.token))
+            and (f.token is None or bool(perm.is_token) == f.token)
+            and ("colored" not in f.classes or bool(perm.colors)))
+
+
+def _edict_audited(f: CardFilter) -> bool:
+    return (set(dict(f.as_tuple())) <= _EDICT_AUDITED
+            and f.classes <= {"colored"})
 
 
 def _edict_before(ctx: Resolution, s: EffectSpec,
@@ -2428,7 +2712,7 @@ def _edict_before(ctx: Resolution, s: EffectSpec,
     permanents the edict could take as it resolves (`_edict_matches`);
     empty while the rules audit is off."""
     from . import rules_audit
-    if not rules_audit.enabled():
+    if not rules_audit.enabled() or not _edict_audited(s.filter):
         return {}
     return {p: frozenset(perm.instance_id
                          for perm in ctx.game.players[p].battlefield
@@ -2444,13 +2728,16 @@ def _audit_edict(ctx: Resolution, s: EffectSpec, actors: Tuple[int, ...],
     resolution (the token a dying creature's trigger made) is none of
     them. Observation only."""
     from . import rules_audit
-    if not rules_audit.enabled():
+    if not rules_audit.enabled() or not _edict_audited(s.filter):
         return
     for player in actors:
         could = before.get(player, frozenset())
         left = sum(1 for perm in ctx.game.players[player].battlefield
                    if perm.instance_id in could)
-        want = max(0, len(could) - s.amount.n)
+        # "all": none of them may stay. Read from the raw spec, not the
+        # executor's predicate.
+        want = (0 if s.amount is None
+                else max(0, len(could) - s.amount.n))
         rules_audit.check("701.21a/edict", left <= want,
                           f"P{player + 1} still controls {left} of the "
                           f"{len(could)} permanents an edict could take, "
@@ -3365,6 +3652,9 @@ EXECUTORS[Verb.DESTROY] = execute_destroy
 EXECUTORS[Verb.SEARCH] = _search_dispatch
 EXECUTORS[Verb.SHUFFLE] = execute_shuffle
 EXECUTORS[Verb.CHOOSE] = execute_choose
+# ... and a mass sacrifice's description is read whole by the description
+# owner (`_sacrifice_supported`).
+EXECUTOR_DESCRIPTIONS[Verb.SACRIFICE] = conditions.description_supported
 EXECUTOR_FILTER_KEYS[Verb.SACRIFICE] = frozenset(
     ("types", combo) for k in (1, 2, 3)
     for combo in itertools.combinations(sorted(_CARD_TYPE_VALUES), k)) | {
@@ -3384,6 +3674,8 @@ EXECUTOR_DESCRIPTIONS[Verb.PUT_COUNTERS] = conditions.description_supported
 # characteristic bounds included (`destroy_each_supported`).
 EXECUTOR_DESCRIPTIONS[Verb.DESTROY] = (
     lambda f: conditions.description_supported(f, bounds=True))
+# ... and reads a graveyard card description itself (`mass_graveyard_exile`).
+EXECUTOR_DESCRIPTIONS[Verb.EXILE] = graveyard_description
 EXECUTOR_FILTER_KEYS[Verb.EXILE] = frozenset(_LIBRARY_TOP.as_tuple()) | {
     ("owner", _EVENT_PLAYER), ("owner", _DEFENDING_PLAYER)} \
     | frozenset(_YOUR_HAND_ENTRIES)

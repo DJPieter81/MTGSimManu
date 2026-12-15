@@ -1196,6 +1196,13 @@
  "dispatched": {
   "deck_hosts": [
    {
+    "card": "All Is Dust",
+    "host": "SPELL:0:0",
+    "part": "mainboard",
+    "step": "E2",
+    "strict": true
+   },
+   {
     "card": "Cling to Dust",
     "host": "SPELL:0:0",
     "part": "mainboard",
@@ -1256,6 +1263,13 @@
     "host": "SPELL:0:0",
     "part": "mainboard",
     "step": "E1",
+    "strict": true
+   },
+   {
+    "card": "Living End",
+    "host": "SPELL:0:1",
+    "part": "mainboard",
+    "step": "E2",
     "strict": true
    },
    {
@@ -1371,22 +1385,22 @@
     "strict": true
    }
   ],
-  "executable": 579,
+  "executable": 581,
   "family": "damage",
   "hosts": {
-   "mainboard": 21,
+   "mainboard": 23,
    "pool": 554,
    "sideboard": 4
   },
   "steps": {
    "E1": 154,
-   "E2": 81,
+   "E2": 83,
    "E3": 175,
    "E4": 136,
    "E5": 31,
    "none": 2
   },
-  "strict": 579,
+  "strict": 581,
   "sub_kinds": {
    "DELAYED": 6
   },
@@ -1400,7 +1414,7 @@
    "MILL": 16,
    "MOVE": 52,
    "MOVE,SEARCH,SHUFFLE": 63,
-   "SACRIFICE": 25
+   "SACRIFICE": 26
   }
  },
  "draw:dispatch": {
@@ -1999,38 +2013,6 @@
    "DESTROY": 10,
    "EXILE": 7,
    "UNMODELLED": 1
-  }
- },
- "mass_reanimate": {
-  "deck_hosts": [
-   {
-    "card": "Living End",
-    "host": "SPELL:0:1",
-    "part": "mainboard",
-    "step": null,
-    "strict": false
-   }
-  ],
-  "executable": 0,
-  "family": "removal",
-  "hosts": {
-   "mainboard": 1,
-   "pool": 13,
-   "sideboard": 0
-  },
-  "steps": {
-   "E2": 6,
-   "none": 8
-  },
-  "strict": 5,
-  "sub_kinds": {},
-  "verb_sets": {
-   "CONTINUOUS,UNMODELLED": 1,
-   "DESTROY,MOVE": 1,
-   "EXILE,SACRIFICE,UNMODELLED": 1,
-   "MOVE": 5,
-   "MOVE,UNMODELLED": 1,
-   "UNMODELLED": 5
   }
  },
  "object_restriction": {

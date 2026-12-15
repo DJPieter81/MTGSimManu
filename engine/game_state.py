@@ -779,8 +779,6 @@ class GameState:
                                item: StackItem = None):
         ResolutionManager._handle_permanent_etb(self, card, controller, item=item)
 
-    def _resolve_living_end(self, controller: int):
-        ResolutionManager._resolve_living_end(self, controller)
 
     def reanimate(self, *args, **kwargs):
         return PermanentEffects.reanimate(self, *args, **kwargs)
