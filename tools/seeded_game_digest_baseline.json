@@ -1,5 +1,5 @@
 {
-  "combined": "8e68cc0239d57a897a9180d538b81bafcec5e8506d6df2185c9d501e4023dacb",
+  "combined": "0d0a7f151bd7abb518bde45c5b180d6c74388136af7da4beb17c9eced113def4",
   "comment": "sha256 of each seeded verbose game log (tools/seeded_game_digest.py). A pure refactor must reproduce every digest byte for byte.",
   "games": {
     "bo1|4c Omnath|Ruby Storm|57500": {
@@ -10,7 +10,7 @@
     },
     "bo1|Amulet Titan|Eldrazi Tron|54500": {
       "lines": 502,
-      "sha256": "3ecdbef4e702c5553e17ac7fc8b57c58903ea20d6aad94f2b21aa5cbe7dee02a",
+      "sha256": "45e76461a82e2cbd2604ad39384d258711d5df5adc2525d9265a1261a0284c6a",
       "turns": 7,
       "winner": "Eldrazi Tron"
     },
@@ -27,8 +27,8 @@
       "winner": "Boros Energy"
     },
     "bo1|Azorius Control|Azorius Control (WST)|53000": {
-      "lines": 998,
-      "sha256": "4f6f2724806df34d288cb3054f8175df5bdbe614980ebd3037d98046a9027d1a",
+      "lines": 1005,
+      "sha256": "249c621b60bf35689c7adabb4a04fa06b61cc2d5b930a7066f1de8bbbd6907a3",
       "turns": 15,
       "winner": "Azorius Control"
     },
@@ -39,8 +39,8 @@
       "winner": "Boros Energy"
     },
     "bo1|Creatures Toolbox|Grixis Reanimator|56000": {
-      "lines": 370,
-      "sha256": "b387fceee2dd1f1025a8754f3fa443e75a222e7068073cde6dd2a4a375914fcd",
+      "lines": 372,
+      "sha256": "e6d1d90818f17c0c4d38dcc6a6e8a98e16bbf62a0ced5309eaaaa7950e6cf82e",
       "turns": 5,
       "winner": "Grixis Reanimator"
     },
@@ -57,20 +57,20 @@
       "winner": "Domain Zoo"
     },
     "bo1|Eldrazi Ramp|Broodscale Bloodchief|55500": {
-      "lines": 556,
-      "sha256": "ae01ef1412132df1935a8a4e70c104f03fc11587175d061bcefb5ac4e7f4d2d8",
-      "turns": 8,
-      "winner": "Eldrazi Ramp"
+      "lines": 730,
+      "sha256": "117b8c038ce83ec0a490be45fcfe51db55358e8cb121279485191a326ca2588b",
+      "turns": 10,
+      "winner": "Broodscale Bloodchief"
     },
     "bo1|Goryo's Vengeance|Izzet Prowess|52000": {
-      "lines": 372,
-      "sha256": "d2065a12278777b5eedd8163c9566634d79541ea9adce93b6a1ed46fa61178ce",
+      "lines": 373,
+      "sha256": "11e259051f89388159bbb858add1e0e5ce8775a0479a0c9324fb2249bb76d22a",
       "turns": 5,
       "winner": "Izzet Prowess"
     },
     "bo1|Instant Reanimator|Boros Ponza|55000": {
       "lines": 928,
-      "sha256": "f724f9af213ebc5b3e4d4717047130aec84eec14cdb14948f48e7b2c3d85715e",
+      "sha256": "e436a9dee8e742e324f1fa669594aa9bf5ef7df3496242b1b5f8d1a973357608",
       "turns": 13,
       "winner": "Boros Ponza"
     },
@@ -81,14 +81,14 @@
       "winner": "4c Omnath"
     },
     "bo1|Living End|Jeskai Blink|54000": {
-      "lines": 674,
-      "sha256": "7d251a3d37dc18891cc8bf2ec9cd1ac9858d363dd77ad22395e8fa7675800cba",
+      "lines": 675,
+      "sha256": "c598cb671a437994f665a25b9b01af421187012f10d59bc64a1b370de0b4b3fc",
       "turns": 10,
       "winner": "Jeskai Blink"
     },
     "bo1|Pinnacle Affinity|4/5c Control|52500": {
-      "lines": 741,
-      "sha256": "a41959ba694efd4101d79de1a0988f1ed0ec5871edeefd8d8432c8040bdd4e96",
+      "lines": 743,
+      "sha256": "17db5e49122d0d5800d2bf0287a8a00798d34be37049f44c1a0e085f9ab52e64",
       "turns": 10,
       "winner": "4/5c Control"
     },
@@ -105,8 +105,8 @@
       "winner": "Azorius Control"
     },
     "bo3|Azorius Control|Ruby Storm|58500|g2": {
-      "lines": 1179,
-      "sha256": "a68925a59514cd0e56966f45498fd2e8c4e043fcdcfbd959a616d5117ad66540",
+      "lines": 1183,
+      "sha256": "1fb67e96f3f6ba569c9e3fe47df7217d0d5801241df13a5caaa0043dac5a7f6b",
       "turns": 15,
       "winner": "Azorius Control"
     },
@@ -117,8 +117,8 @@
       "winner": "Boros Energy"
     },
     "bo3|Boros Energy|Domain Zoo|58000|g2": {
-      "lines": 494,
-      "sha256": "e77a6bff1e755c46ff32b9b4c647c0b4ffedb48c150c55c0ca3485efc07fba40",
+      "lines": 496,
+      "sha256": "5b418e37fb4c85deed6d1c8def04fe8e9bcbe23c04210963de1b88e1f31cce5b",
       "turns": 7,
       "winner": "Boros Energy"
     },
@@ -136,13 +136,13 @@
     },
     "bo3|Jeskai Blink|Eldrazi Tron|59500|g3": {
       "lines": 671,
-      "sha256": "9d4186820de237543b2e29b66955006dff45703afc9105fe13615fda58111318",
+      "sha256": "0943410b0987f8107e417c817674a9b567f78c5b0f632c129c1993d192d9c0f7",
       "turns": 10,
       "winner": "Jeskai Blink"
     },
     "bo3|Living End|Dimir Midrange|59000|g1": {
-      "lines": 454,
-      "sha256": "8a8bc90d81fc0a498888c6b8ac8ed16ff9be6785f2c45d9add5e2e46a5156f32",
+      "lines": 457,
+      "sha256": "beaf583e7a2ddbde6289560e126ed1f61921f86118d459dd870a9e0da816d67a",
       "turns": 6,
       "winner": "Living End"
     },
@@ -153,9 +153,9 @@
       "winner": "Dimir Midrange"
     },
     "bo3|Living End|Dimir Midrange|59000|g3": {
-      "lines": 588,
-      "sha256": "079caf06b650f33fddf083104110c1f1bd5696e83eae9b8c087436998b388f8f",
-      "turns": 8,
+      "lines": 526,
+      "sha256": "99db57bbb7de1edebf100eb350552094fc3ebd1056db245b4edc4585bce5d057",
+      "turns": 7,
       "winner": "Living End"
     }
   },

@@ -31,6 +31,17 @@ class CyclingManager:
     """Cycling activated ability + typecycling tutors. Stateless."""
 
     @staticmethod
+    def mana_cost(cost: Dict) -> "ManaCost":
+        """The cycling cost's mana as a `ManaCost`: one pip of each colour it
+        names, the rest generic."""
+        from .mana import ManaCost
+        fields = {"W": "white", "U": "blue", "B": "black", "R": "red",
+                  "G": "green"}
+        colours = sorted(cost.get("colors") or ())
+        kw = {fields[c]: 1 for c in colours if c in fields}
+        return ManaCost(generic=max(0, cost.get("mana", 0) - len(kw)), **kw)
+
+    @staticmethod
     def can_cycle(game: "GameState", player_idx: int, card: "CardInstance") -> bool:
         """Check if a player can cycle a card from hand."""
         if card.zone != "hand":
@@ -43,28 +54,13 @@ class CyclingManager:
         # Life cost check
         if cost["life"] > 0 and player.life <= cost["life"]:
             return False
-        # Mana cost check
+        # Mana: the payability owner (quantity and colour, every source
+        # the payment can tap, the pool), never a land-colour proxy.
         if cost["mana"] > 0:
-            untapped = player.untapped_mana_capacity() + player.mana_pool.total() + player._tron_mana_bonus()
-            if untapped < cost["mana"]:
+            from .cast_manager import CastManager
+            if not CastManager.mana_payable(
+                    game, player_idx, CyclingManager.mana_cost(cost)):
                 return False
-            # Color check for colored cycling costs.  Routes through
-            # `_effective_produces_mana` so Leyline / dynamic mana
-            # abilities (E1: Mox Opal metalcraft, CR 702.98) count as
-            # valid sources for cycling colours.
-            if cost["colors"]:
-                has_color = False
-                for land in player.untapped_lands:
-                    if cost["colors"] & set(game._effective_produces_mana(player_idx, land)):
-                        has_color = True
-                        break
-                if not has_color:
-                    for color in cost["colors"]:
-                        if player.mana_pool.get(color) > 0:
-                            has_color = True
-                            break
-                if not has_color:
-                    return False
         return True
 
 
@@ -85,37 +81,22 @@ class CyclingManager:
         cost = card.template.cycling_cost_data or {"mana": 0, "life": 0, "colors": set()}
         player = game.players[player_idx]
         stack_depth = len(game.stack.items)
-        # Pay life cost
+        # Mana is paid by the one payer, which charges each source's own
+        # tap cost (a painland's damage) -- CR 601.2g-h, 605.3a. It is the
+        # part that can fail, so it is paid first: nothing is half-paid.
+        paid_before = getattr(game, "mana_paid_total", 0)
+        if cost["mana"] > 0 and not game.tap_lands_for_mana(
+                player_idx, CyclingManager.mana_cost(cost),
+                card_name=card.name):
+            return False
+        from .mana_payment import ManaPayment
+        ManaPayment.audit_cost_paid(game, paid_before,
+                                    CyclingManager.mana_cost(cost),
+                                    f"cycle {card.name}")
+        # Life is paid as life lost (CR 119.4), through the life owner.
         if cost["life"] > 0:
-            player.life -= cost["life"]
-        # Pay mana cost
-        if cost["mana"] > 0:
-            if cost["colors"]:
-                # Tap a land that produces the required color.  Routes
-                # through `_effective_produces_mana` for Leyline /
-                # dynamic mana abilities (E1: Mox Opal metalcraft,
-                # CR 702.98).
-                for color in cost["colors"]:
-                    for land in player.untapped_lands:
-                        if color in game._effective_produces_mana(player_idx, land):
-                            land.tapped = True
-                            break
-                    break
-                # Pay remaining generic mana
-                remaining = cost["mana"] - 1  # 1 colored already paid
-                for land in player.untapped_lands:
-                    if remaining <= 0:
-                        break
-                    land.tapped = True
-                    remaining -= 1
-            else:
-                # All generic mana
-                remaining = cost["mana"]
-                for land in player.untapped_lands:
-                    if remaining <= 0:
-                        break
-                    land.tapped = True
-                    remaining -= 1
+            from .damage import lose_life
+            lose_life(game, player_idx, cost["life"])
         # Discard the card as the cost (CR 702.29a: "Discard this card").
         # Routed through the discard funnel so discard replacements
         # (madness, CR 702.35) apply to cost-discards too.

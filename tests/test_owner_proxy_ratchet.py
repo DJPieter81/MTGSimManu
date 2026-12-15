@@ -30,6 +30,7 @@ def test_each_known_proxy_shape_is_seen_and_an_annotated_one_is_not():
         "target_count": "if snap.opp_creature_count == 0 and 'removal' in tags:",
         "tap_colours": "colours = set(land.template.produces_mana)",
         "mana_total_pay": "if player.available_mana_estimate < cost.cmc:",
+        "tap_pay": "            land.tapped = True",
         "enter_queue": "game.trigger_etb(card, controller)",
     }
     for cat, line in shapes.items():

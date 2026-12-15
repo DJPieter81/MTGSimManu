@@ -21,6 +21,12 @@ per file and fails when a count GROWS over
   mana_total_pay   `available_mana_estimate <` / `>=` compared against a cost
                    in engine/. Owner: CastManager.mana_payable (quantity and
                    colour).
+  tap_pay          a land tapped by hand (`land.tapped = True`) outside the
+                   payer. Owner: ManaPayment.tap_lands_for_mana, which drains
+                   the pool, taps every kind of source and charges each
+                   source's own tap cost (CR 601.2g-h, 605.3a). Equip,
+                   cycling and three runner activations paid this way let a
+                   painland deal no damage and a rock pay nothing (unit MA-0).
   enter_queue      `.trigger_etb(` outside the enter owner. Owner:
                    GameState._handle_permanent_etb (CR 603.6a).
 
@@ -54,6 +60,9 @@ CATEGORIES = {
     "mana_total_pay": (("engine",),
                        re.compile(r"available_mana_estimate\s*(<|>=)"),
                        ("engine/cast_manager.py",)),
+    "tap_pay": (("engine", "ai"),
+                re.compile(r"\b(?:land|l|payer|src)\.tapped\s*=\s*True"),
+                ("engine/mana_payment.py",)),
     "enter_queue": (("engine", "ai"), re.compile(r"\.trigger_etb\("),
                     ("engine/spell_resolution.py", "engine/game_state.py",
                      "engine/triggers.py")),

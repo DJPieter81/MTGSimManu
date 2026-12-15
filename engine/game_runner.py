@@ -2467,13 +2467,19 @@ class GameRunner:
                                 target_name = c.name
                                 break
                     if target_name:
-                        # Pay 2 mana
-                        tapped = 0
-                        for land in player.untapped_lands:
-                            if tapped >= 2:
-                                break
-                            land.tapped = True
-                            tapped += 1
+                        # Pay {2} through the one payer (CR 601.2g-h,
+                        # 605.3a), never tapping the source for its own
+                        # ability.
+                        from engine.cast_manager import CastManager
+                        from engine.mana import ManaCost as _MapCost
+                        _cost = _MapCost(generic=2)
+                        if not (CastManager.mana_payable(
+                                    game, active, _cost,
+                                    exclude_instance_id=perm.instance_id)
+                                and game.tap_lands_for_mana(
+                                    active, _cost, card_name=perm.name,
+                                    exclude_instance_id=perm.instance_id)):
+                            continue
                         # Sacrifice Map
                         game.zone_mgr.move_card(game, perm, "battlefield",
                                                 "graveyard")
@@ -2517,17 +2523,19 @@ class GameRunner:
             if not m_grant or 'token' not in g:
                 continue
             cost_n = int(m_grant.group(1) or 0)
-            # {N} generic can be paid from mana pool OR untapped lands.
-            # Use pool first (Mox Opal, Springleaf Drum etc.), then tap lands.
-            pool_cover = min(player.mana_pool.total(), cost_n)
-            still_needed = cost_n - pool_cover
-            payers = [l for l in player.untapped_lands if l is not perm]
-            if len(payers) < still_needed:
+            # {N} is paid by the one payer (pool, lands, rocks, dorks; each
+            # source's own tap cost charged), never by the source itself,
+            # whose {T} is the rest of the cost (CR 601.2g-h, 605.3a).
+            from engine.cast_manager import CastManager
+            _cost = _ManaCost(generic=cost_n)
+            if cost_n and not (
+                    CastManager.mana_payable(
+                        game, active, _cost,
+                        exclude_instance_id=perm.instance_id)
+                    and game.tap_lands_for_mana(
+                        active, _cost, card_name=perm.name,
+                        exclude_instance_id=perm.instance_id)):
                 continue
-            if pool_cover:
-                player.mana_pool.pay(_ManaCost(generic=pool_cover))
-            for land in payers[:still_needed]:
-                land.tapped = True
             perm.tapped = True
             tokens = game.create_token(
                 active, "construct" if "construct" in g else "creature",
@@ -2578,7 +2586,12 @@ class GameRunner:
             # Generic colourless-only card-draw activation. Gated on hand
             # size or losing-on-clock so we don't burn mana fixing for nothing.
             if getattr(perm.template, 'has_cc_tap_draw', False):
-                if len(player.untapped_lands) < 2:
+                from engine.cast_manager import CastManager
+                from engine.mana import ManaCost as _CCCost
+                _cost = _CCCost(colorless=2)
+                if not CastManager.mana_payable(
+                        game, active, _cost,
+                        exclude_instance_id=perm.instance_id):
                     continue
                 from ai.ev_evaluator import snapshot_from_game
                 snap = snapshot_from_game(game, active)
@@ -2588,14 +2601,11 @@ class GameRunner:
                 )
                 if not want_draw:
                     continue
-                tapped = 0
-                for land in list(player.lands):
-                    if tapped >= 2:
-                        break
-                    if not land.tapped:
-                        land.tapped = True
-                        tapped += 1
-                if tapped < 2:
+                # {C}{C} is paid by the one payer: colourless mana, from
+                # every source but this one (CR 106.1b, 605.3a).
+                if not game.tap_lands_for_mana(
+                        active, _cost, card_name=perm.name,
+                        exclude_instance_id=perm.instance_id):
                     continue
                 perm.tapped = True
                 drawn = game.draw_cards(active, 1)

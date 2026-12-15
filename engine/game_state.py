@@ -705,32 +705,21 @@ class GameState:
         if template.equip_cost is None:
             return False
 
-        # Check mana
-        available = player.untapped_mana_capacity() + player.mana_pool.total() + player._tron_mana_bonus()
-        if available < template.equip_cost:
+        # Pay mana through the one payer (CR 601.2g-h, 605.3a): it drains
+        # the pool and taps lands, rocks and dorks, charging each source's
+        # own tap cost. Payability is the payment owner's question.
+        from .cast_manager import CastManager
+        from .mana import ManaCost
+        from .mana_payment import ManaPayment
+        cost = ManaCost(generic=template.equip_cost)
+        if not CastManager.mana_payable(self, player_idx, cost):
             return False
-
-        # Pay mana — use pool first, then tap lands
-        remaining = template.equip_cost
-        pool_total = player.mana_pool.total()
-        if pool_total > 0:
-            from_pool = min(pool_total, remaining)
-            # Remove generic mana from pool (colorless first, then colored)
-            to_remove = from_pool
-            for attr in ["colorless", "green", "red", "black", "blue", "white"]:
-                avail = getattr(player.mana_pool, attr)
-                take = min(avail, to_remove)
-                if take > 0:
-                    setattr(player.mana_pool, attr, avail - take)
-                    to_remove -= take
-                if to_remove <= 0:
-                    break
-            remaining -= from_pool
-        for land in player.untapped_lands:
-            if remaining <= 0:
-                break
-            land.tapped = True
-            remaining -= 1
+        paid_before = getattr(self, "mana_paid_total", 0)
+        if cost.cmc and not self.tap_lands_for_mana(
+                player_idx, cost, card_name=equipment.name):
+            return False
+        ManaPayment.audit_cost_paid(self, paid_before, cost,
+                                    f"equip {equipment.name}")
 
         self.attach_equipment(player_idx, equipment, creature)
 

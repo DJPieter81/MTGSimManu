@@ -13710,3 +13710,40 @@ The five root-cause fields:
 - `6b9e6c0`: the CI harness step. The harness put every ability's source on the battlefield, so a graveyard-homed trigger never dispatched there. It now places a triggered case's source in its host's home zone.
 
 Both are B6, measurement blind spots, closed by the standing step: both chunks and the full pool harness run before a unit is called done, not only the unit's own tests.
+
+## Unit MA-0: every cost paid with mana is paid by the one payer (rules; CR 601.2g-h, 605.3a, 119.4; 2026-12-15)
+
+The prerequisite to MA-1, from the adversarial plan review (objection 1). The five root-cause fields:
+1. **Symptom:**
+   - an equip succeeded with its only mana source, a Mind Stone, still untapped. The equip was free.
+   - in the digest roster, Broodscale equipped Blade of the Bloodchief while every land was tapped and a Spawn token was counted as mana but never sacrificed.
+   - a painland tapped for a coloured cycling cost dealt no damage.
+   - Street Wraith's 2 life was not life lost this turn.
+2. **Root cause:**
+   - equip, cycling, land animation and three runner activations paid their own mana by tapping lands one per mana.
+   - their affordability came from `untapped_mana_capacity`, which counts rocks, dorks and sacrifice sources.
+   - so payability and payment disagreed. The pool, multi-mana units, painland damage and `{C}`-specific costs were all ignored.
+3. **Blind-spot class:** B1 (a second payer re-answers what `ManaPayment.tap_lands_for_mana` owns). Why every check passed:
+   - the owner-proxy ratchet counted only payability proxies, not payment proxies;
+   - no invariant compared the mana a cost spent with the cost.
+4. **Detector:**
+   - a new owner-proxy category `tap_pay` (a land tapped by hand outside the payer, baseline 0);
+   - the auditor invariant `601.2h/activation_cost_paid`, restated from the payment's monotonic spend record and tested both ways.
+5. **Sweep:** 8 direct land taps found.
+   - 6 rerouted: equip, cycling (twice), land animation, the Map-style `{2}` activation, granted token activations, and `{C}{C}: draw`.
+   - 2 annotated: the converge/X payer, which folds into MA-1's spend funnel; a land entering tapped, which is not a payment.
+
+**Built** (`tests/test_a_cost_paid_by_tapping_a_mana_source_goes_through_the_payer.py`, 8 tests; 4 red first):
+- Every one of those sites builds a `ManaCost` and calls the payer. Payability is `CastManager.mana_payable`, which gains `exclude_instance_id` to mirror the payer, so a source never pays for its own ability.
+- Cycling's life goes through `damage.lose_life` (the single-owner `damage_write` count falls 24 → 23), and its mana is paid first so nothing is half-paid.
+- **Found by the digest replay:** routing more payments through the payer exposed its generic order. Plains `[W]` and Mystic Gate `[C]` tied, so cycling a land-cycler for `{1}` tapped the Plains and stranded an Orim's Chant.
+  - A unit that makes no colour now pays generic before one that can. This is a dominance order: spending it never costs a colour option.
+  - Red first: `test_a_generic_cost_is_paid_from_a_colourless_source_before_a_coloured_one`.
+- **Digest:** 13 of 26 games change; every substantive one was replayed old against new.
+  - The one winner flip (Eldrazi Ramp vs Broodscale s55500) is the free equip becoming a paid one.
+  - Living End vs Dimir g3 now casts Endurance on turn 4, because cycling keeps green open.
+  - Azorius vs WST pays Solitude's generic from Mystic Gate `{C}`.
+  - The rest gain the payer's own `[Mana]` log line.
+- **Anchor:** four turn-only drifts, refreshed.
+
+**Root-cause reflection:** MA-0 exists because the plan reviewer asked who else pays for coloured taps. The B1 ratchet built on 2026-11-15 looked only at payability proxies, so a whole second family of payers was invisible to it. The class is now in the ratchet.

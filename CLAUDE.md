@@ -103,6 +103,12 @@ Full analysis and ledger: `docs/design/2026-11-15_root_cause_blindspot_analysis.
      the check stays green. Registered-deck findings are named, never
      counted (`tools/check_frozen_findings.py`). Precedent: horizon lands
      tapped for free for weeks while the equivalence check had flagged them.
+   - **B8 a rules unit without its AI consumer:** the engine now performs an
+     effect correctly, but the AI neither plans for it nor values it (units GZ
+     and OC changed no `ai/` file; the AI cycled where casting two creatures
+     returned two Vengevines for lethal). Every rules unit that changes what a
+     card does names its AI consumer and lands a decision test for it, or
+     records why none is needed.
    - Or a **new class**, defined in the analysis doc.
 4. **Generic detector** for the class (ratchet, census or invariant), or the
    recorded reason none can exist.

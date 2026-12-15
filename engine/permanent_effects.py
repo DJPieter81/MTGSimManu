@@ -354,11 +354,19 @@ class PermanentEffects:
         spec = parse_land_animation(land.template.oracle_text or '')
         if spec is None:
             return False
-        payers = [l for l in player.untapped_lands if l is not land]
-        if len(payers) < spec['cost']:
+        # The generic cost is paid by the one payer, from every source but
+        # the land being animated (it stays untapped to attack), charging
+        # each source's own tap cost (CR 601.2g-h, 605.3a).
+        from .cast_manager import CastManager
+        from .mana import ManaCost
+        cost = ManaCost(generic=spec['cost'])
+        if cost.cmc and not (
+                CastManager.mana_payable(game, controller, cost,
+                                         exclude_instance_id=land.instance_id)
+                and game.tap_lands_for_mana(
+                    controller, cost, card_name=land.name,
+                    exclude_instance_id=land.instance_id)):
             return False
-        for payer in payers[:spec['cost']]:
-            payer.tapped = True
         land.is_animated = True
         land.temp_power_mod += spec['power']
         land.temp_toughness_mod += spec['toughness']

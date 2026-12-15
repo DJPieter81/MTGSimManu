@@ -1371,7 +1371,7 @@ class ResolutionManager:
                         land = player.library.pop(i)
                         land.controller = controller
                         land.enter_battlefield()
-                        land.tapped = True
+                        land.tapped = True  # owner-proxy-allow: a land that enters tapped, not a payment
                         player.battlefield.append(land)
                         break
 

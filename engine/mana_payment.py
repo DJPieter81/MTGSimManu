@@ -338,6 +338,21 @@ class ManaPayment:
             game.mana_paid_total = getattr(game, "mana_paid_total", 0) + units
 
     @staticmethod
+    def audit_cost_paid(game: "GameState", paid_before: int, cost,
+                        what: str) -> None:
+        """CR 601.2h / 602.2b, restated from the payment's monotonic spend
+        record (`mana_paid_total`), not from the payer's return value: an
+        activation whose mana cost was paid spent at least that much mana.
+        Observation only."""
+        from . import rules_audit
+        if not rules_audit.enabled() or not getattr(cost, "cmc", 0):
+            return
+        spent = getattr(game, "mana_paid_total", 0) - paid_before
+        rules_audit.check("601.2h/activation_cost_paid", spent >= cost.cmc,
+                          f"{what}: spent {spent} mana for a cost of "
+                          f"{cost.cmc}", game=game)
+
+    @staticmethod
     def _audit_improvise_payers(game: "GameState", player_idx: int,
                                 payers: list) -> None:
         """CR 702.126a, 605.1a, restated from the raw permanents: an
@@ -770,10 +785,15 @@ class ManaPayment:
 
         def _generic_order(unit):
             # committed sources' spare units first; then repeatable sources;
-            # a sacrifice source last
+            # a sacrifice source last. Among the rest, a unit that can make
+            # no colour pays generic before one that can: spending it never
+            # costs a colour option, so the choice dominates (CR 106.1,
+            # 605.3a).
             on_committed = 0 if id(unit[0]) in committed_lands else \
                 1 + _is_sacrifice(unit[0])
-            return (on_committed, _is_creature_source(unit[0]), len(unit[2]))
+            coloured = any(o in "WUBRG" for o in unit[2])
+            return (on_committed, _is_creature_source(unit[0]), coloured,
+                    len(unit[2]))
 
         for unit in sorted((u for u in unit_pool if u[3] is None),
                            key=_generic_order):

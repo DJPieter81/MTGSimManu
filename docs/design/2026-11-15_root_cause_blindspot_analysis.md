@@ -133,6 +133,18 @@ A ratchet pins a **count** of known disagreements. The count stays flat, the che
 
 **Extending it:** the other count baselines (census unmodelled spans for deck cards, the effect-parser `f`) are its next inputs.
 
+### B8. A rules unit without its AI consumer (added 2026-12-15)
+The engine performs an effect correctly, but the decision layer neither plans for it nor values it.
+
+**The case:** units GZ and OC made Vengevine's graveyard return work, and changed no `ai/` file. The strategy-lens review found three things:
+- the AI scored a second creature spell identically with or without graveyard Vengevines, and cycled where casting two creatures was exact lethal;
+- the discard ranking protected Vengevine through its `combo` tag and binned castable threats;
+- opponents' threat and removal valuations never see a creature that will come back.
+
+**Why we missed it:** the unit's tests, harness and auditor all check the *rule*. Nothing asks whether the decision layer reads the new behaviour, and a field arm cannot tell "the engine does it" from "the AI uses it".
+
+**Generic detector (process, standing):** every rules unit that changes what a card does names its AI consumer and lands a decision test (or a golden decision position) for it, or records why none is needed. This is a field in each tracker section.
+
 ## The protocol (standing, from 2026-11-15)
 
 For every defect, before the unit closes, record five things in its tracker section:
@@ -159,6 +171,7 @@ And three standing steps:
 | B5 data validity | 1 | **check built** (`tools/check_colour_feasibility.py`, hard gate in CI); its sweep surfaced two engine gaps (units GZ and MA, below) |
 | B6 measurement blind spot | all of the above | adversarial review and outlier diagnosis (standing) |
 | B7 a baseline freezes findings | 517 registered-deck findings across 64 fields, hidden in counts | **gate built** (`tools/check_frozen_findings.py`); 22 declared (`mana_units`, with units MA-1/1b/2/3/4), 495 untriaged, ratchet falling |
+| B8 rules unit without AI consumer | GZ, OC (Vengevine return unvalued; discard protects it) | process detector: AI consumer + decision test per rules unit; GZ-AI1/2 queued |
 
 **Build order for the detectors:**
 1. B1 proxy ratchet (cheap greps over the codebase);

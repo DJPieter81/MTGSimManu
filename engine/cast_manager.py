@@ -1758,14 +1758,27 @@ class CastManager:
                                                          cost)
 
     @staticmethod
-    def mana_payable(game: "GameState", player_idx: int, cost) -> bool:
+    def mana_payable(game: "GameState", player_idx: int, cost,
+                     exclude_instance_id: "Optional[int]" = None) -> bool:
         """`cost` can be paid from the player's mana now: quantity, then
-        colour -- the check an alternative cost's mana reads."""
+        colour -- the check an alternative cost's mana reads.
+        `exclude_instance_id` keeps a permanent out of the payment, as the
+        payer's own parameter does (a source paying for its own ability,
+        or a land animated by the payment it does not join)."""
         player = game.players[player_idx]
         total = (player.untapped_mana_capacity() + player.mana_pool.total()
                  + player._tron_mana_bonus())
+        sources = player.untapped_mana_sources
+        if exclude_instance_id is not None:
+            held = [s for s in sources if s.instance_id == exclude_instance_id]
+            if held:
+                from .mana_payment import ManaPayment
+                total -= len(ManaPayment.land_mana_units(game, player_idx,
+                                                         held[0]))
+                sources = [s for s in sources
+                           if s.instance_id != exclude_instance_id]
         return (total >= cost.cmc and CastManager._can_pay_colored_pips(
-            game, player_idx, player.untapped_mana_sources, cost))
+            game, player_idx, sources, cost))
 
     @staticmethod
     def alternative_exile_candidates(game: "GameState", player_idx: int,
@@ -3062,7 +3075,7 @@ class CastManager:
                         )
                     )
                 land = lands_pool.pop(0)
-                land.tapped = True
+                land.tapped = True  # owner-proxy-allow: the converge/X payer picks colours to maximise; its per-source cost moves into the shared spend funnel in unit MA-1
                 coloured = False
                 # E1: one tap yields every unit the land produces.
                 from .mana_payment import ManaPayment as _MP
