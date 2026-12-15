@@ -1,5 +1,5 @@
 {
-"comment": "loyalty_abilities + back_face_loyalty_abilities per template with a printed loyalty line: sha256(name)[:12] -> sha256(repr(canonical slots))[:16]. Captured before the slot rule moved to loyalty_slot_for (design doc 2026-09-29, A12).",
+"comment": "loyalty_abilities + back_face_loyalty_abilities per template with a printed loyalty line: sha256(name)[:12] -> sha256(repr(canonical slots))[:16]. Captured before the slot rule moved to loyalty_slot_for (design doc 2026-09-29, A12). 2026-12-15 (unit LE-C1): three walkers re-pinned -- Liliana Vess (both entries) and Liliana, Death Wielder: their ultimates were classified only because a substring clause gate ran Living End's legacy resolver for them (a different effect); the gate is deleted and they are unclassified until LE-C2 types the put.",
 "walkers": {
 "0228190eb20f": "59d4c4374480b3e3",
 "035aedc1b856": "3262d9df38a0af05",
@@ -111,7 +111,7 @@
 "5a05edbbde15": "853a7f0ab8e24ced",
 "5bef0b657f19": "1f1a88d753639482",
 "5c3617381bf7": "2c0bc2973552ac82",
-"5d3ba0cd6249": "c7fff5e10bd9d842",
+"5d3ba0cd6249": "2e1b4d99ce84edb6",
 "5dc55c5d42fd": "ccfabdebbddd598e",
 "5dfedf9a4a7e": "b7730a1392560928",
 "5f2af6d37dca": "19899871991ac11d",
@@ -123,7 +123,7 @@
 "630caf5bf0fe": "bbcf20b1cf5766c9",
 "63d578c55d20": "a757273ebb624794",
 "6483b52225ed": "a5dba67599503697",
-"658bf63a1eee": "5ea173b563d8fd0c",
+"658bf63a1eee": "d2d5cdb85ecbdde3",
 "65a7865ea2e1": "20df8b6f3f42f313",
 "65b9e6895c52": "ea8276b37b62ff38",
 "66309447e8f2": "9decc60aae4c8127",
@@ -233,7 +233,7 @@
 "b4a4f056ca9d": "6ebd5f6f38b6a728",
 "b505d954c2fe": "ade8cf2207b8ad81",
 "b5e348bc6bcf": "ea42b965f4c47ccc",
-"b60261ba71a3": "26e7e6c9dfe01237",
+"b60261ba71a3": "9c12553fec5a8e92",
 "b656a0a12f64": "91b64b1229bbd51d",
 "b852a3963c30": "34a890c6d46d4477",
 "b8c4f9a3718a": "fb529a558d0ee628",
