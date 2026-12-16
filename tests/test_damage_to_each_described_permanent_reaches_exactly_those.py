@@ -82,7 +82,7 @@ def test_every_creature_is_dealt_the_damage_with_no_description(card_db):
     assert theirs in game.players[1].graveyard
 
 
-# ── Auditor (CR 120.3), both ways ────────────────────────────────────
+# ── Auditor (CR 608.2b), both ways ────────────────────────────────────
 
 @pytest.fixture
 def audit(monkeypatch):
@@ -107,7 +107,7 @@ def test_the_audit_records_a_described_creature_left_undamaged(
     _mk(game, card_db, "Grizzly Bears", 1)
     _mk(game, card_db, "Grizzly Bears", 1)
     _resolve(game, card_db, "Pyroclasm")
-    assert "120.3/each_described_permanent_dealt_damage" in _rules(audit)
+    assert "608.2b/each_described_permanent_dealt_damage" in _rules(audit)
 
 
 def test_the_audit_is_silent_when_every_described_creature_is_dealt_it(
@@ -116,7 +116,7 @@ def test_the_audit_is_silent_when_every_described_creature_is_dealt_it(
     _mk(game, card_db, "Grizzly Bears", 1)
     _mk(game, card_db, "Ornithopter", 1)
     _resolve(game, card_db, "Whipflare")
-    assert "120.3/each_described_permanent_dealt_damage" not in _rules(audit)
+    assert "608.2b/each_described_permanent_dealt_damage" not in _rules(audit)
 
 
 def test_a_loyalty_line_deals_its_damage_to_each_described_creature(card_db):
@@ -237,3 +237,44 @@ def test_a_one_sided_typed_sweep_pays_no_self_wipe_charge(card_db):
     finally:
         spell.template.tags.add("board_wipe")
     assert scored >= untagged
+
+
+# ── Rules-review follow-ups ──────────────────────────────────────────
+
+def _creature_planeswalker(game, card_db, owner=1, loyalty=10):
+    """A planeswalker that is also a creature (a fixture template)."""
+    import dataclasses
+    from engine.cards import CardType
+    base = card_db.get_card("Karn Liberated")
+    t = dataclasses.replace(base, card_types=[CardType.CREATURE,
+                                              CardType.PLANESWALKER],
+                            power=20, toughness=20)
+    c = CardInstance(template=t, owner=owner, controller=owner,
+                     instance_id=game.next_instance_id(), zone="battlefield")
+    c._game_state = game
+    c.enter_battlefield()
+    c.loyalty_counters = loyalty
+    game.players[owner].battlefield.append(c)
+    return c
+
+
+def test_each_creature_and_each_planeswalker_is_one_set_of_objects(card_db):
+    """"Each creature and each planeswalker" names one set: a creature
+    planeswalker is dealt the damage once (CR 608.2b)."""
+    game = _game()
+    both = _creature_planeswalker(game, card_db)
+    _resolve(game, card_db, "Storm's Wrath")
+    assert both.loyalty_counters == 6
+    assert both.damage_marked <= 4
+
+
+def test_the_audit_records_an_object_dealt_the_damage_twice(
+        card_db, audit, monkeypatch):
+    from engine import effect_executors
+    monkeypatch.setattr(effect_executors, "_dealt_in_group",
+                        lambda ctx, s: set())                         # defect
+    game = _game()
+    _creature_planeswalker(game, card_db)
+    _resolve(game, card_db, "Storm's Wrath")
+    assert "608.2b/each_described_permanent_dealt_damage_once" in \
+        _rules(audit)

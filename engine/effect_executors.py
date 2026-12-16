@@ -239,7 +239,8 @@ def _damage_supported(s: EffectSpec) -> bool:
 
 
 # The permanents damage can be dealt to (CR 120.1).
-_DAMAGEABLE_TYPES = frozenset({"creature", "planeswalker", "battle"})
+# Battles are left out until damage to a battle is performed (CR 310.6).
+_DAMAGEABLE_TYPES = frozenset({"creature", "planeswalker"})
 _MASS_DAMAGE_PLAYERS = frozenset({SelectorKind.ALL_PLAYERS,
                                   SelectorKind.OPPONENTS})
 _DESCRIPTION_CONTROLLERS = frozenset({"any", "you", "opponents", "not_you"})
@@ -335,35 +336,98 @@ def _mass_damage(ctx: Resolution, s: EffectSpec, amount: int,
             deal_damage_to(ctx.game, source, ctx.controller, amount, p)
         return Outcome(bool(players), {ctx.controller: tuple(players)})
     f = mass_damage_description(s)
-    victims = damaged_by_description(ctx, f, source)
+    # "Each creature and each planeswalker" names one set of objects: one
+    # already dealt the damage by an earlier instruction of the same
+    # simultaneity group (a creature planeswalker) is not dealt it again
+    # (CR 608.2b).
+    dealt = _dealt_in_group(ctx, s)
+    victims = [v for v in damaged_by_description(ctx, f, source)
+               if handle_of(v) not in dealt]
+    before = _damage_before(ctx, f, source, dealt, s.group)
     for perm in victims:
         deal_damage_to(ctx.game, source, ctx.controller, amount, perm)
-    _audit_mass_damage(ctx, f, source, victims)
+    _audit_mass_damage(ctx, f, source, amount, before)
     return Outcome(bool(victims),
                    {ctx.controller: tuple(handle_of(v) for v in victims)})
 
 
-def _audit_mass_damage(ctx: Resolution, f: Any, source: Any,
-                       victims: list) -> None:
-    """CR 120.3, restated from the raw battlefields: the permanents dealt
-    the damage are exactly those of the named controllers the description
-    admits. Observation only."""
+def _dealt_in_group(ctx: Resolution, s: EffectSpec) -> set:
+    """The objects earlier mass damages of `s`'s simultaneity group dealt
+    damage to in this resolution."""
+    if s.group is None:
+        return set()
+    from .effect_spec import iter_specs
+    out = set()
+    for x in iter_specs(ctx.ability.specs):
+        if x.group == s.group and x.seq < s.seq and mass_damage(x):
+            for handles in (ctx.results.get(x.seq) or {}).values():
+                out.update(h for h in handles if isinstance(h, Handle))
+    return out
+
+
+def _damage_before(ctx: Resolution, f: Any, source: Any,
+                   dealt: set, group: Any = None) -> dict:
+    """Observation only: for every permanent of the named sides the
+    description admits and no earlier instruction of the group dealt
+    damage to, its marked damage and loyalty now, read from the raw
+    permanent; empty while the rules audit is off."""
     from . import rules_audit
     if not rules_audit.enabled():
-        return
+        return {}
     n = len(ctx.game.players)
     sides = [p for p in range(n)
              if f.controller == "any" or (f.controller == "you"
                                           and p == ctx.controller)
              or (f.controller in ("opponents", "not_you")
                  and p != ctx.controller)]
-    dealt = {id(v) for v in victims}
-    missed = [c.name for p in sides for c in ctx.game.players[p].battlefield
-              if id(c) not in dealt and c.zone == "battlefield"
-              and conditions.permanent_described(c, f, source=source)]
+    # The state as the group began: an object an earlier instruction of
+    # the group already reached is compared with that, so a second hit
+    # shows (kept on the resolution, observation only).
+    by_group = getattr(ctx, "_mass_damage_first_state", None)
+    if by_group is None:
+        by_group = {}
+        try:
+            ctx._mass_damage_first_state = by_group
+        except AttributeError:      # a frozen context: per instruction
+            pass
+    first = by_group.setdefault(group, {}) if group is not None else {}
+    for p in sides:
+        for c in ctx.game.players[p].battlefield:
+            first.setdefault(id(c), (c.damage_marked or 0,
+                                     getattr(c, "loyalty_counters", 0) or 0))
+    return {id(c): (c,) + first[id(c)]
+            for p in sides for c in ctx.game.players[p].battlefield
+            if handle_of(c) not in dealt
+            and conditions.permanent_described(c, f, source=source)}
+
+
+def _audit_mass_damage(ctx: Resolution, f: Any, source: Any,
+                       amount: int, before: dict) -> None:
+    """CR 608.2b / 120.3, restated from what each permanent was dealt:
+    every permanent the description admitted as the instruction applied
+    was dealt the damage -- it left the battlefield, or its marked damage
+    rose or its loyalty fell -- and none was dealt it more than once (its
+    marked damage rose by at most the amount). Observation only."""
+    from . import rules_audit
+    if not rules_audit.enabled():
+        return
+    missed, twice = [], []
+    for c, marked, loyalty in before.values():
+        if c.zone != "battlefield":
+            continue
+        rose = (c.damage_marked or 0) - marked
+        fell = loyalty - (getattr(c, "loyalty_counters", 0) or 0)
+        if rose <= 0 and fell <= 0:
+            missed.append(c.name)
+        if rose > amount or fell > amount:
+            twice.append(c.name)
     rules_audit.check(
-        "120.3/each_described_permanent_dealt_damage", not missed,
+        "608.2b/each_described_permanent_dealt_damage", not missed,
         f"{getattr(source, 'name', '?')} dealt no damage to {missed}",
+        game=ctx.game)
+    rules_audit.check(
+        "608.2b/each_described_permanent_dealt_damage_once", not twice,
+        f"{getattr(source, 'name', '?')} dealt damage twice to {twice}",
         game=ctx.game)
 
 

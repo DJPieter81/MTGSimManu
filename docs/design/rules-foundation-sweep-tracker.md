@@ -13908,7 +13908,7 @@ Planned and adversarially reviewed first (plan file, "CU/MD plan review: answers
 **Built** (tests red first, `tests/test_damage_to_each_described_permanent_reaches_exactly_those.py`, 9):
 - `effect_executors.mass_damage` / `mass_damage_description` / `damaged_by_description`: the mass form of the DAMAGE executor, read from the typed subject and the spec's description. Controller scope is applied by the caller. The player rider is admitted inside a simultaneity group. `EXECUTOR_DESCRIPTIONS[DAMAGE]` is the description owner.
 - `effect_views.strict_damage` admits one mass damage, or it and its rider in one group. Spells, trigger carriers and the loyalty carrier reach it: Chandra's −3 now dispatches in the damage family.
-- **Auditor** `120.3/each_described_permanent_dealt_damage`, restated from the raw battlefields and tested both ways.
+- **Auditor** `608.2b/each_described_permanent_dealt_damage` (and `..._once`), restated from what each permanent was dealt (marked damage, loyalty), tested both ways.
 - **AI consumer (B8):**
   - `ai.sweep_value` reads mass damage: victims are the permanents the description admits *and* the damage is lethal to, with indestructible creatures surviving.
   - The cast projection (`_project_spell`) removes exactly those victims when the spell's typed host has a sweep, where it used to zero both boards on the `board_wipe` tag.
@@ -13932,3 +13932,15 @@ Refuted in part. The engine side and the narrow projection held; the AI half add
 7. **Planeswalker victims count for nothing** in the snapshot (pre-existing). Recorded.
 8. **About 12% extra per non-sweeper projection** from `spell_family`. Recorded: cache `sweeps(spell(0))` per template.
 9. **Missing tests:** three added (above). `_score_spell` ordering (Pyroclasm into 2/2s vs 3/3s) and the sideboard valuation go with MD-AI2/3.
+
+### Unit MD review, rules lens: answers
+Refuted in part. Simultaneity holds (SBAs wait while the spell resolves; `deal_damage` fires nothing inline). Descriptions, the player rider, X and loyalty lines read correctly in the probes.
+1. **A creature planeswalker was dealt "each creature and each planeswalker" twice** (added by this unit). **Fixed:** one recipient set per simultaneity group: an object an earlier instruction of the group reached is not dealt it again (`_dealt_in_group`, CR 608.2b). Test red first (Storm's Wrath on a creature planeswalker: loyalty 10 → 6, not 2).
+2. **The auditor recomputed the same list and could see only omissions** (B6). **Rebuilt** as `608.2b/each_described_permanent_dealt_damage` and `..._once`: from what each permanent was dealt (marked damage rose or loyalty fell), baselined at the group's first instruction, so a second hit shows. The CR citation is corrected: CR 120.3 is about damage's results. Both ways tested, including the double hit.
+3. **Animated manlands escape mass damage** (pre-existing). `permanent_described` reads `effective_card_types`, which ignores `is_animated`. **Recorded, AN-1** (one owner for "is a creature now": the animation layer, CR 613.1d).
+4. **Protection prevention is not modelled** (CR 702.16e; pre-existing, now hit more often). **Recorded, PR-1.**
+5. **A harness reason was wrong:** Storm's Wrath now also damages planeswalkers, which the harness boards never hold. **Corrected** in the record. The harness board gap (no planeswalker, no animated creature) is recorded with CU.
+6. **Split cards:** the template carries one half (Rough without Tumble; Hollow One sideboard). Pre-existing. **Recorded, SP-1.**
+7. **The unbound-anaphor refusal is too broad:** it refuses "target player and each creature that player controls" and "each opponent and each creature they control", which have antecedents the linker does not bind. It is behaviour-neutral today. **Recorded, LK-1:** bind the possessive anaphor to the clause's target or player set.
+8. **"Executable" is not "executed":** about 50 triggered, activated and chapter mass-damage hosts report executable but resolve as nothing through their legacy carriers (Caldera Hellion, Pestilence Demon, Krark-Clan Shaman ...). This is exactly what CU's census must see. **Recorded,** and the census plan keeps "performed" as its measure.
+9. **Battles:** admitted, but damage to a battle does nothing. **Fixed:** battles left out until performed (CR 310.6).
