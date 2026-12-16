@@ -569,7 +569,8 @@ def test_every_residue_code_resolves_through_the_declared_mapping():
         with pytest.raises(KeyError):
             codes[bad]
     # Iteration yields the declared entries; each is itself a member.
-    assert len(list(codes)) == len(codes) == 17
+    assert codes["filter.unbound_player"] == es.UNPARSED   # unit MD
+    assert len(list(codes)) == len(codes) == 18
     assert all(k in codes for k in codes)
     with pytest.raises(TypeError):
         codes["target.made_up"] = es.WIDENING     # read-only

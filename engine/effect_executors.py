@@ -252,17 +252,18 @@ def subject_description(subj: Any) -> Any:
             and subj.filter):
         return None
     fields = {f.name for f in dataclasses.fields(CardFilter)}
-    kw = {}
+    pairs = []
     for key, value in subj.filter:
         if key == "without_keyword":
-            kw["without_keywords"] = frozenset({value})
+            pairs.append(("without_keywords", frozenset({value})))
         elif key in fields and key not in ("zone", "raw"):
-            kw[key] = frozenset(value) if isinstance(value, tuple) \
-                and key not in ("stat_bounds", "counters") else value
+            pairs.append((key, frozenset(value) if isinstance(value, tuple)
+                          and key not in ("stat_bounds", "counters")
+                          else value))
         else:
             return None
     try:
-        return CardFilter(zone="battlefield", **kw)
+        return CardFilter(zone="battlefield", **dict(pairs))
     except TypeError:
         return None
 
