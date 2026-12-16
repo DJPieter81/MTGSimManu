@@ -1,6 +1,6 @@
 """Living End graveyard mutation race.
 
-Bug: ``_resolve_living_end`` snapshots the graveyard, then for each
+Bug (in the retired legacy resolver): it snapshotted the graveyard, then for each
 creature: removes it from the GY, puts it on the battlefield, fires
 its ETB triggers. If a returned creature's ETB mutates the SAME
 graveyard (e.g., Endurance's ``target player.graveyard.clear()``),
@@ -24,6 +24,19 @@ import pytest
 
 from engine.cards import CardInstance
 from engine.game_state import GameState
+
+
+def _resolve_living_end(game, card_db, controller):
+    """Living End resolving from the stack, through the one dispatcher."""
+    from engine.stack import StackItem, StackItemType
+    spell = CardInstance(template=card_db.get_card("Living End"),
+                         owner=controller, controller=controller,
+                         instance_id=game.next_instance_id(), zone="stack")
+    spell._game_state = game
+    game.stack.items.append(StackItem(item_type=StackItemType.SPELL,
+                                      source=spell, controller=controller,
+                                      targets=[]))
+    game.resolve_stack()
 
 
 def _put_in_graveyard(game, card_db, name, controller):
@@ -65,7 +78,7 @@ class TestLivingEndGYMutationRace:
         assert game.players[1].graveyard == []
 
         # Should NOT raise.
-        game._resolve_living_end(0)
+        _resolve_living_end(game, card_db, 0)
 
         # All three creatures must end up on the battlefield (CR 614:
         # they all return simultaneously, so the GY-mutating ETB cannot
@@ -80,8 +93,9 @@ class TestLivingEndGYMutationRace:
 
         # Graveyard must be empty (all three returned, none left
         # stranded by the race).
-        assert game.players[0].graveyard == [], (
-            f"P1 graveyard should be empty after Living End, got "
+        assert not [c for c in game.players[0].graveyard
+                    if c.template.is_creature], (
+            f"P1 graveyard should hold no creature after Living End, got "
             f"{[c.name for c in game.players[0].graveyard]}")
 
     def test_endurance_last_in_gy_still_safe(self, card_db):
@@ -95,9 +109,10 @@ class TestLivingEndGYMutationRace:
         architects = _put_in_graveyard(game, card_db, "Architects of Will", 0)
         endurance = _put_in_graveyard(game, card_db, "Endurance", 0)
 
-        game._resolve_living_end(0)
+        _resolve_living_end(game, card_db, 0)
 
         bf_names = [c.name for c in game.players[0].battlefield]
         assert {"Endurance", "Striped Riverwinder",
                 "Architects of Will"}.issubset(set(bf_names)), bf_names
-        assert game.players[0].graveyard == []
+        assert not [c for c in game.players[0].graveyard
+                    if c.template.is_creature]

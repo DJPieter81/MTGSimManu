@@ -836,18 +836,20 @@ Used by `_choose_targets` burn-vs-creature decision in
 # `ai.llm_decision_scorer.weight(arch, CTX_COMBO_FORCE_PAYOFF_STORM_THRESHOLD)`.
 
 ETB_LAND_FROM_HAND_MANA_VALUE: float = 1.0
-"""Rules-constant: mana-equivalent credit applied to the projected snapshot
-when a creature's ETB puts a land card from the player's hand onto the
-battlefield ('etb_land_from_hand' tag -- oracle-driven, no card names).
+"""Rules-constant: mana-equivalent credit for one land card put from the
+player's hand onto the battlefield (CR 305.4), by a spell, an enter
+trigger or an activation (`ai.land_put`, read from the typed host -- no
+card names).
 
-Derivation: the land enters tapped, so it produces zero mana the turn it
-enters.  On every subsequent turn ``my_mana`` is reset to ``my_total_lands``
+Derivation: a land put tapped produces zero mana the turn it enters.  On
+every subsequent turn ``my_mana`` is reset to ``my_total_lands``
 (snapshot_adapter.py pass action; finisher_simulator.py land-drop action).
 One extra land is therefore worth exactly 1.0 mana in the next turn's budget
 -- the same unit finisher_simulator.py uses when crediting a land-drop action
 (``my_mana += 1, my_total_lands += 1``).
 
-Used by ``_project_spell`` in ``ai/ev_evaluator.py``.
+Read through ``ai.land_put`` by ``_project_spell`` in ``ai/ev_evaluator.py``
+and by ``activation_candidates`` in ``ai/activation_ev.py``.
 """
 
 LANDFALL_TRIGGER_VALUE: float = 3.0
@@ -2327,6 +2329,23 @@ hits from death" — at this life total surviving via blocks is
 already failing, so racing for damage maximizes win probability.
 
 Used by `decide_attackers` in `ai/ev_player.py`.
+"""
+
+POST_BOARD_RESET_AGGRESSION_TURNS: int = 2
+"""Rules-derived: after my own mass board-reset spell resolves, the
+attack-gate loosening (`aggression_boost_turns`) lasts 2 of MY combats'
+decrements. The first decrement is spent in the combat of the turn the
+spell resolves (the returned creatures are summoning-sick, CR 302.6, and
+cannot attack), so the window must survive it to reach the next turn's
+combat. Moved from the retired legacy resolver unchanged.
+"""
+
+POST_BOARD_RESET_PUSH_TURNS: int = 3
+"""Rules-derived: the forced PUSH_DAMAGE goal window
+(`post_combo_push_turns`) after my own mass board-reset spell resolves:
+the resolving turn (sick creatures) plus the two attack steps a reset
+board needs to deal 20 with a typical returned army. Moved from the
+retired legacy resolver unchanged.
 """
 
 ATTACK_THRESHOLD_REDUCTION_AGGRESSION: float = 2.0
@@ -4796,6 +4815,13 @@ and counted, never credited to either deck.
 The name is kept because `tests/test_wr_baseline_anchor.py` and
 `tools/refresh_wr_baseline.py` rebind it to neutralise the valve.
 """
+
+SEEDED_REPLAY_TIMEOUT_SECONDS: float = 600.0
+"""Rules-constant: the budget a seeded replay rebinds GAME_TIMEOUT_SECONDS
+to, far above any legitimate game (the slowest recorded is ~4 s), so a
+recorded outcome is a function of the seed alone. One home, outside the
+test tree, so the anchor test, the baseline refresher, the digest tool and
+the sharded matrix driver share it without importing pytest."""
 
 SHOCK_LETHAL_LIFE_THRESHOLD: int = 2
 """Rules-constant: life total below which the AI should not

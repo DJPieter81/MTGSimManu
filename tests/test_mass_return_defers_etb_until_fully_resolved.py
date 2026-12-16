@@ -2,9 +2,9 @@
 returning EVERY creature before any returned creature's ETB trigger
 resolves.
 
-Rule (CR 608.2 / 614): the whole spell resolves as one event — exile all
-creatures, return all graveyard creatures — and only then do the returned
-permanents' ETB triggers go on the stack. A returned creature's ETB must
+Rule (CR 608.2 / 603.3): the whole spell resolves -- exile the graveyard
+creatures, sacrifice every creature, return what was exiled -- and only
+then do the returned permanents' ETB triggers go on the stack. A returned creature's ETB must
 see the finished board (every original creature already exiled, every
 graveyard creature already returned), not a half-resolved one. The engine
 processed each player fully (exile then return, firing ETBs inline)
@@ -49,12 +49,19 @@ def test_returned_etb_sees_the_fully_settled_board(card_db):
     returnee = _mk(game, card_db, "Memnite", 1, "graveyard")
     game.players[1].graveyard = [returnee]
 
-    game._resolve_living_end(0)
+    from engine.stack import StackItem, StackItemType
+    spell = _mk(game, card_db, "Living End", 0, "stack")
+    game.stack.items.append(StackItem(item_type=StackItemType.SPELL,
+                                      source=spell, controller=0,
+                                      targets=[]))
+    game.resolve_stack()
+    while not game.stack.is_empty:
+        game.resolve_stack()
 
-    # The original creature was exiled by Living End itself (not left for
-    # Solitude to waste its ETB on).
-    assert original not in game.players[1].battlefield, (
-        "Living End must exile the original battlefield creature")
+    # The original creature was sacrificed by Living End itself (not left
+    # for Solitude to waste its ETB on).
+    assert original in game.players[1].graveyard, (
+        "Living End must sacrifice the original battlefield creature")
 
     # Solitude's ETB, firing only AFTER the board settled, had just one
     # legal other target — the RETURNED creature — so the returnee is
