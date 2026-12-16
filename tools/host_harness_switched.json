@@ -9991,7 +9991,7 @@
     "Storm's Wrath",
     "SPELL:0:0"
    ],
-   "reason": "unit MD: the same damage to the same permanents; the damage owner logs it per permanent where the legacy text fallback logged nothing"
+   "reason": "unit MD: 'deals 4 damage to each creature and each planeswalker': the same damage to creatures, now logged per permanent; planeswalkers, which the legacy text fallback left alone, now lose the loyalty (the harness boards hold none, so this is shown by the unit test, not the harness); a creature planeswalker is dealt it once"
   },
   {
    "pair": [
@@ -10460,6 +10460,14 @@
   {
    "pair": [
     "dispatched",
+    "Volcanic Fallout",
+    "SPELL:0:1"
+   ],
+   "reason": "unit MD: the legacy text fallback dropped 'and each player'; the rider in the same simultaneity group now deals it"
+  },
+  {
+   "pair": [
+    "dispatched",
     "Wail of War",
     "MODE:0:1:mode1"
    ],
@@ -10480,6 +10488,14 @@
     "SPELL:0:0"
    ],
    "reason": "unit DW: the legacy draw clause dropped 'target player mills N'; the mill is performed with the draw (CR 701.17a, 608.2c)"
+  },
+  {
+   "pair": [
+    "dispatched",
+    "Whipflare",
+    "SPELL:0:0"
+   ],
+   "reason": "unit MD: the legacy path resolved 'deals 2 damage to each nonartifact creature' as nothing (the text fallback refused any description); the typed host deals it to each nonartifact creature"
   },
   {
    "pair": [
