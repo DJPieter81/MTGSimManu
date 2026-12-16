@@ -13920,3 +13920,15 @@ Planned and adversarially reviewed first (plan file, "CU/MD plan review: answers
 - standalone "deals N damage to each opponent" (no group) is a follow-up;
 - X amounts in the projection read 0;
 - Whipflare still carries no role tags, because tags come from the legacy text parser at load, and typed effects parse lazily.
+
+### Unit MD review, strategy lens: answers
+Refuted in part. The engine side and the narrow projection held; the AI half added a self-kill.
+1. **The "and each player" damage was dealt but never projected, so at 2 life the AI cast Volcanic Fallout and died** (added by this unit, B8, high). **Fixed:** the projection reads the typed rider (`_typed_sweep_player_damage`) and lowers both life totals. The text-regex burn estimate is skipped for a typed sweep, so nothing is counted twice. The self-lethal floor now refuses the cast. Decision test red first.
+2. **The typed branch left evasion, lifelink and toughness stale.** **Fixed:** one owner of a creature's snapshot terms (`ev_evaluator.creature_terms`), read by the snapshot and by the sweep projection. Test red first.
+3. **The self-wipe gate charged a one-sided sweep.** **Fixed:** it is skipped when the typed victims include none of the caster's creatures. Test red first. Before this, the gate change had no test.
+4. **The empty-board and X-cost gates key on the tag** (15 of 35 typed mass-damage spells are untagged; X reads 0). **Recorded, MD-AI2:** key both on "the opponent's typed victims", and pass the AI's X.
+5. **Two currencies for one mechanic:** legacy-tagged sweepers (Anger of the Gods, Brotherhood's End, mainboard in two registered decks) still zero both boards. The counterspell threat read (`ai/response.py`) and `ai/evaluator.py` assume every creature dies. **Recorded, MD-AI2:** one owner for "what does this sweep kill" (`sweep_value.victims`), with the legacy hosts listed as known divergences.
+6. **The field cannot see it:** the sideboard solver has no mass-damage clause, so Whipflare and Pyroclasm are never boarded in. **Recorded, MD-AI3:** a clause valued by the density of opposing creatures the damage is lethal to. Until then, an unmoved win rate says nothing.
+7. **Planeswalker victims count for nothing** in the snapshot (pre-existing). Recorded.
+8. **About 12% extra per non-sweeper projection** from `spell_family`. Recorded: cache `sweeps(spell(0))` per template.
+9. **Missing tests:** three added (above). `_score_spell` ordering (Pyroclasm into 2/2s vs 3/3s) and the sideboard valuation go with MD-AI2/3.

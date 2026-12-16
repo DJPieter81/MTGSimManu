@@ -177,3 +177,63 @@ def test_a_description_whose_player_is_an_unbound_anaphor_is_refused(card_db):
     dmg = [s for h in hosts for s in h.specs if s.verb.name == "DAMAGE"]
     assert dmg and all("filter.unbound_player" in s.residue for s in dmg)
     assert not any(er.can_execute(h) for h in hosts)
+
+
+# ── Strategy-review follow-ups (decision rules) ─────────────────────
+
+def test_a_sweep_that_damages_each_player_is_refused_when_it_kills_its_caster(
+        card_db):
+    """The player rider is projected: at 2 life, "2 damage to each creature
+    and each player" is lethal to its caster, so its play value is the
+    lethal-threat floor (the same rule as any self-lethal play)."""
+    from ai.ev_evaluator import compute_play_ev, snapshot_from_game
+    from ai.scoring_constants import LETHAL_THREAT
+    game = _game()
+    game.players[0].life = 2
+    _mk(game, card_db, "Grizzly Bears", 1)
+    spell = _mk(game, card_db, "Volcanic Fallout", 0, "hand")
+    game.players[0].hand.append(spell)
+    snap = snapshot_from_game(game, 0)
+    assert compute_play_ev(spell, snap, "midrange", game=game,
+                           player_idx=0) == -LETHAL_THREAT
+
+
+def test_a_projected_sweep_takes_its_victims_evasion_and_toughness(card_db):
+    from ai.ev_evaluator import _project_spell, snapshot_from_game
+    game = _game()
+    _mk(game, card_db, "Wind Drake", 1)            # 2/2 flier
+    _mk(game, card_db, "Centaur Courser", 1)       # 3/3 survives
+    spell = _mk(game, card_db, "Pyroclasm", 0, "hand")
+    game.players[0].hand.append(spell)
+    snap = snapshot_from_game(game, 0)
+    after = _project_spell(spell, snap, game=game, player_idx=0)
+    assert after.opp_evasion_power == 0
+    assert after.opp_toughness == snap.opp_toughness - 2
+    assert after.opp_power == 3
+
+
+def test_a_one_sided_typed_sweep_pays_no_self_wipe_charge(card_db):
+    """Ahead on board, a sweep whose victims are all the opponent's costs
+    the caster no board: the self-wipe gate does not charge it."""
+    from ai.ev_player import EVPlayer
+    from ai.ev_evaluator import snapshot_from_game
+    game = _game()
+    _mk(game, card_db, "Centaur Courser", 0)
+    _mk(game, card_db, "Centaur Courser", 0)
+    _mk(game, card_db, "Grizzly Bears", 1)
+    _mk(game, card_db, "Grizzly Bears", 1)
+    spell = _mk(game, card_db, "Pyroclasm", 0, "hand")
+    game.players[0].hand.append(spell)
+    player = EVPlayer(player_idx=0, deck_name="Grixis Reanimator",
+                      rng=random.Random(0))
+    snap = snapshot_from_game(game, 0)
+    scored = player._score_spell(spell, snap, game, game.players[0],
+                                 game.players[1])
+    # The same spell with the gate's tag read off: no other difference.
+    spell.template.tags.discard("board_wipe")
+    try:
+        untagged = player._score_spell(spell, snap, game, game.players[0],
+                                       game.players[1])
+    finally:
+        spell.template.tags.add("board_wipe")
+    assert scored >= untagged

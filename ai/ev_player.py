@@ -1773,7 +1773,13 @@ class EVPlayer:
         # of the Skies WinCR 18% in WST because the deck self-wipes its own
         # value engines. If we're winning the board fight and have time
         # (opp_clock_discrete >= 3), board wipes are strictly negative EV.
-        if 'board_wipe' in tags and snap.opp_creature_count > 0:
+        # A typed sweep that takes none of ours costs us no board.
+        from ai.ev_evaluator import _typed_sweep_victims
+        _typed_wipe = _typed_sweep_victims(card, game, self.player_idx)
+        _takes_mine = (_typed_wipe is None or any(
+            c.controller == self.player_idx for c in _typed_wipe))
+        if 'board_wipe' in tags and snap.opp_creature_count > 0 \
+                and _takes_mine:
             from ai.clock import mana_clock_impact
             am_dying = snap.am_dead_next or snap.opp_clock_discrete <= 2
             ahead_on_board = (
@@ -1786,11 +1792,10 @@ class EVPlayer:
                 # contributes its `permanent_threat` value (already
                 # imported elsewhere in this method).
                 from ai.permanent_threat import permanent_threat
-                from ai.ev_evaluator import _typed_sweep_victims
                 # The sweep's own victims when its typed host is known
                 # (description and lethality, `ai.sweep_value`); else
                 # every creature, as the tag reads it.
-                typed = _typed_sweep_victims(card, game, self.player_idx)
+                typed = _typed_wipe
                 lost = ([c for c in typed if c.controller == self.player_idx]
                         if typed is not None else
                         [c for c in me.battlefield if c.template.is_creature])

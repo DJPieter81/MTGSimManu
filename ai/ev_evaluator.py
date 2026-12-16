@@ -410,6 +410,19 @@ class EVSnapshot(BaseModel):
         return self.opp_power >= self.my_life > 0
 
 
+def creature_terms(c) -> tuple:
+    """One creature's share of a snapshot's board terms: (power,
+    toughness, evasive power, lifelink power). The one owner: the snapshot
+    adds them, a projected sweep takes its victims' away."""
+    p = max(0, c.power if c.power else 0)
+    t = max(0, c.toughness if c.toughness else 0)
+    kws = {kw.value if hasattr(kw, 'value') else str(kw).lower()
+           for kw in getattr(c.template, 'keywords', set())}
+    ev = p if kws & {'flying', 'menace', 'trample'} else 0
+    ll = p if 'lifelink' in kws else 0
+    return p, t, ev, ll
+
+
 def snapshot_from_game(game: "GameState", player_idx: int) -> EVSnapshot:
     """Create an EVSnapshot from the live game state."""
     me = game.players[player_idx]
@@ -475,28 +488,19 @@ def snapshot_from_game(game: "GameState", player_idx: int) -> EVSnapshot:
     snap.my_mana_by_color = _colors
 
     for c in me.creatures:
-        p = c.power if c.power else 0
-        t = c.toughness if c.toughness else 0
-        snap.my_power += max(0, p)
-        snap.my_toughness += max(0, t)
+        p, t, ev, ll = creature_terms(c)
+        snap.my_power += p
+        snap.my_toughness += t
         snap.my_creature_count += 1
-        kws = {kw.value if hasattr(kw, 'value') else str(kw).lower()
-               for kw in getattr(c.template, 'keywords', set())}
-        if kws & {'flying', 'menace', 'trample'}:
-            snap.my_evasion_power += max(0, p)
-        if 'lifelink' in kws:
-            snap.my_lifelink_power += max(0, p)
+        snap.my_evasion_power += ev
+        snap.my_lifelink_power += ll
 
     for c in opp.creatures:
-        p = c.power if c.power else 0
-        t = c.toughness if c.toughness else 0
-        snap.opp_power += max(0, p)
-        snap.opp_toughness += max(0, t)
+        p, t, ev, _ll = creature_terms(c)
+        snap.opp_power += p
+        snap.opp_toughness += t
         snap.opp_creature_count += 1
-        kws = {kw.value if hasattr(kw, 'value') else str(kw).lower()
-               for kw in getattr(c.template, 'keywords', set())}
-        if kws & {'flying', 'menace', 'trample'}:
-            snap.opp_evasion_power += max(0, p)
+        snap.opp_evasion_power += ev
 
     # Count-based resources (design: docs/design/ev_correctness_overhaul.md §4).
     # Populate artifact/enchantment counts unconditionally; gate the
@@ -2164,6 +2168,26 @@ def _typed_sweep_victims(card: "CardInstance", game: "GameState",
     return out
 
 
+def _typed_sweep_player_damage(card: "CardInstance", game: "GameState",
+                               player_idx: int) -> tuple:
+    """(damage to me, damage to the opponent) the spell's typed mass
+    damage riders deal to players ("and each player", "and each
+    opponent"), the amount read now."""
+    from engine import effect_conditions as conditions
+    from engine.effect_executors import mass_damage, mass_damage_description
+    from engine.effect_model import SelectorKind
+    from engine.effect_spec import iter_specs
+    to_me = to_opp = 0
+    for s in iter_specs(card.template.effects.spell(0).specs):
+        if not mass_damage(s) or mass_damage_description(s) is not None:
+            continue
+        n = conditions.amount_value(game, player_idx, s.amount, 0)
+        to_opp += n
+        if s.subject.kind is SelectorKind.ALL_PLAYERS:
+            to_me += n
+    return to_me, to_opp
+
+
 def _project_spell(card: "CardInstance", snap: EVSnapshot,
                    dk: Optional[DeckKnowledge] = None,
                    game: "GameState" = None, player_idx: int = 0,
@@ -2556,18 +2580,31 @@ def _project_spell(card: "CardInstance", snap: EVSnapshot,
         # The typed sweep's own victims (`ai.sweep_value.victims`): what
         # its description admits and, for damage, what it is lethal to.
         for c in typed_victims:
-            mine = c.controller == player_idx
-            power = max(0, c.power or 0) if c.template.is_creature else 0
-            if mine:
-                projected.my_power = max(0, projected.my_power - power)
+            if not c.template.is_creature:
+                continue
+            p, tough, ev, ll = creature_terms(c)
+            if c.controller == player_idx:
+                projected.my_power = max(0, projected.my_power - p)
+                projected.my_toughness = max(0, projected.my_toughness - tough)
+                projected.my_evasion_power = max(
+                    0, projected.my_evasion_power - ev)
+                projected.my_lifelink_power = max(
+                    0, projected.my_lifelink_power - ll)
                 projected.my_creature_count = max(
-                    0, projected.my_creature_count - (
-                        1 if c.template.is_creature else 0))
+                    0, projected.my_creature_count - 1)
             else:
-                projected.opp_power = max(0, projected.opp_power - power)
+                projected.opp_power = max(0, projected.opp_power - p)
+                projected.opp_toughness = max(
+                    0, projected.opp_toughness - tough)
+                projected.opp_evasion_power = max(
+                    0, projected.opp_evasion_power - ev)
                 projected.opp_creature_count = max(
-                    0, projected.opp_creature_count - (
-                        1 if c.template.is_creature else 0))
+                    0, projected.opp_creature_count - 1)
+        # The rider "and each player" / "and each opponent" deals its
+        # damage to those players' life (the damage owner's rider shape).
+        to_me, to_opp = _typed_sweep_player_damage(card, game, player_idx)
+        projected.my_life -= to_me
+        projected.opp_life -= to_opp
     elif 'board_wipe' in tags:
         projected.opp_power = 0
         projected.opp_creature_count = 0
@@ -2589,7 +2626,9 @@ def _project_spell(card: "CardInstance", snap: EVSnapshot,
     # their damage in different code paths (combat, ETB-effect
     # registry); double-crediting here as face damage on cast over-
     # projects the creature's contribution.
-    if (t.is_instant or t.is_sorcery) and (
+    # A typed sweep's damage is projected from its typed instructions
+    # above, never again from the text.
+    if typed_victims is None and (t.is_instant or t.is_sorcery) and (
             'burn' in tags
             or ('damage' in (t.oracle_text or '').lower())):
         oracle = (t.oracle_text or '').lower()
